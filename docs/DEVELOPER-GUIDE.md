@@ -281,8 +281,10 @@ right one (responsive style `hero`). Smaller originals are never upscaled,
 so they look soft on large screens. Choose the visible part of the photo
 with the block's **Image focus** setting, and adjust text readability with
 the `--hero-overlay-*` tokens. The split layout's panel color is
-`--hero-panel-bg` / `--hero-panel-text`; the curve's border is
-`--hero-curve-border-color` / `--hero-curve-border-width`. The split layout suits square or
+`--hero-panel-bg` / `--hero-panel-text`; the curve is
+`--hero-curve-width` (how far it bulges), `--hero-curve-border-color` and
+`--hero-curve-border-width`. Hero type sizes: `--hero-heading-size`,
+`--hero-text-size`. The split layout suits square or
 portrait photos; the background layout suits wide landscape photos.
 
 **Full-width section layout** (`nursery_full_width`, defined in

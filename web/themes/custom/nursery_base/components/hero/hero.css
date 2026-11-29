@@ -86,14 +86,14 @@
 .hero__heading {
   margin-bottom: var(--space-4);
   color: inherit;
-  font-size: var(--font-size-4xl);
+  font-size: var(--hero-heading-size);
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
 }
 
 .hero__text {
   margin-bottom: var(--space-6);
-  font-size: var(--font-size-lg);
-  line-height: 1.5;
+  font-size: var(--hero-text-size);
+  line-height: 1.6;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
 }
 
@@ -147,7 +147,7 @@
     top: 0;
     left: -1px;
     display: block;
-    width: clamp(4rem, 9vw, 9rem);
+    width: var(--hero-curve-width);
     height: 100%;
     overflow: visible;
   }
