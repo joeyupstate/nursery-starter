@@ -1,0 +1,32 @@
+uuid: 56c039ff-072d-426e-a346-3e2e4d824ff7
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - responsive_image
+_core:
+  default_config_hash: NYdXGSUuntOsqPu-O1T_eMJudt12c2QecMq-URGl5TM
+name: max_325x325
+label: 'Max 325x325'
+effects:
+  cb842cc8-682f-42a6-bd05-5a1ac726f0d8:
+    uuid: cb842cc8-682f-42a6-bd05-5a1ac726f0d8
+    id: image_scale
+    weight: 1
+    data:
+      width: 325
+      height: 325
+      upscale: false
+  f2b6c795-26ae-4130-aa18-aa120ea3ba98:
+    uuid: f2b6c795-26ae-4130-aa18-aa120ea3ba98
+    id: image_convert_avif
+    weight: 2
+    data:
+      extension: webp
+  936d4ded-7e50-4042-92dc-8794bbf571ec:
+    uuid: 936d4ded-7e50-4042-92dc-8794bbf571ec
+    id: image_convert
+    weight: 100
+    data:
+      extension: webp

@@ -3,10 +3,16 @@ langcode: en
 status: true
 dependencies:
   config:
+    - core.entity_view_display.node.page.default
+    - media.type.document
+    - media.type.image
+    - media.type.remote_video
     - taxonomy.vocabulary.tags
   module:
     - contextual
     - file
+    - layout_builder
+    - media
     - navigation
     - node
     - path
@@ -23,13 +29,27 @@ permissions:
   - 'access content overview'
   - 'access contextual links'
   - 'access files overview'
+  - 'access media overview'
   - 'access navigation'
   - 'administer url aliases'
+  - 'configure editable page node layout overrides'
+  - 'create and edit custom blocks'
+  - 'create document media'
+  - 'create image media'
+  - 'create media'
+  - 'create remote_video media'
   - 'create terms in tags'
   - 'create url aliases'
+  - 'delete any document media'
+  - 'delete any image media'
+  - 'delete any remote_video media'
   - 'delete own files'
+  - 'edit any document media'
+  - 'edit any image media'
+  - 'edit any remote_video media'
   - 'edit terms in tags'
   - 'revert all revisions'
   - 'view all revisions'
+  - 'view media'
   - 'view own unpublished content'
   - 'view the administration theme'

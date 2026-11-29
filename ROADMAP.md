@@ -12,12 +12,16 @@ Goal: a starter platform that produces a standard nursery client site in
 - [x] Claro admin theme; config exported to `config/sync`
 - [x] Git repo pushed to GitHub (personal account)
 
-## Phase 1: Base configuration
+## Phase 1: Base configuration ✅
 
-- [ ] Contrib modules: pathauto, metatag, simple_sitemap, admin_toolbar, webform
-- [ ] Media and Media Library, image styles, responsive images, WebP
-- [ ] Layout Builder enabled for pages, with a restricted block and section palette
-- [ ] Roles (Site Editor), text formats, CKEditor 5 toolbar
+- [x] Contrib modules: pathauto, metatag (+ Open Graph), simple_sitemap, webform, layout_builder_restrictions
+- [x] Media and Media Library (image, document, remote video); every image style outputs WebP
+- [x] Responsive images (core `standard_responsive_images` recipe)
+- [x] Basic page content type (core recipe), Layout Builder with per-page overrides
+- [x] Content editor role (core recipe) + media and Layout Builder permissions
+- [x] Verified a fresh `site:install --existing-config` reproduces config exactly
+- [x] Developer guide: `docs/DEVELOPER-GUIDE.md`
+- [ ] Layout Builder restrictions configured (after components exist, phase 3)
 
 ## Phase 2: Theme foundation
 
@@ -80,3 +84,6 @@ Goal: a starter platform that produces a standard nursery client site in
 | 2026-11-29 | Layout Builder for pages | Core, flexible; will restrict available blocks to keep clients on-brand |
 | 2026-11-29 | Webform for quote requests | Stores submissions, emails the nursery, fills in the plant from the URL |
 | 2026-11-29 | Claro admin theme | Core, zero extra dependencies |
+| 2026-11-29 | Pantheon **sandbox** for prototypes/demos; production host chosen per client | Sandboxes are free; live plans (~$40–50/mo/site) or a shared VPS decided when a client signs |
+| 2026-11-29 | Core Navigation instead of admin_toolbar | Navigation is core's stable admin menu in 11.x; one less dependency |
+| 2026-11-29 | Build on core recipes (page type, editor role, responsive images) | Drupal 11.4 standard install is minimal; recipes are the core-supported way to add features |

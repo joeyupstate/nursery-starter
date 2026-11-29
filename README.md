@@ -7,7 +7,8 @@ database, domain, branding and content, built from this shared foundation.
 The first demonstration site is **NC Palms**, a fictional grower of
 cold-hardy palms.
 
-See [ROADMAP.md](ROADMAP.md) for project status and planned work.
+- **[Developer guide](docs/DEVELOPER-GUIDE.md)**: commands, admin paths, workflows, troubleshooting
+- **[Roadmap](ROADMAP.md)**: project status, planned work and decisions log
 
 ## Stack
 
@@ -15,7 +16,7 @@ See [ROADMAP.md](ROADMAP.md) for project status and planned work.
 |---|---|
 | CMS | Drupal 11 (`drupal/recommended-project`), traditional rendering |
 | Local dev | DDEV (PHP 8.3, MariaDB 10.6, matching Pantheon) |
-| Hosting | Pantheon (Integrated Composer, see `pantheon.yml`) |
+| Hosting | Pantheon sandbox for prototypes; production host chosen per client |
 | Page building | Layout Builder |
 | Forms / quotes | Webform |
 | Front end | Custom theme, Single Directory Components, Sass, plain JavaScript |
@@ -67,7 +68,7 @@ config/sync/               Exported Drupal configuration
 recipes/                   Drupal Recipes (nursery_* recipes, planned)
 web/modules/custom/        Custom modules (nursery_settings, planned)
 web/themes/custom/         nursery_base theme + per-client sub-theme (planned)
-docs/                      Installation, deployment and provisioning guides (planned)
+docs/                      Developer guide; deployment and provisioning guides (planned)
 pantheon.yml               Pantheon platform settings
 ```
 

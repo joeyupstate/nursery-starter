@@ -21,3 +21,9 @@ effects:
     weight: 2
     data:
       extension: webp
+  598e2eed-fd02-4c82-ae87-f46e788ac8fa:
+    uuid: 598e2eed-fd02-4c82-ae87-f46e788ac8fa
+    id: image_convert
+    weight: 100
+    data:
+      extension: webp

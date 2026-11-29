@@ -21,3 +21,9 @@ effects:
     weight: 2
     data:
       extension: webp
+  444c51a3-8bad-4f09-a3d0-a816f911f6cb:
+    uuid: 444c51a3-8bad-4f09-a3d0-a816f911f6cb
+    id: image_convert
+    weight: 100
+    data:
+      extension: webp
