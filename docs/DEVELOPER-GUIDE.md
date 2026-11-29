@@ -278,9 +278,9 @@ Business details, not in code.
 **Hero photos:** use landscape images at least **2400px wide**. Images
 are scaled to 640/1024/1600/2400px WebP versions and the browser picks the
 right one (responsive style `hero`). Smaller originals are never upscaled,
-so they look soft on large screens. Adjust the focal point with the
-`--hero-image-position` token, and readability with the `--hero-overlay-*`
-tokens.
+so they look soft on large screens. Choose the visible part of the photo
+with the block's **Image focus** setting, and adjust text readability with
+the `--hero-overlay-*` tokens.
 
 **Full-width section layout** (`nursery_full_width`, defined in
 `nursery_base.layouts.yml`): no container or padding. Use it for heroes and

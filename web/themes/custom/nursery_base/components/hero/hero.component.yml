@@ -26,6 +26,12 @@ props:
       title: Height
       enum: [medium, tall, full]
       default: tall
+    focus:
+      type: string
+      title: Image focus
+      description: Which part of the photo stays visible when cropped.
+      enum: [top, center, bottom]
+      default: center
     align:
       type: string
       title: Text alignment

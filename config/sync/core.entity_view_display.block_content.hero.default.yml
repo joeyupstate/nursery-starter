@@ -7,6 +7,7 @@ dependencies:
     - field.field.block_content.hero.field_heading
     - field.field.block_content.hero.field_hero_height
     - field.field.block_content.hero.field_image
+    - field.field.block_content.hero.field_image_focus
     - field.field.block_content.hero.field_link
     - field.field.block_content.hero.field_link_secondary
     - field.field.block_content.hero.field_summary
@@ -28,6 +29,7 @@ content:
 hidden:
   field_heading: true
   field_hero_height: true
+  field_image_focus: true
   field_link: true
   field_link_secondary: true
   field_summary: true

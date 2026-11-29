@@ -1,0 +1,23 @@
+uuid: 6f442e06-0777-4f14-8173-379f191ab017
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.storage.block_content.field_image_focus
+  module:
+    - options
+id: block_content.hero.field_image_focus
+field_name: field_image_focus
+entity_type: block_content
+bundle: hero
+label: 'Image focus'
+description: 'Which part of the photo stays visible when it is cropped to fit the screen.'
+required: true
+translatable: true
+default_value:
+  -
+    value: center
+default_value_callback: ''
+settings: {  }
+field_type: list_string

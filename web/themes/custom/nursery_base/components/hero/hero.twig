@@ -3,7 +3,7 @@
  * @file
  * Hero component.
  *
- * Props: heading, heading_level, text, height, align.
+ * Props: heading, heading_level, text, height, focus, align.
  * Slots: media, actions.
  */
 #}
@@ -12,6 +12,7 @@
   'hero',
   'hero--' ~ (height|default('tall')),
   'hero--align-' ~ (align|default('left')),
+  'hero--focus-' ~ (focus|default('center')),
 ] %}
 <section{{ attributes.addClass(classes) }}>
   {% if media %}

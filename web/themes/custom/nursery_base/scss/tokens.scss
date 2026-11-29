@@ -106,7 +106,7 @@
   --hero-height-medium: clamp(22rem, 55vh, 34rem);
   --hero-height-tall: clamp(26rem, 75vh, 46rem);
   --hero-height-full: 100svh;
-  --hero-image-position: 50% 40%;  /* focal point of the background photo */
+  --hero-image-position: 50% 50%;  /* fallback; editors pick top/center/bottom per hero */
   --hero-overlay-strong: rgb(0 0 0 / 0.65);
   --hero-overlay-light: rgb(0 0 0 / 0.15);
   --hero-overlay-even: rgb(0 0 0 / 0.45);
