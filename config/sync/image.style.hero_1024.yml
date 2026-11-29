@@ -1,0 +1,21 @@
+uuid: 5bf7bc50-ceb5-45f6-8396-c6ca9388567d
+langcode: en
+status: true
+dependencies: {  }
+name: hero_1024
+label: 'Hero 1024w'
+effects:
+  5263c2f8-4ca8-4f39-9777-c4bb4efb28f6:
+    uuid: 5263c2f8-4ca8-4f39-9777-c4bb4efb28f6
+    id: image_scale
+    weight: 1
+    data:
+      width: 1024
+      height: null
+      upscale: false
+  568fec5e-1d1f-448c-bfd4-e00789c2e46f:
+    uuid: 568fec5e-1d1f-448c-bfd4-e00789c2e46f
+    id: image_convert
+    weight: 100
+    data:
+      extension: webp

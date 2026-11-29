@@ -1,0 +1,21 @@
+uuid: 08ed02e2-0347-43f9-a6d1-fa1d8db75692
+langcode: en
+status: true
+dependencies: {  }
+name: hero_2400
+label: 'Hero 2400w'
+effects:
+  071ac5a6-5b60-463f-ac6b-e4b58769e55a:
+    uuid: 071ac5a6-5b60-463f-ac6b-e4b58769e55a
+    id: image_scale
+    weight: 1
+    data:
+      width: 2400
+      height: null
+      upscale: false
+  4e69d61a-34f7-4245-98cd-7291dbbe79b1:
+    uuid: 4e69d61a-34f7-4245-98cd-7291dbbe79b1
+    id: image_convert
+    weight: 100
+    data:
+      extension: webp

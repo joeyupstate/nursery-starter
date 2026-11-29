@@ -27,7 +27,7 @@
 .page-meta {
   padding-block: var(--space-4);
 }
-.page-meta:empty {
+.page-meta:empty, .page-meta:not(:has(.region > :not(.hidden))) {
   display: none;
 }
 .page-meta > * + * {
@@ -79,6 +79,11 @@
   margin-inline: auto;
   padding: var(--section-spacing) var(--container-gutter);
   gap: var(--space-6);
+}
+
+.page-content--layout-builder .layout--full-width {
+  max-width: none;
+  padding: 0;
 }
 
 .layout--twocol-section,

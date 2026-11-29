@@ -102,6 +102,14 @@
   --utility-text: var(--color-primary-contrast);
   --footer-bg: var(--color-surface-inverse);
   --footer-text: var(--color-text-inverse);
+  --hero-text: #ffffff;
+  --hero-height-medium: clamp(22rem, 55vh, 34rem);
+  --hero-height-tall: clamp(26rem, 75vh, 46rem);
+  --hero-height-full: 100svh;
+  --hero-image-position: 50% 40%;  /* focal point of the background photo */
+  --hero-overlay-strong: rgb(0 0 0 / 0.65);
+  --hero-overlay-light: rgb(0 0 0 / 0.15);
+  --hero-overlay-even: rgb(0 0 0 / 0.45);
   --button-radius: var(--radius-md);
   --card-radius: var(--radius-lg);
 }

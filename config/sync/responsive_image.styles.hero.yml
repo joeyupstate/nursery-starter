@@ -1,0 +1,27 @@
+uuid: 7681d7f7-f600-4c67-8d34-dbbe181084d2
+langcode: en
+status: true
+dependencies:
+  config:
+    - image.style.hero_1024
+    - image.style.hero_1600
+    - image.style.hero_2400
+    - image.style.hero_640
+  theme:
+    - nursery_base
+id: hero
+label: 'Hero (full width)'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: 100vw
+      sizes_image_styles:
+        - hero_640
+        - hero_1024
+        - hero_1600
+        - hero_2400
+    breakpoint_id: nursery_base.all
+    multiplier: 1x
+breakpoint_group: nursery_base
+fallback_image_style: hero_1600

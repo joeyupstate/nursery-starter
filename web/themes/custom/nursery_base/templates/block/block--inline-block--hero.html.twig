@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * Hero block (Layout Builder inline block) -> nursery_base:hero component.
+ *
+ * Field values are read from the block_content entity; the background image
+ * is rendered through the "Hero" media view mode (responsive, eager-loaded).
+ *
+ * hero_heading_level comes from NurseryBaseHooks::preprocessBlock(): 1 on
+ * the front page (where the page title is hidden), otherwise 2.
+ */
+#}
+{% extends "block.html.twig" %}
+
+{% block content %}
+  {% set entity = content['#block_content'] %}
+  {% set primary = entity.field_link.0 %}
+  {% set secondary = entity.field_link_secondary.0 %}
+
+  {% set actions %}
+    {% if primary and primary.url %}
+      {{ link(primary.title, primary.url, {'class': ['button', 'button--accent', 'button--large']}) }}
+    {% endif %}
+    {% if secondary and secondary.url %}
+      {{ link(secondary.title, secondary.url, {'class': ['button', 'button--secondary', 'button--large']}) }}
+    {% endif %}
+  {% endset %}
+
+  {% include 'nursery_base:hero' with {
+    heading: entity.field_heading.value,
+    heading_level: hero_heading_level|default(2),
+    text: entity.field_summary.value,
+    height: entity.field_hero_height.value,
+    align: entity.field_text_align.value,
+    media: content.field_image,
+    actions: actions|trim ? actions : null,
+  } only %}
+{% endblock %}

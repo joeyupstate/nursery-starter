@@ -1,0 +1,40 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Hero
+status: stable
+description: >
+  Full-width banner with a background image, headline, optional text and up
+  to two buttons. Used by the "Hero" block type in Layout Builder.
+props:
+  type: object
+  required:
+    - heading
+  properties:
+    heading:
+      type: string
+      title: Heading
+    heading_level:
+      type: integer
+      title: Heading level
+      description: Use 1 when the hero is the main heading of the page.
+      enum: [1, 2]
+      default: 2
+    text:
+      type: string
+      title: Text
+    height:
+      type: string
+      title: Height
+      enum: [medium, tall, full]
+      default: tall
+    align:
+      type: string
+      title: Text alignment
+      enum: [left, center]
+      default: left
+slots:
+  media:
+    title: Background image
+    description: A rendered image (responsive image recommended).
+  actions:
+    title: Buttons
+    description: One or two links styled as buttons.

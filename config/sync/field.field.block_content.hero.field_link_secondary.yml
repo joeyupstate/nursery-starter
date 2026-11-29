@@ -1,0 +1,23 @@
+uuid: 83175ff3-4f76-4904-8ff0-f942707b3769
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.storage.block_content.field_link_secondary
+  module:
+    - link
+id: block_content.hero.field_link_secondary
+field_name: field_link_secondary
+entity_type: block_content
+bundle: hero
+label: 'Secondary button'
+description: 'Optional second button.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 2
+  link_type: 17
+field_type: link

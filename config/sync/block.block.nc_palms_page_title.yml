@@ -2,6 +2,8 @@ uuid: dedd9be0-677a-4714-ac78-b6ccbbdc9e71
 langcode: en
 status: true
 dependencies:
+  module:
+    - system
   theme:
     - nc_palms
 id: nc_palms_page_title
@@ -15,4 +17,8 @@ settings:
   label: ''
   label_display: '0'
   provider: core
-visibility: {  }
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '<front>'

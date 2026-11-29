@@ -1,0 +1,8 @@
+uuid: 64436acf-58dc-4679-9912-9024cc108e6c
+langcode: en
+status: true
+dependencies: {  }
+id: hero
+label: Hero
+revision: true
+description: 'Full-width banner with background image, headline, text and up to two buttons.'

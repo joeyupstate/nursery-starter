@@ -1,0 +1,21 @@
+uuid: a753e515-2094-4115-bfbb-39fedbc628e3
+langcode: en
+status: true
+dependencies: {  }
+name: hero_640
+label: 'Hero 640w'
+effects:
+  1aed8e84-3431-4c0b-acea-824029929be4:
+    uuid: 1aed8e84-3431-4c0b-acea-824029929be4
+    id: image_scale
+    weight: 1
+    data:
+      width: 640
+      height: null
+      upscale: false
+  619d74a8-86e5-424a-a73b-738fc66d73fe:
+    uuid: 619d74a8-86e5-424a-a73b-738fc66d73fe
+    id: image_convert
+    weight: 100
+    data:
+      extension: webp

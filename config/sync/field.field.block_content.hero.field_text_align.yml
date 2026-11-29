@@ -1,0 +1,23 @@
+uuid: ff4ede4a-dc7a-4636-9559-b2283ba942f6
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.storage.block_content.field_text_align
+  module:
+    - options
+id: block_content.hero.field_text_align
+field_name: field_text_align
+entity_type: block_content
+bundle: hero
+label: 'Text alignment'
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    value: left
+default_value_callback: ''
+settings: {  }
+field_type: list_string

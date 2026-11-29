@@ -1,0 +1,132 @@
+/**
+ * @file
+ * Hero component styles.
+ *
+ * The image fills the section (object-fit: cover). A gradient overlay keeps
+ * text readable on any photo; tune it per client with --hero-overlay-*.
+ */
+
+@use "breakpoints" as *;
+
+.hero {
+  --_min-height: var(--hero-height-tall);
+
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: var(--_min-height);
+  overflow: hidden;
+  background: var(--color-surface-inverse);
+  color: var(--hero-text);
+  isolation: isolate;
+}
+
+.hero--medium { --_min-height: var(--hero-height-medium); }
+.hero--tall { --_min-height: var(--hero-height-tall); }
+.hero--full { --_min-height: var(--hero-height-full); }
+
+// ---- Background image ----
+
+.hero__media {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+
+  // Every wrapper Drupal adds around the image must fill the area too.
+  * {
+    height: 100%;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--hero-image-position);
+  }
+}
+
+// ---- Readability overlay ----
+
+.hero__overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--hero-overlay-strong) 0%,
+    var(--hero-overlay-light) 100%
+  );
+
+  @include mq(md) {
+    .hero--align-left & {
+      background: linear-gradient(
+        to right,
+        var(--hero-overlay-strong) 0%,
+        var(--hero-overlay-light) 70%
+      );
+    }
+
+    .hero--align-center & {
+      background: var(--hero-overlay-even);
+    }
+  }
+}
+
+// ---- Content ----
+
+.hero__inner {
+  padding-block: var(--space-9);
+}
+
+.hero__content {
+  max-width: 40rem;
+
+  .hero--align-center & {
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
+.hero__heading {
+  margin-bottom: var(--space-4);
+  color: inherit;
+  font-size: var(--font-size-4xl);
+  text-shadow: 0 2px 16px rgb(0 0 0 / 0.25);
+}
+
+.hero__text {
+  margin-bottom: var(--space-6);
+  font-size: var(--font-size-lg);
+  line-height: 1.5;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.3);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+
+  .hero--align-center & {
+    justify-content: center;
+  }
+
+  // Outline button on a photo: light text and border.
+  .button--secondary {
+    --_border: var(--hero-text);
+
+    color: var(--hero-text);
+
+    &:hover,
+    &:focus-visible {
+      --_bg-hover: var(--hero-text);
+      --_border: var(--hero-text);
+
+      color: var(--color-text);
+    }
+  }
+}
+
+// Focus ring must be visible on the dark photo.
+.hero {
+  --color-focus: var(--hero-text);
+}

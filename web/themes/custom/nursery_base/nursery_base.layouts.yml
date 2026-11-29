@@ -1,0 +1,12 @@
+# Layout Builder section layouts provided by the theme.
+nursery_full_width:
+  label: 'Full width (edge to edge)'
+  category: 'Nursery'
+  path: templates/layouts/full-width
+  template: layout--full-width
+  default_region: content
+  icon_map:
+    - [content]
+  regions:
+    content:
+      label: Content

@@ -1,0 +1,19 @@
+uuid: b2d4c8fe-5de7-499f-a2a5-7341326d9f86
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.storage.block_content.field_summary
+id: block_content.hero.field_summary
+field_name: field_summary
+entity_type: block_content
+bundle: hero
+label: Text
+description: 'One or two short sentences under the headline.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

@@ -1,4 +1,11 @@
 # Keep in sync with scss/_breakpoints.scss. Used by responsive image styles.
+# "all" has no media query: used for single-srcset styles (sizes-based).
+nursery_base.all:
+  label: All
+  mediaQuery: ''
+  weight: 0
+  multipliers:
+    - 1x
 nursery_base.sm:
   label: Small
   mediaQuery: 'all and (min-width: 36em)'

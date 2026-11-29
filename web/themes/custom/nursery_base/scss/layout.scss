@@ -33,7 +33,10 @@
 .page-meta {
   padding-block: var(--space-4);
 
-  &:empty {
+  // Hide the strip when nothing in it is visible, e.g. an empty breadcrumb
+  // plus Drupal's hidden status-message placeholder (common on the front page).
+  &:empty,
+  &:not(:has(.region > :not(.hidden))) {
     display: none;
   }
 
@@ -97,6 +100,12 @@
   margin-inline: auto;
   padding: var(--section-spacing) var(--container-gutter);
   gap: var(--space-6);
+}
+
+// Full-width sections: the component inside controls its own width.
+.page-content--layout-builder .layout--full-width {
+  max-width: none;
+  padding: 0;
 }
 
 // Core layout_discovery column layouts: add a consistent gap.

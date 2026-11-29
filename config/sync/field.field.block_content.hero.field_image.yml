@@ -1,0 +1,24 @@
+uuid: 5886530b-6138-452f-8686-220165d85d7c
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.storage.block_content.field_image
+    - media.type.image
+id: block_content.hero.field_image
+field_name: field_image
+entity_type: block_content
+bundle: hero
+label: 'Background image'
+description: 'Landscape photo, at least 2400px wide for best quality.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

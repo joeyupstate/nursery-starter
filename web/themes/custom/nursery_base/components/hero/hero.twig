@@ -1,0 +1,37 @@
+{#
+/**
+ * @file
+ * Hero component.
+ *
+ * Props: heading, heading_level, text, height, align.
+ * Slots: media, actions.
+ */
+#}
+{% set heading_tag = heading_level == 1 ? 'h1' : 'h2' %}
+{% set classes = [
+  'hero',
+  'hero--' ~ (height|default('tall')),
+  'hero--align-' ~ (align|default('left')),
+] %}
+<section{{ attributes.addClass(classes) }}>
+  {% if media %}
+    <div class="hero__media">
+      {{ media }}
+    </div>
+  {% endif %}
+  <div class="hero__overlay" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <{{ heading_tag }} class="hero__heading">{{ heading }}</{{ heading_tag }}>
+      {% if text %}
+        <p class="hero__text">{{ text }}</p>
+      {% endif %}
+      {% if actions %}
+        <div class="hero__actions">
+          {{ actions }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

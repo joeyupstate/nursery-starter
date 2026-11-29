@@ -38,8 +38,9 @@ Goal: a starter platform that produces a standard nursery client site in
 
 ## Phase 3: Components (SDC)
 
-- [ ] Header and navigation, footer
-- [ ] Hero banner, image + text, call to action
+- [x] Header and navigation (rebuilt per feedback), footer (basic)
+- [x] Hero banner: SDC + "Hero" block type + full-width Layout Builder section, responsive WebP
+- [ ] Image + text, call to action
 - [ ] Plant card, image gallery, contact form wrapper
 - [ ] Building blocks: button, badge, section heading
 - [ ] Style-guide page
@@ -96,4 +97,5 @@ Goal: a starter platform that produces a standard nursery client site in
 | 2026-11-29 | Tokens as CSS custom properties; Sass only for authoring | Clients can be rebranded without recompiling the base theme |
 | 2026-11-29 | Self-hosted fonts (Fraunces, Inter) | Performance and privacy (no Google Fonts requests) |
 | 2026-11-29 | Business details in a small custom config module | Phone/quote link editable by the client; blocks read from it, so templates stay client-neutral |
+| 2026-11-29 | Components = SDC + block type + template bridge | Editors fill fields in Layout Builder; markup lives once in the SDC; block template maps fields to props |
 | 2026-11-29 | Build on core recipes (page type, editor role, responsive images) | Drupal 11.4 standard install is minimal; recipes are the core-supported way to add features |

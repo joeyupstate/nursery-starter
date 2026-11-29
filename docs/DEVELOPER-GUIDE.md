@@ -15,6 +15,7 @@ project grows.
 | Admin login | `ddev drush uli` (prints a one-time login link) |
 | Admin username | `admin` (the password is in your password manager, not in the repo) |
 | Business details (phone, email, quote link) | https://nursery-starter.ddev.site/admin/config/system/site-details |
+| Front page | Node "Home" (`/node/7`) built with Layout Builder: *Layout* tab |
 | Style test page | https://nursery-starter.ddev.site/style-test (typography/color review) |
 | Email catcher (Mailpit) | https://nursery-starter.ddev.site:8026 or `ddev mailpit` |
 | Database (inside DDEV) | host `db`, database `db`, user `db`, password `db` (local only) |
@@ -231,7 +232,8 @@ nursery_base/
 ├── css/                    Compiled output (+ starterkit CSS in css/components/)
 ├── components/             Single Directory Components (one folder each)
 │   ├── site-header/        .component.yml, .twig, .scss -> .css, .js
-│   └── site-footer/
+│   ├── site-footer/
+│   └── hero/
 ├── templates/              Twig overrides (page, branding block, main menu, ...)
 ├── src/Hook/               Theme hooks (OOP), e.g. preprocess_page
 ├── nursery_base.info.yml   Regions + global libraries
@@ -266,6 +268,24 @@ Modeled on a classic local-business header:
 
 Change the phone number or button text at Configuration → System →
 Business details, not in code.
+
+### Components available to editors
+
+| Component | How editors use it |
+|---|---|
+| **Hero** | In Layout Builder: *Add section → Full width (edge to edge)*, then *Add block → Create content block → Hero*. Fields: heading, text, background image (Media Library), primary and secondary buttons, height (medium/tall/full screen), text alignment (left/center). On the front page the hero heading is the page's `<h1>`, and the page title block is hidden there. |
+
+**Hero photos:** use landscape images at least **2400px wide**. Images
+are scaled to 640/1024/1600/2400px WebP versions and the browser picks the
+right one (responsive style `hero`). Smaller originals are never upscaled,
+so they look soft on large screens. Adjust the focal point with the
+`--hero-image-position` token, and readability with the `--hero-overlay-*`
+tokens.
+
+**Full-width section layout** (`nursery_full_width`, defined in
+`nursery_base.layouts.yml`): no container or padding. Use it for heroes and
+colored bands. The standard core layouts (one, two, three columns) stay
+contained.
 
 ### Regions (Block layout)
 

@@ -1,0 +1,21 @@
+uuid: 57423852-708a-4da8-a3c5-f4e4d1691254
+langcode: en
+status: true
+dependencies: {  }
+name: hero_1600
+label: 'Hero 1600w'
+effects:
+  c01df471-40df-47e1-83a7-f41b424edad2:
+    uuid: c01df471-40df-47e1-83a7-f41b424edad2
+    id: image_scale
+    weight: 1
+    data:
+      width: 1600
+      height: null
+      upscale: false
+  88dca9f2-1ad4-4546-8392-191f53a9e358:
+    uuid: 88dca9f2-1ad4-4546-8392-191f53a9e358
+    id: image_convert
+    weight: 100
+    data:
+      extension: webp

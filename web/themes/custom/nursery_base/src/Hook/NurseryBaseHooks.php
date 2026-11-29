@@ -55,6 +55,20 @@ class NurseryBaseHooks {
   }
 
   /**
+   * Implements hook_preprocess_block().
+   *
+   * Hero blocks: the page title block is hidden on the front page, so there
+   * the hero heading becomes the page's <h1>.
+   */
+  #[Hook('preprocess_block')]
+  public function preprocessBlock(array &$variables): void {
+    if (($variables['plugin_id'] ?? '') === 'inline_block:hero') {
+      $variables['hero_heading_level'] = \Drupal::service('path.matcher')->isFrontPage() ? 1 : 2;
+      $variables['#cache']['contexts'][] = 'url.path.is_front';
+    }
+  }
+
+  /**
    * Implements hook_preprocess_image_widget().
    */
   #[Hook('preprocess_image_widget')]

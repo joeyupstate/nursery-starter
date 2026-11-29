@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Full-width Layout Builder section: no container, no padding.
+ *
+ * For components that manage their own width, such as the hero or colored
+ * call-to-action bands.
+ */
+#}
+{% if content %}
+  <div{{ attributes.addClass('layout', 'layout--full-width') }}>
+    <div{{ region_attributes.content.addClass('layout__region', 'layout__region--content') }}>
+      {{ content.content }}
+    </div>
+  </div>
+{% endif %}

@@ -1,0 +1,23 @@
+uuid: e60c8c29-5305-4e88-84e8-cf5c20e5f232
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.storage.block_content.field_hero_height
+  module:
+    - options
+id: block_content.hero.field_hero_height
+field_name: field_hero_height
+entity_type: block_content
+bundle: hero
+label: Height
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    value: tall
+default_value_callback: ''
+settings: {  }
+field_type: list_string
