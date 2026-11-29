@@ -93,6 +93,11 @@
   /* ---- Component-level tokens ---- */
   --header-bg: var(--color-bg);
   --header-text: var(--color-text);
+  --navbar-bg: var(--color-primary);
+  --navbar-text: var(--color-primary-contrast);
+  --navbar-accent: var(--color-primary-contrast);  /* hover/active underline */
+  --navbar-border-width: 0px;                     /* accent stripe above the nav */
+  --navbar-border-color: var(--color-accent);
   --utility-bg: var(--color-primary);
   --utility-text: var(--color-primary-contrast);
   --footer-bg: var(--color-surface-inverse);

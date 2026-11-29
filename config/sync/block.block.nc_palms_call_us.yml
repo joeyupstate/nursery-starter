@@ -1,0 +1,20 @@
+uuid: 8efdb541-b02c-49d0-87c9-37f50e39b321
+langcode: en
+status: true
+dependencies:
+  module:
+    - nursery_settings
+  theme:
+    - nc_palms
+id: nc_palms_call_us
+theme: nc_palms
+region: header_contact
+weight: 0
+provider: null
+plugin: nursery_call_us
+settings:
+  id: nursery_call_us
+  label: ''
+  label_display: '0'
+  provider: nursery_settings
+visibility: {  }

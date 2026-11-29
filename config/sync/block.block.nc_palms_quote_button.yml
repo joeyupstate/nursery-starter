@@ -1,0 +1,20 @@
+uuid: b2917af9-7299-43c6-ac97-2fb4c2499664
+langcode: en
+status: true
+dependencies:
+  module:
+    - nursery_settings
+  theme:
+    - nc_palms
+id: nc_palms_quote_button
+theme: nc_palms
+region: header_cta
+weight: 0
+provider: null
+plugin: nursery_quote_button
+settings:
+  id: nursery_quote_button
+  label: ''
+  label_display: '0'
+  provider: nursery_settings
+visibility: {  }

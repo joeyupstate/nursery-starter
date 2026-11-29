@@ -1,0 +1,20 @@
+{#
+/**
+ * @file
+ * Tap-to-call link, e.g. "Call Us Now! (919) 555-0142".
+ *
+ * Variables:
+ * - label: text before the number (optional).
+ * - phone: the number as displayed.
+ * - tel: tel: URI.
+ */
+#}
+<a class="call-us" href="{{ tel }}">
+  <svg class="call-us__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24">
+    <path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/>
+  </svg>
+  {% if label %}
+    <span class="call-us__label">{{ label }}</span>
+  {% endif %}
+  <span class="call-us__number">{{ phone }}</span>
+</a>

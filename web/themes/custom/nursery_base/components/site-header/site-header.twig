@@ -3,11 +3,15 @@
  * @file
  * Site header component.
  *
- * Slots: utility, branding, navigation, cta.
+ * Slots: utility, branding, cta, contact, navigation.
  * Props: menu_label.
  */
 #}
 {% set nav_id = 'site-header-nav' %}
+{% set has_nav = navigation|render|trim %}
+{% set has_cta = cta|render|trim %}
+{% set has_contact = contact|render|trim %}
+
 <header class="site-header" data-site-header>
   {% if utility|render|trim %}
     <div class="site-header__utility">
@@ -22,7 +26,18 @@
       {{ branding }}
     </div>
 
-    {% if navigation|render|trim or cta|render|trim %}
+    {% if has_cta or has_contact %}
+      <div class="site-header__actions">
+        {% if has_cta %}
+          <div class="site-header__cta">{{ cta }}</div>
+        {% endif %}
+        {% if has_contact %}
+          <div class="site-header__contact">{{ contact }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if has_nav %}
       <button
         type="button"
         class="site-header__toggle"
@@ -35,15 +50,14 @@
         </span>
         <span class="site-header__toggle-label">{{ menu_label|default('Menu'|t) }}</span>
       </button>
-
-      <div class="site-header__nav" id="{{ nav_id }}" data-site-header-nav>
-        {{ navigation }}
-        {% if cta|render|trim %}
-          <div class="site-header__cta">
-            {{ cta }}
-          </div>
-        {% endif %}
-      </div>
     {% endif %}
   </div>
+
+  {% if has_nav %}
+    <div class="site-header__navbar" id="{{ nav_id }}" data-site-header-nav>
+      <div class="container">
+        {{ navigation }}
+      </div>
+    </div>
+  {% endif %}
 </header>

@@ -1,0 +1,7 @@
+nursery_settings.settings:
+  path: '/admin/config/system/site-details'
+  defaults:
+    _form: '\Drupal\nursery_settings\Form\SettingsForm'
+    _title: 'Business details'
+  requirements:
+    _permission: 'administer nursery settings'

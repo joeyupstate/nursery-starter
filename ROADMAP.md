@@ -33,7 +33,8 @@ Goal: a starter platform that produces a standard nursery client site in
 - [x] SDC site header (utility bar, branding, nav, CTA slot, accessible mobile toggle) and site footer
 - [x] Full-width Layout Builder pages vs contained default pages
 - [x] Placeholder logo, preview pages and main menu, `/style-test` page
-- [ ] Owner design feedback round(s)
+- [x] Feedback round 1: header rebuilt (menu bar below logo; Free Quote + Call Us Now on the right)
+- [ ] Further design feedback rounds
 
 ## Phase 3: Components (SDC)
 
@@ -53,7 +54,8 @@ Goal: a starter platform that produces a standard nursery client site in
 ## Phase 5: Demo site pages
 
 - [ ] Home, About, Wholesale, Gallery, Contact
-- [ ] `nursery_settings` module: phone, address, hours, socials (no hardcoding)
+- [x] `nursery_settings` module: phone, email, call/quote labels, quote link + header blocks (pulled forward)
+- [ ] `nursery_settings`: address, hours, social links + footer usage
 - [ ] NC Palms demo content
 
 ## Phase 6: Recipes and reusability
@@ -93,4 +95,5 @@ Goal: a starter platform that produces a standard nursery client site in
 | 2026-11-29 | Client theme per client (`nc_palms`) on shared `nursery_base` | Branding changes are isolated to tokens + fonts + logo |
 | 2026-11-29 | Tokens as CSS custom properties; Sass only for authoring | Clients can be rebranded without recompiling the base theme |
 | 2026-11-29 | Self-hosted fonts (Fraunces, Inter) | Performance and privacy (no Google Fonts requests) |
+| 2026-11-29 | Business details in a small custom config module | Phone/quote link editable by the client; blocks read from it, so templates stay client-neutral |
 | 2026-11-29 | Build on core recipes (page type, editor role, responsive images) | Drupal 11.4 standard install is minimal; recipes are the core-supported way to add features |

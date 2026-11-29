@@ -83,6 +83,11 @@
 
   /* Components */
   --header-bg: var(--color-bg);
+  --navbar-bg: var(--color-primary);
+  --navbar-text: var(--color-bg);
+  --navbar-accent: var(--color-surface);
+  --navbar-border-width: 4px;                     /* clay stripe above the nav */
+  --navbar-border-color: var(--color-accent);
   --utility-bg: var(--color-primary);
   --utility-text: var(--color-surface);
   --footer-bg: var(--color-surface-inverse);

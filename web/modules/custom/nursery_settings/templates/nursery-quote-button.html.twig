@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Quote request button.
+ *
+ * Variables:
+ * - label: button text.
+ * - url: link target.
+ */
+#}
+<a class="button button--accent quote-button" href="{{ url }}">
+  <svg class="quote-button__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
+    <path fill="currentColor" d="M9 2h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V3a1 1 0 0 1 1-1zm0 2v2h6V4H9zm-1 7v2h8v-2H8zm0 4v2h5v-2H8z"/>
+  </svg>
+  {{ label }}
+</a>

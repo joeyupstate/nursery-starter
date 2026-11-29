@@ -14,6 +14,7 @@ project grows.
 | Local site | https://nursery-starter.ddev.site |
 | Admin login | `ddev drush uli` (prints a one-time login link) |
 | Admin username | `admin` (the password is in your password manager, not in the repo) |
+| Business details (phone, email, quote link) | https://nursery-starter.ddev.site/admin/config/system/site-details |
 | Style test page | https://nursery-starter.ddev.site/style-test (typography/color review) |
 | Email catcher (Mailpit) | https://nursery-starter.ddev.site:8026 or `ddev mailpit` |
 | Database (inside DDEV) | host `db`, database `db`, user `db`, password `db` (local only) |
@@ -159,6 +160,12 @@ ddev drush updb -y && ddev drush cex -y
 | webform (+ webform_ui) | Quote requests and contact forms, with stored submissions |
 | layout_builder_restrictions | Limits which blocks and layouts editors can use in Layout Builder |
 
+### Custom modules
+
+| Module | Purpose |
+|---|---|
+| nursery_settings | **Business details** form (`/admin/config/system/site-details`): phone, public email, "Call Us Now!" text, quote button label and link. Provides the **Call us** and **Quote button** blocks (block category "Nursery Starter"). Content editors can edit it. Nothing client-specific is hardcoded in templates. |
+
 ### Key core modules
 
 | Module | Purpose |
@@ -243,13 +250,27 @@ Change these in the client's `scss/brand.scss`:
 | Type | `--font-heading`, `--font-body`, `--font-weight-heading`, `--font-size-xs` … `--font-size-4xl` (fluid) |
 | Space | `--space-1` … `--space-10`, `--section-spacing`, `--container-max`, `--container-gutter` |
 | Shape | `--radius-sm/md/lg/pill`, `--button-radius`, `--card-radius`, `--shadow-sm/md/lg` |
-| Components | `--header-bg`, `--utility-bg`, `--footer-bg`, `--footer-text` |
+| Components | `--header-bg`, `--navbar-bg`, `--navbar-text`, `--navbar-accent`, `--navbar-border-width` / `--navbar-border-color` (the stripe above the nav), `--utility-bg`, `--footer-bg`, `--footer-text` |
 
 Check WCAG contrast (at least 4.5:1 for text) whenever you change a color.
 
+### Header layout
+
+Modeled on a classic local-business header:
+
+- **Desktop:** logo on the left; on the right, the **Free Quote** button
+  above a large **"Call Us Now! (phone)"** line. Below that, a full-width
+  navigation bar with a clay accent stripe.
+- **Mobile:** logo + Menu button, then Free Quote and a tap-to-call button
+  side by side; the menu opens as a green panel.
+
+Change the phone number or button text at Configuration → System →
+Business details, not in code.
+
 ### Regions (Block layout)
 
-`utility` (top bar), `header` (branding), `primary_menu`, `header_cta`,
+`utility` (top bar), `header` (branding), `primary_menu`, `header_cta`
+(Quote button block), `header_contact` (Call us block),
 `breadcrumb`, `highlighted`, `help`, `content`, `sidebar`,
 `footer_first` / `footer_second` / `footer_third`, `footer_bottom`.
 

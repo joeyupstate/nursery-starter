@@ -1,0 +1,19 @@
+nursery_settings.settings:
+  type: config_object
+  label: 'Nursery business details'
+  mapping:
+    phone:
+      type: string
+      label: 'Phone number (as displayed)'
+    email:
+      type: email
+      label: 'Public email address'
+    call_label:
+      type: label
+      label: 'Call to action text before the phone number'
+    quote_label:
+      type: label
+      label: 'Quote button label'
+    quote_url:
+      type: string
+      label: 'Quote button link'

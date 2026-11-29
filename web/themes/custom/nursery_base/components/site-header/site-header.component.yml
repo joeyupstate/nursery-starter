@@ -2,22 +2,26 @@ $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schema
 name: Site header
 status: stable
 description: >
-  Global site header: optional utility bar, branding, primary navigation and a
-  call-to-action area. Collapses navigation behind a toggle button on small
-  screens.
+  Global site header. Desktop: optional utility bar; a main row with branding
+  on the left and actions (quote button above a "call us" line) on the right;
+  then a full-width navigation bar. Mobile: branding and a menu toggle, an
+  actions row (quote + tap-to-call), and a collapsible navigation panel.
 slots:
   utility:
     title: Utility bar
-    description: Small top bar content, such as phone, hours or secondary links.
+    description: Small top bar content, such as hours or a promo message.
   branding:
     title: Branding
     description: Logo and/or site name (usually the Site branding block).
-  navigation:
-    title: Navigation
-    description: Primary menu.
   cta:
     title: Call to action
-    description: Header button, for example "Request a Quote".
+    description: Primary header button, for example "Free Quote".
+  contact:
+    title: Contact
+    description: Phone call-to-action, for example "Call Us Now! (919) 555-0142".
+  navigation:
+    title: Navigation
+    description: Primary menu, shown in the full-width navigation bar.
 props:
   type: object
   properties:

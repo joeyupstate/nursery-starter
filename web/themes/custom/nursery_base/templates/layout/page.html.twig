@@ -12,7 +12,7 @@
  *   Builder. Its sections are then full-width bands instead of sitting in a
  *   container.
  *
- * Regions: utility, header, primary_menu, header_cta, breadcrumb,
+ * Regions: utility, header, primary_menu, header_cta, header_contact, breadcrumb,
  * highlighted, help, content, sidebar, footer_first, footer_second,
  * footer_third, footer_bottom.
  */
@@ -22,8 +22,9 @@
   {% include 'nursery_base:site-header' with {
     utility: page.utility,
     branding: page.header,
-    navigation: page.primary_menu,
     cta: page.header_cta,
+    contact: page.header_contact,
+    navigation: page.primary_menu,
   } only %}
 
   <main class="site-main" id="main">
