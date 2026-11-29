@@ -284,7 +284,8 @@ the `--hero-overlay-*` tokens. The split layout's panel color is
 `--hero-panel-bg` / `--hero-panel-text`; the curve is
 `--hero-curve-width` (how far it bulges), `--hero-curve-border-color` and
 `--hero-curve-border-width`. Hero type sizes: `--hero-heading-size`,
-`--hero-text-size`. The split layout suits square or
+`--hero-text-size`. Split proportions: `--hero-split-photo-width` (photo
+column, default 56% of the screen) and `--hero-split-height`. The split layout suits square or
 portrait photos; the background layout suits wide landscape photos.
 
 **Full-width section layout** (`nursery_full_width`, defined in

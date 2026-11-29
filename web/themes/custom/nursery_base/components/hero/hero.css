@@ -125,9 +125,9 @@
 
 @media (min-width: 64em) {
   .hero--split {
-    grid-template-columns: minmax(0, 1fr) min(48vw, 46rem);
+    grid-template-columns: minmax(0, 1fr) var(--hero-split-photo-width);
     align-items: stretch;
-    min-height: min(48vw, 46rem);
+    min-height: var(--hero-split-height);
     background: var(--hero-panel-bg);
     color: var(--hero-panel-text);
   }
@@ -139,6 +139,8 @@
     grid-row: 1;
   }
   .hero--split .hero__media img {
+    position: absolute;
+    inset: 0;
     object-position: 50% 50%;
   }
   .hero--split .hero__curve {

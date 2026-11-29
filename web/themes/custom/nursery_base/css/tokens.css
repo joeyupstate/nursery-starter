@@ -96,7 +96,9 @@
   --hero-panel-text: var(--color-primary-contrast);
   --hero-heading-size: var(--font-size-3xl);
   --hero-text-size: var(--font-size-base);
-  --hero-curve-width: clamp(2.5rem, 5vw, 5rem); /* how far the curve bulges */
+  --hero-curve-width: clamp(4rem, 9vw, 9rem); /* how far the curve bulges */
+  --hero-split-photo-width: min(56vw, 64rem); /* photo column width (split layout) */
+  --hero-split-height: min(48vw, 46rem); /* split hero height on desktop */
   --hero-curve-border-color: var(--color-accent); /* line along the split curve */
   --hero-curve-border-width: 4px;
   --hero-height-medium: clamp(22rem, 55vh, 34rem);
