@@ -54,14 +54,25 @@ final class SettingsForm extends ConfigFormBase {
     ];
     $form['header']['quote_label'] = [
       '#type' => 'textfield',
-      '#title' => $this->t('Quote button label'),
+      '#title' => $this->t('Header button label'),
+      '#description' => $this->t('The accent button at the top right, for example "Free Quote" or "Shop Now".'),
       '#config_target' => 'nursery_settings.settings:quote_label',
     ];
     $form['header']['quote_url'] = [
       '#type' => 'textfield',
-      '#title' => $this->t('Quote button link'),
+      '#title' => $this->t('Header button link'),
       '#description' => $this->t('A site path such as /contact, or a full URL starting with https://.'),
       '#config_target' => 'nursery_settings.settings:quote_url',
+    ];
+    $form['header']['quote_icon'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Header button icon'),
+      '#options' => [
+        'quote' => $this->t('Clipboard (quotes)'),
+        'shop' => $this->t('Shopping bag (shop)'),
+        'none' => $this->t('No icon'),
+      ],
+      '#config_target' => 'nursery_settings.settings:quote_icon',
     ];
 
     return parent::buildForm($form, $form_state);

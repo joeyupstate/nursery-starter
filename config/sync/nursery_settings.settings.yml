@@ -3,5 +3,6 @@ _core:
 phone: '(919) 555-0142'
 email: info@ncpalms.example
 call_label: 'Call Us Now!'
-quote_label: 'Free Quote'
-quote_url: /contact
+quote_label: 'Shop Now'
+quote_url: /plants
+quote_icon: shop

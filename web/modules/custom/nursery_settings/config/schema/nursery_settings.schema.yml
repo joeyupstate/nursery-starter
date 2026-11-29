@@ -17,3 +17,6 @@ nursery_settings.settings:
     quote_url:
       type: string
       label: 'Quote button link'
+    quote_icon:
+      type: string
+      label: 'Header button icon (quote, shop or none)'

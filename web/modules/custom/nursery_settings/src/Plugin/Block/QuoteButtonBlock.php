@@ -53,6 +53,7 @@ final class QuoteButtonBlock extends BlockBase implements ContainerFactoryPlugin
         '#theme' => 'nursery_quote_button',
         '#label' => $label,
         '#url' => $url->toString(),
+        '#icon' => $config->get('quote_icon') ?? 'quote',
       ];
     }
     CacheableMetadata::createFromObject($config)->applyTo($build);

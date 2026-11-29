@@ -166,7 +166,7 @@ ddev drush updb -y && ddev drush cex -y
 
 | Module | Purpose |
 |---|---|
-| nursery_settings | **Business details** form (`/admin/config/system/site-details`): phone, public email, "Call Us Now!" text, quote button label and link. Provides the **Call us** and **Quote button** blocks (block category "Nursery Starter"). Content editors can edit it. Nothing client-specific is hardcoded in templates. |
+| nursery_settings | **Business details** form (`/admin/config/system/site-details`): phone, public email, "Call Us Now!" text, and the header button label, link and icon (clipboard, shopping bag or none; NC Palms uses "Shop Now" → /plants). Provides the **Call us** and **Quote button** blocks (block category "Nursery Starter"). Content editors can edit it. Nothing client-specific is hardcoded in templates. |
 
 ### Content model: Plant
 
