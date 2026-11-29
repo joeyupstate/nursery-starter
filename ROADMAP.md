@@ -56,7 +56,8 @@ Goal: a starter platform that produces a standard nursery client site in
 
 ## Phase 5: Demo site pages
 
-- [ ] Home, About, Wholesale, Gallery, Contact
+- [ ] Home, About, Wholesale, Gallery, Contact, Installation
+- [ ] Growing Guide (in the main menu; placeholder page now): growing instructions per palm. The "Proven Cold Hardy" benefit blurb refers to it, so link to it once it has content
 - [x] `nursery_settings` module: phone, email, call/quote labels, quote link + header blocks (pulled forward)
 - [ ] `nursery_settings`: address, hours, social links + footer usage
 - [ ] NC Palms demo content
