@@ -18,6 +18,9 @@ settings:
       value: palm
       label: 'Palm tree'
     -
+      value: nc_map
+      label: 'North Carolina map'
+    -
       value: snowflake
       label: Snowflake
     -

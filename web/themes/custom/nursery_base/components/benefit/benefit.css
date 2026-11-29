@@ -37,3 +37,7 @@
   margin: 0;
   color: var(--color-text-muted);
 }
+
+.benefit__glyph-fill {
+  fill: var(--benefit-badge-icon);
+}

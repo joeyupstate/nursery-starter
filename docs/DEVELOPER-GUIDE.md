@@ -299,7 +299,7 @@ Business details, not in code.
 
 | **Plant card** | Not added directly: shown automatically for Plant content. Two variants: **default** (node view mode *Card*: 4:3 image, name, Latin name, zone, height, availability badge; for the catalog) and **feature** (view mode *Feature card*: tall 3:4 photo with name and Latin name overlaid; for teasers like the homepage slider). The whole card links to the plant page. |
 | **Card slider** | Centered heading, a swipeable row of cards with round previous/next arrows on the left and right edges (tablet and up; the arrow fades out at each end), and an optional centered footer link. No library, no visible scrollbar. Used by the *Palms we grow* view. |
-| **Benefit** | A benefit blurb: a rosette badge with an icon (check, palm, snowflake, leaf, truck, shovel, star, shield, sun), a title and a sentence or two. Comes from the *Benefit* block type. Place several in a *Benefit blurbs* section. Colors come from `--benefit-badge-bg`, `--benefit-badge-icon` and `--benefit-title-color`. |
+| **Benefit** | A benefit blurb: a rosette badge with an icon (check, palm, nc_map (North Carolina outline), snowflake, leaf, truck, shovel, star, shield, sun), a title and a sentence or two. Comes from the *Benefit* block type. Place several in a *Benefit blurbs* section. Colors come from `--benefit-badge-bg`, `--benefit-badge-icon` and `--benefit-title-color`. |
 | **Palms We Grow** | In Layout Builder: *Add block → Nursery Starter → Palms we grow (card slider)*. Lists published Plants in the *Palms* category as photo-first feature cards, sorted by each plant's **Display order**. |
 
 **Hero photos:** use landscape images at least **2400px wide**. Images
