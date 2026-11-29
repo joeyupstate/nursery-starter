@@ -1,0 +1,21 @@
+uuid: 4423b950-9fa7-4b2c-92d0-f4f3ac39e053
+langcode: en
+status: true
+dependencies: {  }
+name: card
+label: 'Card (4:3, 800×600)'
+effects:
+  d856823e-4aef-49b7-b73b-2b3af5ffd0c9:
+    uuid: d856823e-4aef-49b7-b73b-2b3af5ffd0c9
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 800
+      height: 600
+      anchor: center-center
+  2df1d230-cdc5-4a90-8a87-a675e049a591:
+    uuid: 2df1d230-cdc5-4a90-8a87-a675e049a591
+    id: image_convert
+    weight: 100
+    data:
+      extension: webp

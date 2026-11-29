@@ -1,0 +1,12 @@
+{#
+/**
+ * @file
+ * "Palms we grow" rows: each row is a slide for the card slider.
+ * The slider itself wraps these in views-view--palms-we-grow.html.twig.
+ */
+#}
+{% for row in rows %}
+  <li{{ row.attributes.addClass('card-slider__slide') }}>
+    {{ row.content }}
+  </li>
+{% endfor %}

@@ -1,0 +1,24 @@
+uuid: ce3b3358-2a8b-4f53-bd94-52fd86c235ce
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_plant_category
+    - node.type.plant
+    - taxonomy.vocabulary.plant_category
+id: node.plant.field_plant_category
+field_name: field_plant_category
+entity_type: node
+bundle: plant
+label: Category
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      plant_category: plant_category
+field_type: entity_reference

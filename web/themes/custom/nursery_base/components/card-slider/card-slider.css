@@ -1,0 +1,109 @@
+/**
+ * @file
+ * Card slider component styles.
+ */
+.card-slider {
+  --_per-view: 1.15;
+  --_gap: var(--space-5);
+  position: relative;
+}
+@media (min-width: 36em) {
+  .card-slider {
+    --_per-view: 1.6;
+  }
+}
+@media (min-width: 48em) {
+  .card-slider {
+    --_per-view: 2.3;
+  }
+}
+@media (min-width: 64em) {
+  .card-slider {
+    --_per-view: 3;
+  }
+}
+@media (min-width: 80em) {
+  .card-slider {
+    --_per-view: 4;
+  }
+}
+
+.card-slider__track {
+  display: grid;
+  grid-auto-columns: calc((100% - (var(--_per-view) - 1) * var(--_gap)) / var(--_per-view));
+  grid-auto-flow: column;
+  gap: var(--_gap);
+  margin: 0;
+  padding: var(--space-2) var(--space-1) var(--space-5);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-1);
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+  list-style: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-slider__track {
+    scroll-behavior: auto;
+  }
+}
+
+.card-slider__slide {
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.card-slider__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.card-slider__heading > :last-child {
+  margin-bottom: 0;
+}
+
+.card-slider__controls {
+  display: none;
+  flex: none;
+}
+@media (min-width: 48em) {
+  .card-slider__controls {
+    display: flex;
+    gap: var(--space-2);
+  }
+}
+
+.card-slider__footer {
+  margin-top: var(--space-4);
+  text-align: center;
+}
+
+.card-slider.is-static .card-slider__controls {
+  display: none;
+}
+
+.card-slider__button {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast);
+}
+.card-slider__button:hover:not(:disabled) {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+.card-slider__button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

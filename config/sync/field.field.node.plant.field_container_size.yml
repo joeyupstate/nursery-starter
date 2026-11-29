@@ -1,0 +1,24 @@
+uuid: aa1bca1b-cb1b-4e53-a363-bc714c98223a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_container_size
+    - node.type.plant
+    - taxonomy.vocabulary.container_size
+id: node.plant.field_container_size
+field_name: field_container_size
+entity_type: node
+bundle: plant
+label: 'Container sizes'
+description: 'Sizes currently offered.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      container_size: container_size
+field_type: entity_reference

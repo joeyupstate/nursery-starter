@@ -1,0 +1,23 @@
+uuid: 12be6db3-8114-4371-abfc-9a47997f1033
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_availability
+    - node.type.plant
+  module:
+    - options
+id: node.plant.field_availability
+field_name: field_availability
+entity_type: node
+bundle: plant
+label: Availability
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    value: in_stock
+default_value_callback: ''
+settings: {  }
+field_type: list_string

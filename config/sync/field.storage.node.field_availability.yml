@@ -1,0 +1,33 @@
+uuid: 518efc7a-9461-4de7-b9ec-5af56c8072d5
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_availability
+field_name: field_availability
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: in_stock
+      label: 'In stock'
+    -
+      value: limited
+      label: 'Limited supply'
+    -
+      value: coming_soon
+      label: 'Coming soon'
+    -
+      value: sold_out
+      label: 'Sold out'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

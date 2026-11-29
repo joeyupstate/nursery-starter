@@ -1,0 +1,11 @@
+uuid: 05060d6b-c73d-4ec2-8499-f88da7832e52
+langcode: en
+status: true
+dependencies: {  }
+name: Plant
+type: plant
+description: 'A plant the nursery grows or sells. Shown in the catalog, cards and sliders.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

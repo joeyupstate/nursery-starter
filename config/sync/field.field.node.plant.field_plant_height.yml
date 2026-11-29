@@ -1,0 +1,19 @@
+uuid: 497b7627-5dc2-4223-86d8-1b1eecb3f6e0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_plant_height
+    - node.type.plant
+id: node.plant.field_plant_height
+field_name: field_plant_height
+entity_type: node
+bundle: plant
+label: 'Mature height'
+description: 'e.g. 10–25 ft'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

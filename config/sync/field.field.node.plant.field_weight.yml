@@ -1,0 +1,25 @@
+uuid: c709d9e3-8fa1-4739-94af-955a2e7ad1eb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_weight
+    - node.type.plant
+id: node.plant.field_weight
+field_name: field_weight
+entity_type: node
+bundle: plant
+label: 'Display order'
+description: 'Lower numbers appear first in sliders and the catalog.'
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

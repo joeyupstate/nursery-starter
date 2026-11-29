@@ -1,0 +1,69 @@
+uuid: eae7e591-fdc5-47b8-9e09-03869247fa95
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_hardiness_zone
+field_name: field_hardiness_zone
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: 4a
+      label: 'Zone 4a'
+    -
+      value: 4b
+      label: 'Zone 4b'
+    -
+      value: 5a
+      label: 'Zone 5a'
+    -
+      value: 5b
+      label: 'Zone 5b'
+    -
+      value: 6a
+      label: 'Zone 6a'
+    -
+      value: 6b
+      label: 'Zone 6b'
+    -
+      value: 7a
+      label: 'Zone 7a'
+    -
+      value: 7b
+      label: 'Zone 7b'
+    -
+      value: 8a
+      label: 'Zone 8a'
+    -
+      value: 8b
+      label: 'Zone 8b'
+    -
+      value: 9a
+      label: 'Zone 9a'
+    -
+      value: 9b
+      label: 'Zone 9b'
+    -
+      value: 10a
+      label: 'Zone 10a'
+    -
+      value: 10b
+      label: 'Zone 10b'
+    -
+      value: 11a
+      label: 'Zone 11a'
+    -
+      value: 11b
+      label: 'Zone 11b'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,24 @@
+uuid: 7a3e87a8-cffe-46a5-8fce-550906b2b70d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_plant_images
+    - media.type.image
+    - node.type.plant
+id: node.plant.field_plant_images
+field_name: field_plant_images
+entity_type: node
+bundle: plant
+label: Images
+description: 'The first image is used on cards.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

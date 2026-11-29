@@ -1,0 +1,46 @@
+{#
+/**
+ * @file
+ * Plant card component.
+ *
+ * The title link is stretched over the whole card (one link per card, so
+ * screen readers hear the plant name once).
+ */
+#}
+{% set h = 'h' ~ (heading_level|default(3)) %}
+<article{{ attributes.addClass('plant-card') }}>
+  <div class="plant-card__media">
+    {% if image|render|trim %}
+      {{ image }}
+    {% else %}
+      <div class="plant-card__placeholder" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="64" height="64" focusable="false">
+          <path fill="currentColor" d="M33 58c-1-10-1-19 1-29l-2-.4c-2 10-2 19-1 29.4zM34 29c-5-7-13-8-20-5 7 0 13 2 20 5zm0 0c5-7 13-8 20-5-7 0-13 2-20 5zm0 0c-3-7-3-12 0-16 0 5 1 10 0 16zm0 0c-8-2-15 1-18 8 4-4 10-6 18-8zm0 0c8-2 15 1 18 8-4-4-10-6-18-8z"/>
+        </svg>
+        <span>{{ 'Photo coming soon'|t }}</span>
+      </div>
+    {% endif %}
+    {% if availability %}
+      <span class="plant-card__badge plant-card__badge--{{ availability_status|default('in_stock')|clean_class }}">{{ availability }}</span>
+    {% endif %}
+  </div>
+
+  <div class="plant-card__body">
+    <{{ h }} class="plant-card__title">
+      <a href="{{ url }}" class="plant-card__link">{{ title }}</a>
+    </{{ h }}>
+    {% if scientific_name %}
+      <p class="plant-card__latin"><i lang="la">{{ scientific_name }}</i></p>
+    {% endif %}
+    {% if zone or height %}
+      <ul class="plant-card__meta">
+        {% if zone %}
+          <li><span class="plant-card__meta-label">{{ 'Hardy to'|t }}</span> {{ 'Zone @zone'|t({'@zone': zone}) }}</li>
+        {% endif %}
+        {% if height %}
+          <li><span class="plant-card__meta-label">{{ 'Height'|t }}</span> {{ height }}</li>
+        {% endif %}
+      </ul>
+    {% endif %}
+  </div>
+</article>

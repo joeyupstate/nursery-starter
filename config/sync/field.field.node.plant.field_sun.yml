@@ -1,0 +1,21 @@
+uuid: 946ecc92-5b7b-4409-867a-71c435611d5f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sun
+    - node.type.plant
+  module:
+    - options
+id: node.plant.field_sun
+field_name: field_sun
+entity_type: node
+bundle: plant
+label: 'Sun requirements'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

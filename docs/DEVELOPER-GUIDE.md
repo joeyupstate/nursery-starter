@@ -14,6 +14,7 @@ project grows.
 | Local site | https://nursery-starter.ddev.site |
 | Admin login | `ddev drush uli` (prints a one-time login link) |
 | Admin username | `admin` (the password is in your password manager, not in the repo) |
+| Plants (add / edit) | https://nursery-starter.ddev.site/node/add/plant, or filter *Content* by type *Plant* |
 | Business details (phone, email, quote link) | https://nursery-starter.ddev.site/admin/config/system/site-details |
 | Front page | Node "Home" (`/node/7`) built with Layout Builder: *Layout* tab |
 | Style test page | https://nursery-starter.ddev.site/style-test (typography/color review) |
@@ -167,6 +168,25 @@ ddev drush updb -y && ddev drush cex -y
 |---|---|
 | nursery_settings | **Business details** form (`/admin/config/system/site-details`): phone, public email, "Call Us Now!" text, quote button label and link. Provides the **Call us** and **Quote button** blocks (block category "Nursery Starter"). Content editors can edit it. Nothing client-specific is hardcoded in templates. |
 
+### Content model: Plant
+
+| Field | Notes |
+|---|---|
+| Common name | The node title |
+| Scientific name | Shown in italics under the name |
+| Category | Taxonomy *Plant categories* (Palms, Trees, …) |
+| Description | Body; its **summary** is for cards and teasers |
+| Images | Media (image), multiple; the first is used on cards |
+| Cold hardy to (USDA zone) | e.g. 7b |
+| Mature height | Free text, e.g. 10–25 ft |
+| Sun requirements | Full sun / part shade / full shade |
+| Container sizes | Taxonomy *Container sizes* |
+| Price | Optional; empty means "call for pricing" |
+| Availability | In stock / limited / coming soon / sold out (badge on cards) |
+| Display order | Lower numbers first in sliders and the catalog |
+
+Plant URLs: `/plants/[common-name]`.
+
 ### Key core modules
 
 | Module | Purpose |
@@ -233,7 +253,9 @@ nursery_base/
 ├── components/             Single Directory Components (one folder each)
 │   ├── site-header/        .component.yml, .twig, .scss -> .css, .js
 │   ├── site-footer/
-│   └── hero/
+│   ├── hero/
+│   ├── plant-card/
+│   └── card-slider/        (+ .js: arrow buttons over native scroll-snap)
 ├── templates/              Twig overrides (page, branding block, main menu, ...)
 ├── src/Hook/               Theme hooks (OOP), e.g. preprocess_page
 ├── nursery_base.info.yml   Regions + global libraries
@@ -274,6 +296,10 @@ Business details, not in code.
 | Component | How editors use it |
 |---|---|
 | **Hero** | In Layout Builder: *Add section → Full width (edge to edge)*, then *Add block → Create content block → Hero*. Fields: heading, text, **layout** (*Photo background*, or *Photo right with curve*: on desktop the whole photo shows on the right, uncropped, with the text on a colored panel and a curved, bordered edge between them; phones use the photo background), background image (Media Library), image focus (top/center/bottom: which part of the photo stays visible when cropped), primary and secondary buttons, height (medium/tall/full screen), text alignment (left/center). On the front page the hero heading is the page's `<h1>`, and the page title block is hidden there. |
+
+| **Plant card** | Not added directly: shown automatically for Plant content (node view mode *Card*). Shows the first image, common name, Latin name, hardiness zone, height and an availability badge. The whole card links to the plant page. |
+| **Card slider** | Wraps a list of cards in a swipeable row with previous/next arrows (no library). Used by the *Palms we grow* view. |
+| **Palms We Grow** | In Layout Builder: *Add block → Nursery Starter → Palms we grow (card slider)*. Lists published Plants in the *Palms* category, sorted by each plant's **Display order**. |
 
 **Hero photos:** use landscape images at least **2400px wide**. Images
 are scaled to 640/1024/1600/2400px WebP versions and the browser picks the

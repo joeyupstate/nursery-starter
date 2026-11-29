@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Plant node, "Card" view mode -> nursery_base:plant-card component.
+ *
+ * Only the first image is shown on the card.
+ */
+#}
+{% set availability_key = node.field_availability.value %}
+{% include 'nursery_base:plant-card' with {
+  title: label|render|striptags|trim,
+  scientific_name: node.field_scientific_name.value,
+  url: url,
+  zone: node.field_hardiness_zone.value,
+  height: node.field_plant_height.value,
+  availability: content.field_availability|render|striptags|trim,
+  availability_status: availability_key,
+  image: content.field_plant_images.0,
+} only %}

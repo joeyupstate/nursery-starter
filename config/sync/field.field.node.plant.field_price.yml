@@ -1,0 +1,23 @@
+uuid: 36686d8e-844f-4f61-8e7e-e002b5a2e8d4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_price
+    - node.type.plant
+id: node.plant.field_price
+field_name: field_price
+entity_type: node
+bundle: plant
+label: 'Price (optional)'
+description: 'Leave empty to show "Call for pricing".'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: $
+  suffix: ''
+field_type: decimal

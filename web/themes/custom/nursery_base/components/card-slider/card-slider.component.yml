@@ -1,0 +1,27 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Card slider
+status: stable
+description: >
+  Horizontal slider for cards. Uses native scrolling with scroll-snap (swipe
+  on touch, shift+wheel or trackpad on desktop) plus previous/next buttons.
+  No third-party library. Shows ~1.2 cards on phones up to 4 on wide screens.
+props:
+  type: object
+  properties:
+    label:
+      type: string
+      title: Accessible name for the slider region
+slots:
+  heading:
+    title: Heading
+    description: Optional section heading, shown on the same row as the arrows.
+  footer:
+    title: Footer
+    description: Optional content below the slider, e.g. a "View all" link.
+  slides:
+    title: Slides
+    description: A list of <li class="card-slider__slide"> elements.
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once

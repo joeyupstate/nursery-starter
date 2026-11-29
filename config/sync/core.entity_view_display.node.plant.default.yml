@@ -1,0 +1,111 @@
+uuid: d9004538-5a04-4f04-b810-69efd3f390b0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.plant.body
+    - field.field.node.plant.field_availability
+    - field.field.node.plant.field_container_size
+    - field.field.node.plant.field_hardiness_zone
+    - field.field.node.plant.field_plant_category
+    - field.field.node.plant.field_plant_height
+    - field.field.node.plant.field_plant_images
+    - field.field.node.plant.field_price
+    - field.field.node.plant.field_scientific_name
+    - field.field.node.plant.field_sun
+    - field.field.node.plant.field_weight
+    - node.type.plant
+  module:
+    - options
+    - text
+    - user
+id: node.plant.default
+targetEntityType: node
+bundle: plant
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_availability:
+    type: list_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_container_size:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_hardiness_zone:
+    type: list_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_plant_category:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_plant_height:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_plant_images:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: card
+      link: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_price:
+    type: number_decimal
+    label: inline
+    settings:
+      thousand_separator: ''
+      decimal_separator: .
+      scale: 2
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_scientific_name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_sun:
+    type: list_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+hidden:
+  field_weight: true
+  links: true

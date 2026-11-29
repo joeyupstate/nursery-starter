@@ -41,13 +41,15 @@ Goal: a starter platform that produces a standard nursery client site in
 - [x] Header and navigation (rebuilt per feedback), footer (basic)
 - [x] Hero banner: SDC + "Hero" block type + full-width Layout Builder section, responsive WebP
 - [ ] Image + text, call to action
-- [ ] Plant card, image gallery, contact form wrapper
+- [x] Plant card + card slider (Palms We Grow on Home)
+- [ ] Image gallery, contact form wrapper
 - [ ] Building blocks: button, badge, section heading
 - [ ] Style-guide page
 
 ## Phase 4: Plant catalog
 
-- [ ] Plant content type and taxonomies (category, container size, USDA zone, sun)
+- [x] Plant content type and taxonomies (category, container size); zone/sun/availability as lists; display order
+- [x] Six NC Palms demo palms (needs photos)
 - [ ] Catalog View: keyword search and exposed filters
 - [ ] Plant page display
 - [ ] Webform quote request, with the plant filled in from the plant page

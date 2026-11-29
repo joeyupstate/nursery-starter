@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * "Palms we grow" view -> nursery_base:card-slider component.
+ *
+ * The view title is the section heading; the view's "more" link
+ * ("View all palms") is the slider footer.
+ */
+#}
+<div{{ attributes.addClass('view', 'view-palms-we-grow') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  {% set heading %}
+    {{ header }}
+    <h2 class="section-heading">{{ view.getTitle() }}</h2>
+  {% endset %}
+  {% if rows %}
+    {% include 'nursery_base:card-slider' with {
+      label: view.getTitle(),
+      heading: heading,
+      slides: rows,
+      footer: more,
+    } only %}
+  {% elseif empty %}
+    {{ heading }}
+    {{ empty }}
+  {% endif %}
+</div>

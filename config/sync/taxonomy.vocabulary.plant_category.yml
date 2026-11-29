@@ -1,0 +1,9 @@
+uuid: b8029385-9a0f-4445-b9d0-01ad94657f0b
+langcode: en
+status: true
+dependencies: {  }
+name: 'Plant categories'
+vid: plant_category
+description: null
+weight: 0
+new_revision: false

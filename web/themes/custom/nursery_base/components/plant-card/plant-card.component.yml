@@ -1,0 +1,41 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Plant card
+status: stable
+description: >
+  Card for a plant: image, common name, scientific name, hardiness zone,
+  height and availability. The whole card links to the plant page.
+props:
+  type: object
+  required:
+    - title
+    - url
+  properties:
+    title:
+      type: string
+      title: Common name
+    scientific_name:
+      type: string
+      title: Scientific name
+    url:
+      type: string
+      title: Link to the plant page
+    zone:
+      type: string
+      title: Cold hardy to (USDA zone), e.g. 7b
+    height:
+      type: string
+      title: Mature height
+    availability:
+      type: string
+      title: Availability label
+    availability_status:
+      type: string
+      title: Availability key (in_stock, limited, coming_soon, sold_out)
+    heading_level:
+      type: integer
+      enum: [2, 3, 4]
+      default: 3
+slots:
+  image:
+    title: Image
+    description: Rendered card image (4:3). A placeholder shows when empty.

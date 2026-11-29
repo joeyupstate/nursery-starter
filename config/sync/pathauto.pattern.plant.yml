@@ -1,0 +1,23 @@
+uuid: 8ad65265-30a5-415d-9522-b7db0068da7b
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.plant
+  module:
+    - node
+id: plant
+label: Plant
+type: 'canonical_entities:node'
+pattern: '/plants/[node:title]'
+selection_criteria:
+  c0a2793d-4ecf-4c72-9016-11b56f714991:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      plant: plant
+selection_logic: and
+weight: -5
+relationships: {  }

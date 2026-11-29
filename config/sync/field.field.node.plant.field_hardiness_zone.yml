@@ -1,0 +1,21 @@
+uuid: 64b3a52a-5cb3-4ea7-8351-8960698b71ce
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hardiness_zone
+    - node.type.plant
+  module:
+    - options
+id: node.plant.field_hardiness_zone
+field_name: field_hardiness_zone
+entity_type: node
+bundle: plant
+label: 'Cold hardy to (USDA zone)'
+description: 'The coldest USDA zone this plant reliably survives.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

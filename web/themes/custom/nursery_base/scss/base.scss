@@ -176,6 +176,30 @@ figcaption {
 
 // ---- Typographic helpers (reusable in Twig) ----
 
+// Section headings (h2) at the top of homepage bands and component sections.
+.section-heading {
+  margin-bottom: 0;
+  font-size: var(--font-size-3xl);
+}
+
+// "View all" style link with an arrow.
+.more-link a,
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-strong);
+
+  &::after {
+    content: "→";
+    transition: transform var(--transition-fast);
+  }
+
+  &:hover::after {
+    transform: translateX(3px);
+  }
+}
+
 .eyebrow {
   display: block;
   margin-bottom: var(--space-2);

@@ -1,0 +1,30 @@
+uuid: ca16d058-2aff-4512-85b1-1b331e26c110
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_sun
+field_name: field_sun
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: full_sun
+      label: 'Full sun'
+    -
+      value: part_shade
+      label: 'Part shade'
+    -
+      value: full_shade
+      label: 'Full shade'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

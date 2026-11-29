@@ -1,0 +1,9 @@
+uuid: f1b37d21-6e2c-4ab7-84a1-d589e2507ef5
+langcode: en
+status: true
+dependencies: {  }
+name: 'Container sizes'
+vid: container_size
+description: null
+weight: 0
+new_revision: false

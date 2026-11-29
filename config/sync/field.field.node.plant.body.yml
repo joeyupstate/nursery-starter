@@ -1,0 +1,24 @@
+uuid: 873f5560-b979-43a1-8c28-d2a94946f5ce
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.plant
+  module:
+    - text
+id: node.plant.body
+field_name: body
+entity_type: node
+bundle: plant
+label: Description
+description: 'The summary is used on cards.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

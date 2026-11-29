@@ -1,0 +1,11 @@
+uuid: 21c0929a-4517-48f5-8a1d-4b7a66e7a8f0
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.card
+label: Card
+description: null
+targetEntityType: media
+cache: true
