@@ -273,7 +273,7 @@ Business details, not in code.
 
 | Component | How editors use it |
 |---|---|
-| **Hero** | In Layout Builder: *Add section → Full width (edge to edge)*, then *Add block → Create content block → Hero*. Fields: heading, text, background image (Media Library), primary and secondary buttons, height (medium/tall/full screen), text alignment (left/center). On the front page the hero heading is the page's `<h1>`, and the page title block is hidden there. |
+| **Hero** | In Layout Builder: *Add section → Full width (edge to edge)*, then *Add block → Create content block → Hero*. Fields: heading, text, background image (Media Library), image focus (top/center/bottom: which part of the photo stays visible when cropped), primary and secondary buttons, height (medium/tall/full screen), text alignment (left/center). On the front page the hero heading is the page's `<h1>`, and the page title block is hidden there. |
 
 **Hero photos:** use landscape images at least **2400px wide**. Images
 are scaled to 640/1024/1600/2400px WebP versions and the browser picks the
