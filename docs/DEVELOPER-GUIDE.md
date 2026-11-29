@@ -273,7 +273,7 @@ Business details, not in code.
 
 | Component | How editors use it |
 |---|---|
-| **Hero** | In Layout Builder: *Add section → Full width (edge to edge)*, then *Add block → Create content block → Hero*. Fields: heading, text, **layout** (*Photo background*, or *Photo right with wave*: on desktop the whole photo shows on the right, uncropped, with the text on a colored panel and a wave edge between them; phones use the photo background), background image (Media Library), image focus (top/center/bottom: which part of the photo stays visible when cropped), primary and secondary buttons, height (medium/tall/full screen), text alignment (left/center). On the front page the hero heading is the page's `<h1>`, and the page title block is hidden there. |
+| **Hero** | In Layout Builder: *Add section → Full width (edge to edge)*, then *Add block → Create content block → Hero*. Fields: heading, text, **layout** (*Photo background*, or *Photo right with curve*: on desktop the whole photo shows on the right, uncropped, with the text on a colored panel and a curved, bordered edge between them; phones use the photo background), background image (Media Library), image focus (top/center/bottom: which part of the photo stays visible when cropped), primary and secondary buttons, height (medium/tall/full screen), text alignment (left/center). On the front page the hero heading is the page's `<h1>`, and the page title block is hidden there. |
 
 **Hero photos:** use landscape images at least **2400px wide**. Images
 are scaled to 640/1024/1600/2400px WebP versions and the browser picks the
@@ -281,7 +281,8 @@ right one (responsive style `hero`). Smaller originals are never upscaled,
 so they look soft on large screens. Choose the visible part of the photo
 with the block's **Image focus** setting, and adjust text readability with
 the `--hero-overlay-*` tokens. The split layout's panel color is
-`--hero-panel-bg` / `--hero-panel-text`. The split layout suits square or
+`--hero-panel-bg` / `--hero-panel-text`; the curve's border is
+`--hero-curve-border-color` / `--hero-curve-border-width`. The split layout suits square or
 portrait photos; the background layout suits wide landscape photos.
 
 **Full-width section layout** (`nursery_full_width`, defined in

@@ -138,11 +138,11 @@
 
 // ---- Split layout (desktop): text panel left, whole photo right ----
 //
-//   [ panel: heading, text, buttons  )~~ wave ~~( square photo, uncropped ]
+//   [ panel: heading, text, buttons  ) curved, bordered edge ( square photo ]
 //
 // Below lg the split hero falls back to the background layout.
 
-.hero__wave {
+.hero__curve {
   display: none;
 }
 
@@ -169,15 +169,25 @@
       }
     }
 
-    .hero__wave {
+    .hero__curve {
       position: absolute;
       z-index: 1;
       top: 0;
       left: -1px;
       display: block;
-      width: clamp(3rem, 7vw, 7rem);
+      width: clamp(4rem, 9vw, 9rem);
       height: 100%;
-      color: var(--hero-panel-bg);
+      overflow: visible;
+    }
+
+    .hero__curve-fill {
+      fill: var(--hero-panel-bg);
+    }
+
+    .hero__curve-border {
+      fill: none;
+      stroke: var(--hero-curve-border-color);
+      stroke-width: var(--hero-curve-border-width);
     }
 
     .hero__overlay {

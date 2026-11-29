@@ -20,9 +20,13 @@
     <div class="hero__media">
       {{ media }}
       {% if layout == 'split' %}
-        {# Organic edge between the text panel and the photo (desktop only). #}
-        <svg class="hero__wave" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path fill="currentColor" d="M0 0H58C98 120 22 250 52 380C82 510 104 600 62 720C26 820 70 930 48 1000H0Z"/>
+        {# Curved edge between the text panel and the photo (desktop only):
+           a filled arc in the panel color plus a border stroke along it.
+           non-scaling-stroke keeps the border width constant as the SVG
+           stretches to the hero height. #}
+        <svg class="hero__curve" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="hero__curve-fill" d="M0 0H30Q130 500 30 1000H0Z"/>
+          <path class="hero__curve-border" d="M30 0Q130 500 30 1000" vector-effect="non-scaling-stroke"/>
         </svg>
       {% endif %}
     </div>

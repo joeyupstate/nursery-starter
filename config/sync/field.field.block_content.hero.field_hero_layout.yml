@@ -12,7 +12,7 @@ field_name: field_hero_layout
 entity_type: block_content
 bundle: hero
 label: Layout
-description: 'Photo background: the photo fills the banner behind the text. Photo right with wave: on desktop the whole photo is shown on the right with the text on a colored panel; phones use the photo background.'
+description: 'Photo background: the photo fills the banner behind the text. Photo right with curve: on desktop the whole photo is shown on the right with the text on a colored panel and a curved, bordered edge; phones use the photo background.'
 required: true
 translatable: true
 default_value:

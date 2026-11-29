@@ -27,7 +27,7 @@ props:
       description: >
         background: photo fills the banner behind the text.
         split: on desktop, text on a colored panel and the whole photo on the
-        right with a wave edge; small screens use the background layout.
+        right with a curved, bordered edge; small screens use the background layout.
       enum: [background, split]
       default: background
     height:

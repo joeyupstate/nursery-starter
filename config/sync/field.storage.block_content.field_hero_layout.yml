@@ -16,7 +16,7 @@ settings:
       label: 'Photo background'
     -
       value: split
-      label: 'Photo right with wave (desktop)'
+      label: 'Photo right with curve (desktop)'
   allowed_values_function: ''
 module: options
 locked: false

@@ -119,7 +119,7 @@
   --color-focus: var(--hero-text);
 }
 
-.hero__wave {
+.hero__curve {
   display: none;
 }
 
@@ -141,15 +141,23 @@
   .hero--split .hero__media img {
     object-position: 50% 50%;
   }
-  .hero--split .hero__wave {
+  .hero--split .hero__curve {
     position: absolute;
     z-index: 1;
     top: 0;
     left: -1px;
     display: block;
-    width: clamp(3rem, 7vw, 7rem);
+    width: clamp(4rem, 9vw, 9rem);
     height: 100%;
-    color: var(--hero-panel-bg);
+    overflow: visible;
+  }
+  .hero--split .hero__curve-fill {
+    fill: var(--hero-panel-bg);
+  }
+  .hero--split .hero__curve-border {
+    fill: none;
+    stroke: var(--hero-curve-border-color);
+    stroke-width: var(--hero-curve-border-width);
   }
   .hero--split .hero__overlay {
     display: none;

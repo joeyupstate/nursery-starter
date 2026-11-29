@@ -105,6 +105,8 @@
   --hero-text: #ffffff;
   --hero-panel-bg: var(--color-primary);         /* split layout text panel */
   --hero-panel-text: var(--color-primary-contrast);
+  --hero-curve-border-color: var(--color-accent);  /* line along the split curve */
+  --hero-curve-border-width: 4px;
   --hero-height-medium: clamp(22rem, 55vh, 34rem);
   --hero-height-tall: clamp(26rem, 75vh, 46rem);
   --hero-height-full: 100svh;
