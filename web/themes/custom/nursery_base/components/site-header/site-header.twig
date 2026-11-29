@@ -1,0 +1,49 @@
+{#
+/**
+ * @file
+ * Site header component.
+ *
+ * Slots: utility, branding, navigation, cta.
+ * Props: menu_label.
+ */
+#}
+{% set nav_id = 'site-header-nav' %}
+<header class="site-header" data-site-header>
+  {% if utility|render|trim %}
+    <div class="site-header__utility">
+      <div class="container site-header__utility-inner">
+        {{ utility }}
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="container site-header__main">
+    <div class="site-header__branding">
+      {{ branding }}
+    </div>
+
+    {% if navigation|render|trim or cta|render|trim %}
+      <button
+        type="button"
+        class="site-header__toggle"
+        aria-expanded="false"
+        aria-controls="{{ nav_id }}"
+        data-site-header-toggle
+      >
+        <span class="site-header__toggle-icon" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="site-header__toggle-label">{{ menu_label|default('Menu'|t) }}</span>
+      </button>
+
+      <div class="site-header__nav" id="{{ nav_id }}" data-site-header-nav>
+        {{ navigation }}
+        {% if cta|render|trim %}
+          <div class="site-header__cta">
+            {{ cta }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</header>

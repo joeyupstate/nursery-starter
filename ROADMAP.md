@@ -23,13 +23,17 @@ Goal: a starter platform that produces a standard nursery client site in
 - [x] Developer guide: `docs/DEVELOPER-GUIDE.md`
 - [ ] Layout Builder restrictions configured (after components exist, phase 3)
 
-## Phase 2: Theme foundation
+## Phase 2: Theme foundation ✅
 
-- [ ] `nursery_base` theme generated from core starterkit
-- [ ] Design tokens (CSS custom properties): color, type, spacing, radius, shadows
-- [ ] Sass pipeline (`ddev npm run build` / `watch`), with compiled CSS committed
-- [ ] `nursery_client` sub-theme pattern (tokens + logo only)
-- [ ] NC Palms branding: earthy, cold-hardy palms
+- [x] `nursery_base` theme generated from core starterkit
+- [x] Design tokens (CSS custom properties): color, type, spacing, radius, shadows
+- [x] Sass pipeline (`ddev npm run build` / `watch`), compiled CSS committed
+- [x] `nc_palms` client sub-theme (tokens, fonts, logo only)
+- [x] NC Palms branding: forest/clay/sand/bark palette (WCAG AA checked), Fraunces + Inter self-hosted
+- [x] SDC site header (utility bar, branding, nav, CTA slot, accessible mobile toggle) and site footer
+- [x] Full-width Layout Builder pages vs contained default pages
+- [x] Placeholder logo, preview pages and main menu, `/style-test` page
+- [ ] Owner design feedback round(s)
 
 ## Phase 3: Components (SDC)
 
@@ -86,4 +90,7 @@ Goal: a starter platform that produces a standard nursery client site in
 | 2026-11-29 | Claro admin theme | Core, zero extra dependencies |
 | 2026-11-29 | Pantheon **sandbox** for prototypes/demos; production host chosen per client | Sandboxes are free; live plans (~$40–50/mo/site) or a shared VPS decided when a client signs |
 | 2026-11-29 | Core Navigation instead of admin_toolbar | Navigation is core's stable admin menu in 11.x; one less dependency |
+| 2026-11-29 | Client theme per client (`nc_palms`) on shared `nursery_base` | Branding changes are isolated to tokens + fonts + logo |
+| 2026-11-29 | Tokens as CSS custom properties; Sass only for authoring | Clients can be rebranded without recompiling the base theme |
+| 2026-11-29 | Self-hosted fonts (Fraunces, Inter) | Performance and privacy (no Google Fonts requests) |
 | 2026-11-29 | Build on core recipes (page type, editor role, responsive images) | Drupal 11.4 standard install is minimal; recipes are the core-supported way to add features |

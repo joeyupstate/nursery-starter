@@ -1,0 +1,23 @@
+uuid: bdec62eb-9ef0-470b-bf51-374c2a18e820
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - nc_palms
+id: nc_palms_branding
+theme: nc_palms
+region: header
+weight: 0
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: ''
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: true
+visibility: {  }

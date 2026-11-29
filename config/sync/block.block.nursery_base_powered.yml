@@ -1,0 +1,22 @@
+uuid: f5ec061e-e91f-4f79-998d-5df25caf3a4a
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - nursery_base
+_core:
+  default_config_hash: eYL19CLDyinGTWYQfBD1DswWzglEotE_kHnHx3AxTXM
+id: nursery_base_powered
+theme: nursery_base
+region: footer_bottom
+weight: 0
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Powered by Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

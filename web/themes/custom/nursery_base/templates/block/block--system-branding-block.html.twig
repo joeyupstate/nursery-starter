@@ -1,0 +1,35 @@
+{#
+/**
+ * @file
+ * Site branding block: logo, site name and slogan.
+ *
+ * The logo comes from the active theme's logo.svg (or the logo uploaded at
+ * Appearance > Settings), so each client theme supplies its own. Toggle the
+ * name and slogan in the block's settings.
+ */
+#}
+{% extends "block.html.twig" %}
+
+{% block content %}
+  <a href="{{ path('<front>') }}" rel="home" class="site-branding">
+    {% if site_logo %}
+      <img
+        src="{{ site_logo }}"
+        {# Decorative when the site name is shown beside it, to avoid repetition. #}
+        alt="{{ site_name ? '' : 'Home'|t }}"
+        class="site-branding__logo"
+        fetchpriority="high"
+      />
+    {% endif %}
+    {% if site_name or site_slogan %}
+      <span class="site-branding__text">
+        {% if site_name %}
+          <span class="site-branding__name">{{ site_name }}</span>
+        {% endif %}
+        {% if site_slogan %}
+          <span class="site-branding__slogan">{{ site_slogan }}</span>
+        {% endif %}
+      </span>
+    {% endif %}
+  </a>
+{% endblock %}

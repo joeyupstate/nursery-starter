@@ -1,0 +1,78 @@
+/**
+ * @file
+ * NC Palms brand: fonts and design token overrides.
+ *
+ * This is the ONLY file most client restyles need to touch. Every token is
+ * defined with a neutral default in nursery_base/scss/tokens.scss.
+ *
+ * Palette direction: cold-hardy palms, earthy. Forest green, clay/terracotta,
+ * sand and cream, bark brown. All text/background pairs pass WCAG AA (most
+ * pass AAA). Check contrast whenever you change a color.
+ */
+/* ---- Fonts (self-hosted, SIL Open Font License, see fonts/) ---- */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin-wght-italic.woff2") format("woff2");
+}
+/* ---- Tokens ---- */
+:root {
+  /* Brand */
+  --color-primary: #2f4a34; /* forest green */
+  --color-primary-dark: #22372a;
+  --color-primary-contrast: #ffffff;
+  --color-accent: #a9522b; /* clay / terracotta */
+  --color-accent-dark: #8c4220;
+  --color-accent-contrast: #ffffff;
+  /* Surfaces */
+  --color-bg: #faf6ee; /* cream */
+  --color-surface: #efe6d6; /* sand */
+  --color-surface-strong: #e4d7c1; /* deeper sand */
+  --color-surface-inverse: #22372a; /* deep forest */
+  /* Text */
+  --color-text: #2e241c; /* bark */
+  --color-text-muted: #5c5046;
+  --color-text-inverse: #efe6d6;
+  --color-heading: #2f4a34;
+  --color-link: #2f4a34;
+  --color-link-hover: #8c4220;
+  /* UI */
+  --color-border: #dccfb9;
+  --color-focus: #8c4220;
+  /* Typography */
+  --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-weight-heading: 600;
+  --letter-spacing-heading: -0.015em;
+  /* Shape: softer, more organic corners */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --button-radius: var(--radius-pill);
+  --card-radius: var(--radius-lg);
+  --shadow-sm: 0 1px 2px rgb(46 36 28 / 0.06), 0 1px 3px rgb(46 36 28 / 0.08);
+  --shadow-md: 0 6px 16px rgb(46 36 28 / 0.08), 0 2px 4px rgb(46 36 28 / 0.06);
+  --shadow-lg: 0 16px 40px rgb(46 36 28 / 0.14);
+  /* Components */
+  --header-bg: var(--color-bg);
+  --utility-bg: var(--color-primary);
+  --utility-text: var(--color-surface);
+  --footer-bg: var(--color-surface-inverse);
+  --footer-text: var(--color-text-inverse);
+}

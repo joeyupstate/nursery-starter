@@ -1,0 +1,7 @@
+# Brand overrides: fonts + design token values. Compiled from scss/brand.scss.
+# Loaded after nursery_base/global so these custom properties win.
+brand:
+  version: VERSION
+  css:
+    base:
+      css/brand.css: { weight: 10 }

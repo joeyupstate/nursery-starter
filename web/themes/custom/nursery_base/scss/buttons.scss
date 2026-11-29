@@ -1,0 +1,92 @@
+/**
+ * @file
+ * Buttons.
+ *
+ * Global so that Drupal-generated buttons (form submits, .button links) match
+ * the brand. Variants: .button--primary (default), .button--accent,
+ * .button--secondary (outline), .button--small, .button--large.
+ */
+
+.button,
+button.button,
+input[type="submit"],
+input[type="button"],
+input[type="reset"] {
+  --_bg: var(--color-primary);
+  --_bg-hover: var(--color-primary-dark);
+  --_text: var(--color-primary-contrast);
+  --_border: var(--_bg);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem; // 44px touch target
+  margin: 0;
+  padding: var(--space-2) var(--space-5);
+  border: 2px solid var(--_border);
+  border-radius: var(--button-radius);
+  background: var(--_bg);
+  color: var(--_text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-strong);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+
+  &:hover,
+  &:focus-visible {
+    --_border: var(--_bg-hover);
+
+    background: var(--_bg-hover);
+    color: var(--_text);
+    text-decoration: none;
+  }
+
+  &:disabled,
+  &.is-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.button--accent {
+  --_bg: var(--color-accent);
+  --_bg-hover: var(--color-accent-dark);
+  --_text: var(--color-accent-contrast);
+}
+
+// Outline button. Inherits the current text color, so it works on light
+// and dark backgrounds.
+.button--secondary {
+  --_bg: transparent;
+  --_border: currentColor;
+
+  color: var(--color-primary);
+
+  &:hover,
+  &:focus-visible {
+    --_bg-hover: var(--color-primary);
+    --_border: var(--color-primary);
+
+    color: var(--color-primary-contrast);
+  }
+}
+
+.button--small {
+  min-height: 2.25rem;
+  padding: var(--space-1) var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+.button--large {
+  min-height: 3.25rem;
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--font-size-lg);
+}

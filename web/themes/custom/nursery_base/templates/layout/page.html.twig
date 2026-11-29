@@ -1,0 +1,68 @@
+{#
+/**
+ * @file
+ * Page layout for Nursery Base.
+ *
+ * The header and footer are Single Directory Components; regions are passed
+ * in as slots. See components/site-header and components/site-footer.
+ *
+ * Extra variables (added in NurseryBaseHooks::preprocessPage()):
+ * - site_name: the site name, for the footer copyright notice.
+ * - is_layout_builder: TRUE when the current node is rendered with Layout
+ *   Builder. Its sections are then full-width bands instead of sitting in a
+ *   container.
+ *
+ * Regions: utility, header, primary_menu, header_cta, breadcrumb,
+ * highlighted, help, content, sidebar, footer_first, footer_second,
+ * footer_third, footer_bottom.
+ */
+#}
+<div class="layout-container">
+
+  {% include 'nursery_base:site-header' with {
+    utility: page.utility,
+    branding: page.header,
+    navigation: page.primary_menu,
+    cta: page.header_cta,
+  } only %}
+
+  <main class="site-main" id="main">
+    <a id="main-content" tabindex="-1"></a>{# Skip link target, see html.html.twig. #}
+
+    {% if page.breadcrumb or page.highlighted or page.help %}
+      <div class="container page-meta">
+        {{ page.breadcrumb }}
+        {{ page.highlighted }}
+        {{ page.help }}
+      </div>
+    {% endif %}
+
+    {% if is_layout_builder %}
+      <div class="page-content page-content--layout-builder">
+        {{ page.content }}
+      </div>
+    {% elseif page.sidebar %}
+      <div class="container page-content page-content--with-sidebar">
+        <aside class="page-sidebar" aria-label="{{ 'Sidebar'|t }}">
+          {{ page.sidebar }}
+        </aside>
+        <div class="page-content__main">
+          {{ page.content }}
+        </div>
+      </div>
+    {% else %}
+      <div class="container page-content">
+        {{ page.content }}
+      </div>
+    {% endif %}
+  </main>
+
+  {% include 'nursery_base:site-footer' with {
+    first: page.footer_first,
+    second: page.footer_second,
+    third: page.footer_third,
+    bottom: page.footer_bottom,
+    site_name: site_name,
+  } only %}
+
+</div>

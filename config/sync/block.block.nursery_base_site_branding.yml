@@ -1,0 +1,25 @@
+uuid: 05222d55-b46b-4595-9418-27caf97af3b1
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - nursery_base
+_core:
+  default_config_hash: '-OAAZDw1OR_UyAEPEKX0Hu4LaZD149vW9PmMnIC-v0o'
+id: nursery_base_site_branding
+theme: nursery_base
+region: header
+weight: 0
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: true
+visibility: {  }

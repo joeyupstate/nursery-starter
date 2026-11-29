@@ -1,0 +1,31 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Site header
+status: stable
+description: >
+  Global site header: optional utility bar, branding, primary navigation and a
+  call-to-action area. Collapses navigation behind a toggle button on small
+  screens.
+slots:
+  utility:
+    title: Utility bar
+    description: Small top bar content, such as phone, hours or secondary links.
+  branding:
+    title: Branding
+    description: Logo and/or site name (usually the Site branding block).
+  navigation:
+    title: Navigation
+    description: Primary menu.
+  cta:
+    title: Call to action
+    description: Header button, for example "Request a Quote".
+props:
+  type: object
+  properties:
+    menu_label:
+      type: string
+      title: Mobile menu button label
+      default: Menu
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once

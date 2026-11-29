@@ -1,0 +1,29 @@
+# Keep in sync with scss/_breakpoints.scss. Used by responsive image styles.
+nursery_base.sm:
+  label: Small
+  mediaQuery: 'all and (min-width: 36em)'
+  weight: 1
+  multipliers:
+    - 1x
+    - 2x
+nursery_base.md:
+  label: Medium
+  mediaQuery: 'all and (min-width: 48em)'
+  weight: 2
+  multipliers:
+    - 1x
+    - 2x
+nursery_base.lg:
+  label: Large
+  mediaQuery: 'all and (min-width: 64em)'
+  weight: 3
+  multipliers:
+    - 1x
+    - 2x
+nursery_base.xl:
+  label: Extra large
+  mediaQuery: 'all and (min-width: 80em)'
+  weight: 4
+  multipliers:
+    - 1x
+    - 2x

@@ -1,0 +1,31 @@
+{#
+/**
+ * @file
+ * Primary navigation (main menu).
+ *
+ * Two levels: top-level links, plus an optional submenu shown as a dropdown
+ * on desktop (on hover and keyboard focus) and indented on mobile.
+ */
+#}
+{% import _self as menus %}
+
+<nav class="main-nav" aria-label="{{ 'Main'|t }}">
+  {{ menus.menu_links(items, attributes, 0) }}
+</nav>
+
+{% macro menu_links(items, attributes, menu_level) %}
+  {% import _self as menus %}
+  {% if items %}
+    <ul{{ attributes.addClass(menu_level == 0 ? 'main-nav__menu' : 'main-nav__submenu') }}>
+      {% for item in items %}
+        <li{{ item.attributes.addClass('main-nav__item', item.below ? 'main-nav__item--has-children') }}>
+          {# Core's active-link JS adds .is-active and aria-current="page". #}
+          {{ link(item.title, item.url, {'class': ['main-nav__link', item.in_active_trail ? 'is-active-trail']}) }}
+          {% if item.below and menu_level == 0 %}
+            {{ menus.menu_links(item.below, create_attribute(), menu_level + 1) }}
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}

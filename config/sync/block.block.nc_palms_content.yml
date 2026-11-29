@@ -1,0 +1,20 @@
+uuid: bd0d3589-35af-4d6e-be3c-14ce5f97de09
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - nc_palms
+id: nc_palms_content
+theme: nc_palms
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: ''
+  label_display: '0'
+  provider: system
+visibility: {  }

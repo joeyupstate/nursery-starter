@@ -1,0 +1,41 @@
+name: 'Nursery Base'
+type: theme
+'base theme': false
+version: 1.0.0
+libraries:
+  - core/normalize
+  - nursery_base/global
+  - nursery_base/base
+  - nursery_base/messages
+regions:
+  utility: 'Utility bar'
+  header: 'Header (branding)'
+  primary_menu: 'Primary menu'
+  header_cta: 'Header call to action'
+  breadcrumb: Breadcrumb
+  highlighted: Highlighted
+  help: Help
+  content: Content
+  sidebar: Sidebar
+  footer_first: 'Footer: column one'
+  footer_second: 'Footer: column two'
+  footer_third: 'Footer: column three'
+  footer_bottom: 'Footer: bottom bar'
+libraries-extend:
+  user/drupal.user:
+    - nursery_base/user
+  core/drupal.dropbutton:
+    - nursery_base/dropbutton
+  core/drupal.dialog:
+    - nursery_base/dialog
+  file/drupal.file:
+    - nursery_base/file
+  core/drupal.item-list:
+    - nursery_base/item-list
+  core/drupal.progress:
+    - nursery_base/progress
+  core/drupal.tablesort:
+    - nursery_base/drupal.tablesort
+description: 'Shared base theme for Nursery Starter sites: SDC components and design tokens.'
+core_version_requirement: ^11
+generator: 'starterkit_theme:11.4.14'

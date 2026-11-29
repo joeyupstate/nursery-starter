@@ -1,0 +1,22 @@
+@use "sass:map";
+
+// Breakpoints.
+//
+// Media queries can't read CSS custom properties, so breakpoints live in Sass.
+// Keep these in sync with nursery_base.breakpoints.yml.
+
+$breakpoints: (
+  sm: 36em,   // 576px: large phones
+  md: 48em,   // 768px: tablets
+  lg: 64em,   // 1024px: small laptops; desktop navigation appears
+  xl: 80em,   // 1280px: wide screens
+);
+
+// Mobile-first media query helper.
+//
+// Usage: @include mq(md) { ... }
+@mixin mq($size) {
+  @media (min-width: map.get($breakpoints, $size)) {
+    @content;
+  }
+}

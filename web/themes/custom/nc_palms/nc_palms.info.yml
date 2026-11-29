@@ -1,0 +1,22 @@
+name: 'NC Palms'
+type: theme
+description: 'Client theme for NC Palms: brand tokens, fonts and logo on top of Nursery Base.'
+core_version_requirement: ^11
+'base theme': nursery_base
+libraries:
+  - nc_palms/brand
+# Regions must be repeated in sub-themes. Keep in sync with nursery_base.
+regions:
+  utility: 'Utility bar'
+  header: 'Header (branding)'
+  primary_menu: 'Primary menu'
+  header_cta: 'Header call to action'
+  breadcrumb: Breadcrumb
+  highlighted: Highlighted
+  help: Help
+  content: Content
+  sidebar: Sidebar
+  footer_first: 'Footer: column one'
+  footer_second: 'Footer: column two'
+  footer_third: 'Footer: column three'
+  footer_bottom: 'Footer: bottom bar'

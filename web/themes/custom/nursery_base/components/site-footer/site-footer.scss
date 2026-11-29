@@ -1,0 +1,78 @@
+/**
+ * @file
+ * Site footer component styles.
+ */
+
+@use "breakpoints" as *;
+
+.site-footer {
+  // The focus ring must stay visible on the dark background.
+  --color-focus: var(--footer-text);
+
+  margin-top: auto;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  font-size: var(--font-size-sm);
+
+  a {
+    color: inherit;
+
+    &:hover {
+      color: inherit;
+      opacity: 0.85;
+    }
+  }
+
+  h2,
+  h3 {
+    color: inherit;
+    font-size: var(--font-size-lg);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    margin-top: var(--space-2);
+  }
+}
+
+.site-footer__columns {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-8) var(--space-7);
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mq(lg) {
+    &.site-footer__columns--3 {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+}
+
+.site-footer__bottom {
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+}
+
+.site-footer__bottom-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-5);
+
+  > * {
+    margin: 0;
+  }
+}
+
+.site-footer__copyright {
+  opacity: 0.85;
+}

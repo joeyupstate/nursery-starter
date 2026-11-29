@@ -1,0 +1,18 @@
+uuid: 3036e729-32dd-451b-a03e-07b20e0f8fd9
+langcode: en
+status: true
+dependencies:
+  theme:
+    - nc_palms
+id: nc_palms_primary_admin_actions
+theme: nc_palms
+region: highlighted
+weight: 20
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: ''
+  label_display: '0'
+  provider: core
+visibility: {  }

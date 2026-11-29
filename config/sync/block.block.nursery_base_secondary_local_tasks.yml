@@ -1,0 +1,22 @@
+uuid: fb1b1676-c79a-465a-9dca-68023be8f47a
+langcode: en
+status: true
+dependencies:
+  theme:
+    - nursery_base
+_core:
+  default_config_hash: ydSxdq7R66I8UMC460rOzlfzvlUL4VRbdwc6z9DWaUI
+id: nursery_base_secondary_local_tasks
+theme: nursery_base
+region: highlighted
+weight: -2
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Secondary tabs'
+  label_display: '0'
+  provider: core
+  primary: false
+  secondary: true
+visibility: {  }

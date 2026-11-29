@@ -1,0 +1,109 @@
+/**
+ * @file
+ * Design tokens: the single source of truth for branding.
+ *
+ * These are NEUTRAL DEFAULTS. Client sub-themes (for example nc_palms)
+ * override any of these custom properties in their own brand.css.
+ * Components must only use these tokens and never hardcode colors, fonts or
+ * spacing.
+ */
+
+:root {
+  /* ---- Color: brand ---- */
+  --color-primary: #2f4a3a;          /* main brand color: header, buttons */
+  --color-primary-dark: #1f3327;     /* hover/active states */
+  --color-primary-contrast: #ffffff; /* text on primary */
+  --color-accent: #8a5a2b;           /* calls to action, highlights */
+  --color-accent-dark: #6e4621;
+  --color-accent-contrast: #ffffff;
+
+  /* ---- Color: surfaces ---- */
+  --color-bg: #ffffff;               /* page background */
+  --color-surface: #f5f5f2;          /* alternate section background */
+  --color-surface-strong: #e8e8e2;   /* cards on surface, wells */
+  --color-surface-inverse: #1f2421;  /* dark sections and footer */
+
+  /* ---- Color: text ---- */
+  --color-text: #1f2421;
+  --color-text-muted: #55605a;
+  --color-text-inverse: #f5f5f2;
+  --color-heading: var(--color-text);
+  --color-link: var(--color-primary);
+  --color-link-hover: var(--color-accent-dark);
+
+  /* ---- Color: UI ---- */
+  --color-border: #d6d8d2;
+  --color-focus: #2563eb;            /* focus ring; must contrast with bg */
+  --color-success: #2e6b3a;
+  --color-warning: #8a6100;
+  --color-error: #a12c2c;
+
+  /* ---- Typography ---- */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-body);
+  --font-weight-body: 400;
+  --font-weight-strong: 600;
+  --font-weight-heading: 700;
+  --line-height-body: 1.6;
+  --line-height-heading: 1.15;
+  --letter-spacing-heading: -0.01em;
+  --letter-spacing-caps: 0.08em;
+
+  /* Fluid type scale: min at 320px, max at 1280px viewport. */
+  --font-size-xs: clamp(0.8rem, 0.78rem + 0.1vw, 0.85rem);
+  --font-size-sm: clamp(0.9rem, 0.88rem + 0.1vw, 0.95rem);
+  --font-size-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --font-size-lg: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+  --font-size-xl: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
+  --font-size-2xl: clamp(1.6rem, 1.35rem + 1.25vw, 2.375rem);
+  --font-size-3xl: clamp(2rem, 1.6rem + 2vw, 3.25rem);
+  --font-size-4xl: clamp(2.4rem, 1.8rem + 3vw, 4.25rem);
+
+  /* ---- Spacing (based on 0.25rem = 4px) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-spacing: clamp(var(--space-7), 6vw, var(--space-9));
+
+  /* ---- Layout ---- */
+  --container-max: 75rem;           /* 1200px */
+  --container-narrow: 46rem;        /* readable text column */
+  --container-gutter: clamp(1rem, 4vw, 2rem);
+
+  /* ---- Shape and depth ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.08);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.08), 0 2px 4px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.12);
+
+  /* ---- Motion ---- */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+
+  /* ---- Component-level tokens ---- */
+  --header-bg: var(--color-bg);
+  --header-text: var(--color-text);
+  --utility-bg: var(--color-primary);
+  --utility-text: var(--color-primary-contrast);
+  --footer-bg: var(--color-surface-inverse);
+  --footer-text: var(--color-text-inverse);
+  --button-radius: var(--radius-md);
+  --card-radius: var(--radius-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-base: 0ms;
+  }
+}

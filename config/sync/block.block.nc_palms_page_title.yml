@@ -1,0 +1,18 @@
+uuid: dedd9be0-677a-4714-ac78-b6ccbbdc9e71
+langcode: en
+status: true
+dependencies:
+  theme:
+    - nc_palms
+id: nc_palms_page_title
+theme: nc_palms
+region: content
+weight: -10
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: ''
+  label_display: '0'
+  provider: core
+visibility: {  }

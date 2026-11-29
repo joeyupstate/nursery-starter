@@ -1,0 +1,20 @@
+uuid: 4810b651-ecbe-4a98-9410-ee646992a610
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - nc_palms
+id: nc_palms_help
+theme: nc_palms
+region: help
+weight: 0
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: ''
+  label_display: '0'
+  provider: help
+visibility: {  }

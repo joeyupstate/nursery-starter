@@ -1,0 +1,14 @@
+{
+  "name": "nursery-starter",
+  "private": true,
+  "description": "Front-end build for Nursery Starter themes. Run through DDEV: ddev npm run build",
+  "scripts": {
+    "build": "npm run build:base && npm run build:client",
+    "build:base": "sass --no-source-map --load-path=web/themes/custom/nursery_base/scss web/themes/custom/nursery_base/scss:web/themes/custom/nursery_base/css web/themes/custom/nursery_base/components:web/themes/custom/nursery_base/components",
+    "build:client": "sass --no-source-map --load-path=web/themes/custom/nursery_base/scss web/themes/custom/nc_palms/scss:web/themes/custom/nc_palms/css",
+    "watch": "sass --watch --no-source-map --load-path=web/themes/custom/nursery_base/scss web/themes/custom/nursery_base/scss:web/themes/custom/nursery_base/css web/themes/custom/nursery_base/components:web/themes/custom/nursery_base/components web/themes/custom/nc_palms/scss:web/themes/custom/nc_palms/css"
+  },
+  "devDependencies": {
+    "sass": "1.108.2"
+  }
+}

@@ -1,0 +1,22 @@
+uuid: c23d7552-2944-4965-bc12-6c6687bb1eb7
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - nursery_base
+_core:
+  default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
+id: nursery_base_content
+theme: nursery_base
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

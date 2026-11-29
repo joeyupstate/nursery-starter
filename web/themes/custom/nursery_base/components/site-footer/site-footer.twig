@@ -1,0 +1,30 @@
+{#
+/**
+ * @file
+ * Site footer component.
+ *
+ * Slots: first, second, third, bottom.
+ * Props: site_name.
+ */
+#}
+{% set columns = [first, second, third]|filter(c => c|render|trim) %}
+<footer class="site-footer">
+  {% if columns %}
+    <div class="container site-footer__columns site-footer__columns--{{ columns|length }}">
+      {% for column in columns %}
+        <div class="site-footer__column">
+          {{ column }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="site-footer__bottom">
+    <div class="container site-footer__bottom-inner">
+      <p class="site-footer__copyright">
+        &copy; {{ 'now'|date('Y') }} {{ site_name }}
+      </p>
+      {{ bottom }}
+    </div>
+  </div>
+</footer>

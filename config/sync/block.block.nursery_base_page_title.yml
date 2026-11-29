@@ -1,0 +1,20 @@
+uuid: a675f83f-e4b9-43d2-85f5-d6bafae9ceb4
+langcode: en
+status: true
+dependencies:
+  theme:
+    - nursery_base
+_core:
+  default_config_hash: 6aOgWsNTXjqrDm98TXSAjP6qd2nCijD1xw45MrnbK-Y
+id: nursery_base_page_title
+theme: nursery_base
+region: utility
+weight: -5
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: {  }

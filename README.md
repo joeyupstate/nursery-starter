@@ -67,7 +67,7 @@ ddev composer require drupal/<module>
 config/sync/               Exported Drupal configuration
 recipes/                   Drupal Recipes (nursery_* recipes, planned)
 web/modules/custom/        Custom modules (nursery_settings, planned)
-web/themes/custom/         nursery_base theme + per-client sub-theme (planned)
+web/themes/custom/         nursery_base (shared base theme) + nc_palms (client theme)
 docs/                      Developer guide; deployment and provisioning guides (planned)
 pantheon.yml               Pantheon platform settings
 ```

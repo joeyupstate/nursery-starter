@@ -1,0 +1,67 @@
+/**
+ * @file
+ * Site footer component styles.
+ */
+.site-footer {
+  --color-focus: var(--footer-text);
+  margin-top: auto;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  font-size: var(--font-size-sm);
+}
+.site-footer a {
+  color: inherit;
+}
+.site-footer a:hover {
+  color: inherit;
+  opacity: 0.85;
+}
+.site-footer h2,
+.site-footer h3 {
+  color: inherit;
+  font-size: var(--font-size-lg);
+}
+.site-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-footer li + li {
+  margin-top: var(--space-2);
+}
+
+.site-footer__columns {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-8) var(--space-7);
+}
+@media (min-width: 48em) {
+  .site-footer__columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 64em) {
+  .site-footer__columns.site-footer__columns--3 {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+.site-footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.site-footer__bottom-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-5);
+}
+.site-footer__bottom-inner > * {
+  margin: 0;
+}
+
+.site-footer__copyright {
+  opacity: 0.85;
+}
