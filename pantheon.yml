@@ -1,0 +1,13 @@
+# Pantheon platform configuration.
+# https://docs.pantheon.io/pantheon-yml
+api_version: 1
+web_docroot: true
+php_version: 8.3
+database:
+  version: 10.6
+# Pantheon Integrated Composer runs `composer install` on deploy.
+build_step: true
+enforce_https: full
+protected_web_paths:
+  - /private/
+  - /sites/default/files/private/
