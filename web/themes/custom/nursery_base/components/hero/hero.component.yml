@@ -21,6 +21,15 @@ props:
     text:
       type: string
       title: Text
+    layout:
+      type: string
+      title: Layout
+      description: >
+        background: photo fills the banner behind the text.
+        split: on desktop, text on a colored panel and the whole photo on the
+        right with a wave edge; small screens use the background layout.
+      enum: [background, split]
+      default: background
     height:
       type: string
       title: Height

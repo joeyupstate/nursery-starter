@@ -3,13 +3,14 @@
  * @file
  * Hero component.
  *
- * Props: heading, heading_level, text, height, focus, align.
+ * Props: heading, heading_level, text, layout, height, focus, align.
  * Slots: media, actions.
  */
 #}
 {% set heading_tag = heading_level == 1 ? 'h1' : 'h2' %}
 {% set classes = [
   'hero',
+  'hero--' ~ (layout|default('background')),
   'hero--' ~ (height|default('tall')),
   'hero--align-' ~ (align|default('left')),
   'hero--focus-' ~ (focus|default('center')),
@@ -18,6 +19,12 @@
   {% if media %}
     <div class="hero__media">
       {{ media }}
+      {% if layout == 'split' %}
+        {# Organic edge between the text panel and the photo (desktop only). #}
+        <svg class="hero__wave" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M0 0H58C98 120 22 250 52 380C82 510 104 600 62 720C26 820 70 930 48 1000H0Z"/>
+        </svg>
+      {% endif %}
     </div>
   {% endif %}
   <div class="hero__overlay" aria-hidden="true"></div>

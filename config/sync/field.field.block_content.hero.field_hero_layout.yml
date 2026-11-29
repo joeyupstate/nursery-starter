@@ -1,0 +1,23 @@
+uuid: d65f1ec7-e8fb-45de-bafb-000872b331af
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hero
+    - field.storage.block_content.field_hero_layout
+  module:
+    - options
+id: block_content.hero.field_hero_layout
+field_name: field_hero_layout
+entity_type: block_content
+bundle: hero
+label: Layout
+description: 'Photo background: the photo fills the banner behind the text. Photo right with wave: on desktop the whole photo is shown on the right with the text on a colored panel; phones use the photo background.'
+required: true
+translatable: true
+default_value:
+  -
+    value: background
+default_value_callback: ''
+settings: {  }
+field_type: list_string
