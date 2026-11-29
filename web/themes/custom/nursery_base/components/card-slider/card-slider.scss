@@ -30,8 +30,13 @@
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--space-1); // match the side padding so the first card snaps to 0
   scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
+  // No visible scrollbar: arrows (desktop) and the peeking next card
+  // (phones) signal that it scrolls.
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
   list-style: none;
 
   @media (prefers-reduced-motion: reduce) {
@@ -44,61 +49,88 @@
   scroll-snap-align: start;
 }
 
-// ---- Header: heading left, controls right ----
-
-.card-slider__header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-5);
-  margin-bottom: var(--space-5);
-}
+// ---- Heading (centered) ----
 
 .card-slider__heading {
+  margin-bottom: var(--space-6);
+  text-align: center;
+
   > :last-child {
     margin-bottom: 0;
   }
 }
 
-.card-slider__controls {
+// ---- Arrows on the sides of the track (tablet and up) ----
+
+.card-slider__viewport {
+  position: relative;
+}
+
+.card-slider__button {
+  position: absolute;
+  z-index: 2;
+  // Centered on the cards (the track has extra bottom padding for shadows).
+  top: calc(50% - var(--space-2));
   display: none;
-  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    opacity var(--transition-base),
+    visibility var(--transition-base);
 
   @include mq(md) {
-    display: flex;
-    gap: var(--space-2);
+    display: grid;
   }
+
+  &:hover {
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+  }
+
+  // At either end, the unusable arrow fades out.
+  &:disabled {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+// Half outside the track edge, so arrows sit "on the sides" of the cards.
+.card-slider__button--prev {
+  left: 0;
+  translate: -50% 0;
+}
+
+.card-slider__button--next {
+  right: 0;
+  translate: 50% 0;
+}
+
+// Hide arrows when everything fits (set by JS).
+.card-slider.is-static .card-slider__button {
+  display: none;
 }
 
 .card-slider__footer {
   margin-top: var(--space-4);
   text-align: center;
-}
 
-// Hide controls when everything fits (set by JS).
-.card-slider.is-static .card-slider__controls {
-  display: none;
-}
-
-.card-slider__button {
-  display: inline-grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border: 2px solid var(--color-primary);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--color-primary);
-  cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast);
-
-  &:hover:not(:disabled) {
-    background: var(--color-primary);
-    color: var(--color-primary-contrast);
-  }
-
-  &:disabled {
-    opacity: 0.35;
-    cursor: default;
+  // Drupal's "more" link is right-aligned by default.
+  .more-link {
+    text-align: inherit;
   }
 }
