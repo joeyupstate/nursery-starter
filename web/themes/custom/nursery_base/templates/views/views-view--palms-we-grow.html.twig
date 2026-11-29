@@ -12,7 +12,7 @@
   {{ title_suffix }}
   {% set heading %}
     {{ header }}
-    <h2 class="section-heading">{{ view.getTitle() }}</h2>
+    <h2 class="section-heading section-heading--centered">{{ view.getTitle() }}</h2>
   {% endset %}
   {% if rows %}
     {% include 'nursery_base:card-slider' with {

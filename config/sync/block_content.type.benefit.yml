@@ -1,0 +1,8 @@
+uuid: f86337c5-8f0a-49ad-92ad-512b57e7461c
+langcode: en
+status: true
+dependencies: {  }
+id: benefit
+label: Benefit
+revision: true
+description: 'A short selling point with an icon badge (e.g. "Satisfaction guaranteed"). Place several in a "Benefit blurbs" section.'

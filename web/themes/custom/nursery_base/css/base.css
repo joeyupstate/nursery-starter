@@ -176,6 +176,19 @@ figcaption {
   font-size: var(--font-size-3xl);
 }
 
+.section-heading--centered {
+  text-align: center;
+}
+.section-heading--centered::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 4px;
+  margin: var(--space-3) auto 0;
+  border-radius: 2px;
+  background: var(--section-heading-bar-color);
+}
+
 .more-link a,
 .link-arrow {
   display: inline-flex;

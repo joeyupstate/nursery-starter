@@ -1,0 +1,29 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Benefit
+status: stable
+description: >
+  A short selling point ("benefit blurb"): an icon badge, a title and one or
+  two sentences. Used by the "Benefit" block type, usually placed several at
+  a time in a "Benefit blurbs" Layout Builder section.
+props:
+  type: object
+  required:
+    - title
+  properties:
+    title:
+      type: string
+      title: Title
+    text:
+      type: string
+      title: Text
+    icon:
+      type: string
+      title: Icon
+      description: Glyph shown inside the badge.
+      enum: [check, snowflake, leaf, truck, shovel, star, shield, sun]
+      default: check
+    heading_level:
+      type: integer
+      title: Heading level
+      enum: [2, 3, 4]
+      default: 3

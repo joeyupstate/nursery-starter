@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * "Benefit blurbs" Layout Builder section (BenefitsLayout).
+ *
+ * settings.heading: optional heading, centered with an accent bar.
+ * The blocks in the region form a grid: stacked below lg, one row at lg+.
+ */
+#}
+{% if content %}
+  <div{{ attributes.addClass('layout', 'layout--benefits') }}>
+    {% if settings.heading %}
+      <h2 class="section-heading section-heading--centered">{{ settings.heading }}</h2>
+    {% endif %}
+    <div{{ region_attributes.content.addClass('layout__region', 'layout__region--content', 'benefits-grid') }}>
+      {{ content.content }}
+    </div>
+  </div>
+{% endif %}

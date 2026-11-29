@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Benefit block (Layout Builder inline block) -> nursery_base:benefit.
+ */
+#}
+{% extends "block.html.twig" %}
+
+{% block content %}
+  {% set entity = content['#block_content'] %}
+  {% include 'nursery_base:benefit' with {
+    title: entity.field_heading.value,
+    text: entity.field_summary.value,
+    icon: entity.field_benefit_icon.value|default('check'),
+  } only %}
+{% endblock %}

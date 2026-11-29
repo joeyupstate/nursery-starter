@@ -182,6 +182,21 @@ figcaption {
   font-size: var(--font-size-3xl);
 }
 
+// Centered variant with a short accent bar underneath.
+.section-heading--centered {
+  text-align: center;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 4.5rem;
+    height: 4px;
+    margin: var(--space-3) auto 0;
+    border-radius: 2px;
+    background: var(--section-heading-bar-color);
+  }
+}
+
 // "View all" style link with an arrow.
 .more-link a,
 .link-arrow {

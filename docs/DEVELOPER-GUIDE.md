@@ -299,6 +299,7 @@ Business details, not in code.
 
 | **Plant card** | Not added directly: shown automatically for Plant content. Two variants: **default** (node view mode *Card*: 4:3 image, name, Latin name, zone, height, availability badge; for the catalog) and **feature** (view mode *Feature card*: tall 3:4 photo with name and Latin name overlaid; for teasers like the homepage slider). The whole card links to the plant page. |
 | **Card slider** | Centered heading, a swipeable row of cards with round previous/next arrows on the left and right edges (tablet and up; the arrow fades out at each end), and an optional centered footer link. No library, no visible scrollbar. Used by the *Palms we grow* view. |
+| **Benefit** | A benefit blurb: a rosette badge with an icon (check, snowflake, leaf, truck, shovel, star, shield, sun), a title and a sentence or two. Comes from the *Benefit* block type. Place several in a *Benefit blurbs* section. Colors come from `--benefit-badge-bg`, `--benefit-badge-icon` and `--benefit-title-color`. |
 | **Palms We Grow** | In Layout Builder: *Add block → Nursery Starter → Palms we grow (card slider)*. Lists published Plants in the *Palms* category as photo-first feature cards, sorted by each plant's **Display order**. |
 
 **Hero photos:** use landscape images at least **2400px wide**. Images
@@ -318,6 +319,16 @@ portrait photos; the background layout suits wide landscape photos.
 `nursery_base.layouts.yml`): no container or padding. Use it for heroes and
 colored bands. The standard core layouts (one, two, three columns) stay
 contained.
+
+**Benefit blurbs section layout** (`nursery_benefits`, class
+`nursery_base/src/Plugin/Layout/BenefitsLayout.php`): an optional centered
+heading, set in *Configure section*, above a row of *Benefit* blocks. The blocks
+stack below 64em and sit in one equal-width row from 64em up, so any number
+works (3 or 4 looks best). To add one: *Layout → Add section → Benefit
+blurbs*, then *Add block → Create content block → Benefit* for each blurb.
+
+**Centered section headings** use `.section-heading--centered`, which adds a short
+accent bar underneath (`--section-heading-bar-color`).
 
 ### Regions (Block layout)
 

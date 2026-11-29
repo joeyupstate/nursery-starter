@@ -1,0 +1,33 @@
+{#
+/**
+ * @file
+ * Benefit blurb: icon badge + title + text.
+ *
+ * Icons are inline SVG so they take the theme colors (--benefit-badge-bg,
+ * --benefit-badge-icon). The badge is a 16-point rosette.
+ */
+#}
+{% set icon = icon|default('check') %}
+{% set heading_level = heading_level|default(3) %}
+{% set glyphs = {
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  snowflake: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/>',
+  leaf: '<path d="M5 20c0-9 5-14.5 15-16-1 10-6.5 16-15 16z"/><path d="M5 20l8.5-8.5"/>',
+  truck: '<path d="M2 6h12v10H2zM14 9.5h4l3.5 3.5V16H14z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/>',
+  shovel: '<path d="M20 4l-9.5 9.5"/><path d="M17.5 2.5L21.5 6.5"/><path d="M10.5 10.5l3 3-3.5 3.5c-1.5 1.5-4 2-6.5 2.5.5-2.5 1-5 2.5-6.5z"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/>',
+  shield: '<path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+} %}
+<div class="benefit">
+  <svg class="benefit__badge" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <path class="benefit__rosette" d="M50 2L58.1 9.3L68.4 5.7L73.1 15.5L83.9 16.1L84.5 26.9L94.3 31.6L90.7 41.9L98 50L90.7 58.1L94.3 68.4L84.5 73.1L83.9 83.9L73.1 84.5L68.4 94.3L58.1 90.7L50 98L41.9 90.7L31.6 94.3L26.9 84.5L16.1 83.9L15.5 73.1L5.7 68.4L9.3 58.1L2 50L9.3 41.9L5.7 31.6L15.5 26.9L16.1 16.1L26.9 15.5L31.6 5.7L41.9 9.3Z"/>
+    <g class="benefit__glyph" transform="translate(26 26) scale(2)">{{ (glyphs[icon] ?? glyphs.check)|raw }}</g>
+  </svg>
+  <div class="benefit__body">
+    <h{{ heading_level }} class="benefit__title">{{ title }}</h{{ heading_level }}>
+    {% if text %}
+      <p class="benefit__text">{{ text|nl2br }}</p>
+    {% endif %}
+  </div>
+</div>

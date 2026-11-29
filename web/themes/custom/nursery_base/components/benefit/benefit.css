@@ -1,0 +1,39 @@
+.benefit {
+  display: grid;
+  grid-template-columns: var(--benefit-badge-size) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.benefit__badge {
+  display: block;
+  width: var(--benefit-badge-size);
+  height: var(--benefit-badge-size);
+}
+
+.benefit__rosette {
+  fill: var(--benefit-badge-bg);
+  stroke: var(--benefit-badge-bg);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.benefit__glyph {
+  fill: none;
+  stroke: var(--benefit-badge-icon);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.benefit__title {
+  margin: 0 0 var(--space-2);
+  color: var(--benefit-title-color);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-heading);
+}
+
+.benefit__text {
+  margin: 0;
+  color: var(--color-text-muted);
+}

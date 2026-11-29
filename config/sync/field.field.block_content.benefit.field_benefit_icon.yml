@@ -1,0 +1,23 @@
+uuid: 07b228ef-0886-413b-b645-b33b10d06cd5
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.benefit
+    - field.storage.block_content.field_benefit_icon
+  module:
+    - options
+id: block_content.benefit.field_benefit_icon
+field_name: field_benefit_icon
+entity_type: block_content
+bundle: benefit
+label: Icon
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    value: check
+default_value_callback: ''
+settings: {  }
+field_type: list_string

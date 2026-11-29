@@ -118,3 +118,36 @@
 .layout__region > .block + .block {
   margin-top: var(--space-5);
 }
+
+// "Benefit blurbs" section (BenefitsLayout): heading, then blurbs stacked
+// in a centered column below lg and in one equal-width row from lg up.
+.page-content--layout-builder .layout--benefits {
+  // A light band between bigger sections: the next section's top padding
+  // provides the space below it.
+  padding-bottom: 0;
+}
+
+.layout--benefits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.benefits-grid {
+  display: grid;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+
+  @include mq(lg) {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: var(--space-8);
+    max-width: none;
+  }
+
+  > .block + .block {
+    margin-top: 0;
+  }
+}

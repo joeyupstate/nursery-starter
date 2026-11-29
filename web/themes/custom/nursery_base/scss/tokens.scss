@@ -119,6 +119,11 @@
   --hero-overlay-strong: rgb(0 0 0 / 0.65);
   --hero-overlay-light: rgb(0 0 0 / 0.15);
   --hero-overlay-even: rgb(0 0 0 / 0.45);
+  --benefit-badge-size: 4.5rem;
+  --benefit-badge-bg: var(--color-primary);
+  --benefit-badge-icon: var(--color-primary-contrast);
+  --benefit-title-color: var(--color-primary);
+  --section-heading-bar-color: var(--color-accent);  /* underline on centered section headings */
   --button-radius: var(--radius-md);
   --card-radius: var(--radius-lg);
 }

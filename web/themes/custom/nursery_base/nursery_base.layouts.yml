@@ -10,3 +10,17 @@ nursery_full_width:
   regions:
     content:
       label: Content
+
+nursery_benefits:
+  label: 'Benefit blurbs'
+  category: 'Nursery'
+  description: 'Optional centered heading above a row of Benefit blocks (one row on desktop, stacked on smaller screens).'
+  class: '\Drupal\nursery_base\Plugin\Layout\BenefitsLayout'
+  path: templates/layouts/benefits
+  template: layout--benefits
+  default_region: content
+  icon_map:
+    - [content, content, content]
+  regions:
+    content:
+      label: Blurbs
