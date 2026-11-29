@@ -52,7 +52,8 @@ Goal: a starter platform that produces a standard nursery client site in
 - [x] Six NC Palms demo palms (needs photos)
 - [ ] Catalog View: keyword search and exposed filters
 - [ ] Plant page display
-- [ ] Webform quote request, with the plant filled in from the plant page
+- [x] Webform quote request (`quote_request`), shown as a card on the home page
+- [ ] Quote request: fill in the plant from the plant page; point the notification at the business email in nursery_settings
 
 ## Phase 5: Demo site pages
 

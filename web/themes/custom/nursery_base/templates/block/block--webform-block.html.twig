@@ -1,0 +1,9 @@
+{#
+/**
+ * @file
+ * Webform block: rendered as a card, with the block title as its heading.
+ */
+#}
+{% extends "block.html.twig" %}
+{% set attributes = attributes.addClass('form-card') %}
+{% set title_attributes = title_attributes.addClass('form-card__title') %}

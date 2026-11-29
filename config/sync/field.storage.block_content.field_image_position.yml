@@ -1,0 +1,27 @@
+uuid: 7fe08c46-1c67-41f6-b48e-7d399701508d
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - options
+id: block_content.field_image_position
+field_name: field_image_position
+entity_type: block_content
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: below
+      label: 'Below the text'
+    -
+      value: above
+      label: 'Above the text'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

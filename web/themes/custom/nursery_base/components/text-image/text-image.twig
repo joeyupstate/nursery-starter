@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * Text and image: heading + paragraph, photo below (default) or above.
+ */
+#}
+{% set heading_level = heading_level|default(2) %}
+<div class="text-image text-image--image-{{ image_position|default('below') }}">
+  <div class="text-image__body">
+    {% if heading %}
+      <h{{ heading_level }} class="text-image__heading">{{ heading }}</h{{ heading_level }}>
+    {% endif %}
+    {% if text %}
+      <div class="text-image__text">{{ text }}</div>
+    {% endif %}
+    {% if actions %}
+      <div class="text-image__actions">{{ actions }}</div>
+    {% endif %}
+  </div>
+  {% if media %}
+    <div class="text-image__media">{{ media }}</div>
+  {% endif %}
+</div>

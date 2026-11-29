@@ -1,0 +1,24 @@
+uuid: aa22aa44-629f-493d-b3aa-a08424f0c85d
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.text_image
+    - field.storage.block_content.field_image
+    - media.type.image
+id: block_content.text_image.field_image
+field_name: field_image
+entity_type: block_content
+bundle: text_image
+label: Image
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

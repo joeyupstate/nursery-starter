@@ -82,6 +82,8 @@
   --footer-text: var(--color-text-inverse);
   --hero-text: var(--color-bg);
   --hero-panel-bg: var(--color-primary-dark); /* a shade deeper than the nav bar */
+  --form-focus-ring: rgb(140 66 32 / 0.2);
+  --form-bg: #fffdf9;
   --hero-panel-text: var(--color-bg);
   --hero-overlay-strong: rgb(24 38 28 / 0.82); /* forest-tinted, not flat black */
   --hero-overlay-light: rgb(24 38 28 / 0.12);

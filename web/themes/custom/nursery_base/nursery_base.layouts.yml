@@ -24,3 +24,19 @@ nursery_benefits:
   regions:
     content:
       label: Blurbs
+
+nursery_two_column_band:
+  label: 'Two columns (band)'
+  category: 'Nursery'
+  description: 'Two equal columns on a full-width band with a choice of background. Stacks on small screens.'
+  class: '\Drupal\nursery_base\Plugin\Layout\TwoColumnBandLayout'
+  path: templates/layouts/two-column-band
+  template: layout--two-column-band
+  default_region: first
+  icon_map:
+    - [first, second]
+  regions:
+    first:
+      label: First (left)
+    second:
+      label: Second (right)

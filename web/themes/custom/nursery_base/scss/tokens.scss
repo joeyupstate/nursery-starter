@@ -124,6 +124,15 @@
   --benefit-badge-icon: var(--color-primary-contrast);
   --benefit-title-color: var(--color-primary);
   --section-heading-bar-color: var(--color-accent);  /* underline on centered section headings */
+  --band-surface-bg: var(--color-surface);
+  --band-primary-bg: var(--color-primary);
+  --band-primary-text: var(--color-primary-contrast);
+  --form-bg: var(--color-bg);
+  --form-border: var(--color-border);
+  --form-radius: var(--radius-md);
+  --form-focus-ring: rgb(37 99 235 / 0.25);
+  --form-card-bg: var(--color-bg);
+  --form-card-title-color: var(--color-primary);
   --button-radius: var(--radius-md);
   --card-radius: var(--radius-lg);
 }

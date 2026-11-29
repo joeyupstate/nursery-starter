@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * "Two columns (band)" Layout Builder section (TwoColumnBandLayout).
+ *
+ * The band is full width (background color); the columns sit in the
+ * site container. Classes layout--band-* and layout--align-* come from the
+ * layout plugin.
+ */
+#}
+{% if content %}
+  <div{{ attributes.addClass('layout', 'layout--two-column-band') }}>
+    <div class="layout--two-column-band__inner">
+      {% for region in ['first', 'second'] %}
+        {% if content[region] %}
+          <div{{ region_attributes[region].addClass('layout__region', 'layout__region--' ~ region) }}>
+            {{ content[region] }}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}

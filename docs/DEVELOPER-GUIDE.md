@@ -300,6 +300,7 @@ Business details, not in code.
 | **Plant card** | Not added directly: shown automatically for Plant content. Two variants: **default** (node view mode *Card*: 4:3 image, name, Latin name, zone, height, availability badge; for the catalog) and **feature** (view mode *Feature card*: tall 3:4 photo with name and Latin name overlaid; for teasers like the homepage slider). The whole card links to the plant page. |
 | **Card slider** | Centered heading, a swipeable row of cards with round previous/next arrows on the left and right edges (tablet and up; the arrow fades out at each end), and an optional centered footer link. No library, no visible scrollbar. Used by the *Palms we grow* view. |
 | **Benefit** | A benefit blurb: a rosette badge with an icon (check, palm, nc_map (North Carolina outline), snowflake, leaf, truck, shovel, star, shield, sun), a title and a sentence or two. Comes from the *Benefit* block type. Place several in a *Benefit blurbs* section. Colors come from `--benefit-badge-bg`, `--benefit-badge-icon` and `--benefit-title-color`. |
+| **Text and image** | A heading and paragraph with a rounded photo below or above it, plus an optional button. Comes from the *Text and image* block type. The image uses the media view mode *Wide (4:3)*, which is 1200×900 WebP. |
 | **Palms We Grow** | In Layout Builder: *Add block → Nursery Starter → Palms we grow (card slider)*. Lists published Plants in the *Palms* category as photo-first feature cards, sorted by each plant's **Display order**. |
 
 **Hero photos:** use landscape images at least **2400px wide**. Images
@@ -326,6 +327,26 @@ heading, set in *Configure section*, above a row of *Benefit* blocks. The blocks
 stack below 64em and sit in one equal-width row from 64em up, so any number
 works (3 or 4 looks best). To add one: *Layout → Add section → Benefit
 blurbs*, then *Add block → Create content block → Benefit* for each blurb.
+
+**Two columns (band) section layout** (`nursery_two_column_band`, class
+`TwoColumnBandLayout.php`): two equal columns on a full-width band. In
+*Configure section* you pick the background (page, light surface or dark brand
+color) and the vertical alignment (top or middle). The columns stack below
+64em. The home page uses it for "Let's plan your palms": a Text and image block
+on the left and the quote form on the right.
+
+**Forms** are styled in `scss/forms.scss`, which covers inputs, labels,
+checkboxes in two columns, side-by-side Webform fields and a full-width submit
+button. Tokens: `--form-bg`, `--form-border`, `--form-radius`,
+`--form-focus-ring`, `--form-card-bg`, `--form-card-title-color`. A placed
+**Webform block** is rendered as a card (`block--webform-block.html.twig`),
+with its block title as the card heading.
+
+**Quote form** (Webform `quote_request`, *Free quote request*): name, email,
+phone, ZIP, interests and message. It confirms inline (AJAX) and emails
+`[site:mail]`, the address under *Basic site settings*, with reply-to set to the
+customer. Submissions are listed under *Structure → Webforms → Free quote
+request → Results*. Locally the email lands in Mailpit (`ddev launch -m`).
 
 **Centered section headings** use `.section-heading--centered`, which adds a short
 accent bar underneath (`--section-heading-bar-color`).

@@ -1,0 +1,24 @@
+{#
+/**
+ * @file
+ * "Text and image" block (Layout Builder inline block) -> nursery_base:text-image.
+ */
+#}
+{% extends "block.html.twig" %}
+
+{% block content %}
+  {% set entity = content['#block_content'] %}
+  {% set link = entity.field_link.0 %}
+  {% set actions %}
+    {% if link and link.url %}
+      {{ link(link.title, link.url, {'class': ['button', 'button--accent']}) }}
+    {% endif %}
+  {% endset %}
+  {% include 'nursery_base:text-image' with {
+    heading: entity.field_heading.value,
+    image_position: entity.field_image_position.value|default('below'),
+    text: content.body,
+    media: content.field_image,
+    actions: actions|trim ? actions : null,
+  } only %}
+{% endblock %}

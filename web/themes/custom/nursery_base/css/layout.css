@@ -124,3 +124,37 @@
 .benefits-grid > .block + .block {
   margin-top: 0;
 }
+
+.page-content--layout-builder .layout--two-column-band {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.layout--band-surface {
+  background: var(--band-surface-bg);
+}
+
+.layout--band-primary {
+  background: var(--band-primary-bg);
+  color: var(--band-primary-text);
+}
+.layout--band-primary h2, .layout--band-primary h3, .layout--band-primary .text-image__text {
+  color: inherit;
+}
+
+.layout--two-column-band__inner {
+  display: grid;
+  gap: var(--space-7);
+  max-width: calc(var(--container-max) + 2 * var(--container-gutter));
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+@media (min-width: 64em) {
+  .layout--two-column-band__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+}
+.layout--align-center .layout--two-column-band__inner {
+  align-items: center;
+}

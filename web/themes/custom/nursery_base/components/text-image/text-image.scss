@@ -1,0 +1,40 @@
+// Text and image: stacked; the photo is rounded and fills the column width.
+.text-image {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.text-image--image-above .text-image__media {
+  order: -1;
+}
+
+.text-image__heading {
+  margin-top: 0;
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-3xl);
+}
+
+.text-image__text {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.text-image__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.text-image__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-md);
+}

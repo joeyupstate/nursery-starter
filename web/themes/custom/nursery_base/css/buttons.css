@@ -7,10 +7,7 @@
  * .button--secondary (outline), .button--small, .button--large.
  */
 .button,
-button.button,
-input[type=submit],
-input[type=button],
-input[type=reset] {
+:where(button.button, input[type=submit], input[type=button], input[type=reset]) {
   --_bg: var(--color-primary);
   --_bg-hover: var(--color-primary-dark);
   --_text: var(--color-primary-contrast);
@@ -36,28 +33,16 @@ input[type=reset] {
   transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 .button:hover, .button:focus-visible,
-button.button:hover,
-button.button:focus-visible,
-input[type=submit]:hover,
-input[type=submit]:focus-visible,
-input[type=button]:hover,
-input[type=button]:focus-visible,
-input[type=reset]:hover,
-input[type=reset]:focus-visible {
+:where(button.button, input[type=submit], input[type=button], input[type=reset]):hover,
+:where(button.button, input[type=submit], input[type=button], input[type=reset]):focus-visible {
   --_border: var(--_bg-hover);
   background: var(--_bg-hover);
   color: var(--_text);
   text-decoration: none;
 }
 .button:disabled, .button.is-disabled,
-button.button:disabled,
-button.button.is-disabled,
-input[type=submit]:disabled,
-input[type=submit].is-disabled,
-input[type=button]:disabled,
-input[type=button].is-disabled,
-input[type=reset]:disabled,
-input[type=reset].is-disabled {
+:where(button.button, input[type=submit], input[type=button], input[type=reset]):disabled,
+:where(button.button, input[type=submit], input[type=button], input[type=reset]).is-disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }

@@ -7,11 +7,10 @@
  * .button--secondary (outline), .button--small, .button--large.
  */
 
+// :where() keeps this at class-level specificity so variants such as
+// .button--accent also win on <input type="submit"> buttons.
 .button,
-button.button,
-input[type="submit"],
-input[type="button"],
-input[type="reset"] {
+:where(button.button, input[type="submit"], input[type="button"], input[type="reset"]) {
   --_bg: var(--color-primary);
   --_bg-hover: var(--color-primary-dark);
   --_text: var(--color-primary-contrast);

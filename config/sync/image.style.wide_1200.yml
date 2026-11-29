@@ -1,0 +1,21 @@
+uuid: 8e9c2704-4639-4781-bfe9-43b58adc0d09
+langcode: en
+status: true
+dependencies: {  }
+name: wide_1200
+label: 'Wide (4:3, 1200×900)'
+effects:
+  3d37d0a4-aa1c-4be8-b4f5-9a00d1269a0b:
+    uuid: 3d37d0a4-aa1c-4be8-b4f5-9a00d1269a0b
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 1200
+      height: 900
+      anchor: center-center
+  ec9bc388-bd9f-4495-a477-b6b49b6fa038:
+    uuid: ec9bc388-bd9f-4495-a477-b6b49b6fa038
+    id: image_convert
+    weight: 100
+    data:
+      extension: webp

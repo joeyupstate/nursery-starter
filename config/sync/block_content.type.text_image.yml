@@ -1,0 +1,8 @@
+uuid: 3501db31-7bf4-402d-9d33-a7ea0fe9c0ee
+langcode: en
+status: true
+dependencies: {  }
+id: text_image
+label: 'Text and image'
+revision: true
+description: 'A heading and paragraph with a photo below or above it.'

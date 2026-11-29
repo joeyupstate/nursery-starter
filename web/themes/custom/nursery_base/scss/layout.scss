@@ -151,3 +151,40 @@
     margin-top: 0;
   }
 }
+
+// "Two columns (band)" section (TwoColumnBandLayout): a full-width colored
+// band; the two columns sit in the site container and stack below lg.
+.page-content--layout-builder .layout--two-column-band {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.layout--band-surface {
+  background: var(--band-surface-bg);
+}
+
+.layout--band-primary {
+  background: var(--band-primary-bg);
+  color: var(--band-primary-text);
+
+  h2, h3, .text-image__text {
+    color: inherit;
+  }
+}
+
+.layout--two-column-band__inner {
+  display: grid;
+  gap: var(--space-7);
+  max-width: calc(var(--container-max) + 2 * var(--container-gutter));
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+
+  @include mq(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+
+  .layout--align-center & {
+    align-items: center;
+  }
+}
