@@ -20,7 +20,7 @@ props:
       type: string
       title: Icon
       description: Glyph shown inside the badge.
-      enum: [check, snowflake, leaf, truck, shovel, star, shield, sun]
+      enum: [check, palm, snowflake, leaf, truck, shovel, star, shield, sun]
       default: check
     heading_level:
       type: integer
