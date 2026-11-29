@@ -1,0 +1,11 @@
+uuid: 274d08c8-b646-4842-baa0-2da8cb48a0ed
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.feature
+label: 'Feature card'
+description: null
+targetEntityType: node
+cache: true

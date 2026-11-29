@@ -3,7 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
-    - core.entity_view_mode.node.card
+    - core.entity_view_mode.node.feature
     - node.type.plant
     - taxonomy.vocabulary.plant_category
   content:
@@ -108,7 +108,7 @@ display:
       row:
         type: 'entity:node'
         options:
-          view_mode: card
+          view_mode: feature
       query:
         type: views_query
         options: {  }

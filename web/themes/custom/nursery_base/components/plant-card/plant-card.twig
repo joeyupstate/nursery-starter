@@ -8,7 +8,8 @@
  */
 #}
 {% set h = 'h' ~ (heading_level|default(3)) %}
-<article{{ attributes.addClass('plant-card') }}>
+{% set is_feature = variant == 'feature' %}
+<article{{ attributes.addClass('plant-card', 'plant-card--' ~ (variant|default('default'))) }}>
   <div class="plant-card__media">
     {% if image|render|trim %}
       {{ image }}
@@ -20,7 +21,7 @@
         <span>{{ 'Photo coming soon'|t }}</span>
       </div>
     {% endif %}
-    {% if availability %}
+    {% if availability and not is_feature %}
       <span class="plant-card__badge plant-card__badge--{{ availability_status|default('in_stock')|clean_class }}">{{ availability }}</span>
     {% endif %}
   </div>
@@ -32,7 +33,7 @@
     {% if scientific_name %}
       <p class="plant-card__latin"><i lang="la">{{ scientific_name }}</i></p>
     {% endif %}
-    {% if zone or height %}
+    {% if (zone or height) and not is_feature %}
       <ul class="plant-card__meta">
         {% if zone %}
           <li><span class="plant-card__meta-label">{{ 'Hardy to'|t }}</span> {{ 'Zone @zone'|t({'@zone': zone}) }}</li>

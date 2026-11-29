@@ -1,0 +1,21 @@
+uuid: aeef4712-b058-4bdb-8627-e17ab6246d40
+langcode: en
+status: true
+dependencies: {  }
+name: card_portrait
+label: 'Card portrait (3:4, 600×800)'
+effects:
+  936b3623-aab3-4fc3-94d6-fb9544d2c311:
+    uuid: 936b3623-aab3-4fc3-94d6-fb9544d2c311
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 600
+      height: 800
+      anchor: center-center
+  608d05a1-a6ff-4bb4-a2e2-496ee8a3ec9f:
+    uuid: 608d05a1-a6ff-4bb4-a2e2-496ee8a3ec9f
+    id: image_convert
+    weight: 100
+    data:
+      extension: webp

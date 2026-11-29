@@ -1,0 +1,44 @@
+uuid: 321a89fc-b58c-419a-b0de-38b3f6ffe50d
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.feature
+    - field.field.node.plant.body
+    - field.field.node.plant.field_availability
+    - field.field.node.plant.field_container_size
+    - field.field.node.plant.field_hardiness_zone
+    - field.field.node.plant.field_plant_category
+    - field.field.node.plant.field_plant_height
+    - field.field.node.plant.field_plant_images
+    - field.field.node.plant.field_price
+    - field.field.node.plant.field_scientific_name
+    - field.field.node.plant.field_sun
+    - field.field.node.plant.field_weight
+    - node.type.plant
+id: node.plant.feature
+targetEntityType: node
+bundle: plant
+mode: feature
+content:
+  field_plant_images:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: card_portrait
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  body: true
+  field_availability: true
+  field_container_size: true
+  field_hardiness_zone: true
+  field_plant_category: true
+  field_plant_height: true
+  field_price: true
+  field_scientific_name: true
+  field_sun: true
+  field_weight: true
+  links: true

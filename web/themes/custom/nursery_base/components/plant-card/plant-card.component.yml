@@ -2,14 +2,22 @@ $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schema
 name: Plant card
 status: stable
 description: >
-  Card for a plant: image, common name, scientific name, hardiness zone,
-  height and availability. The whole card links to the plant page.
+  Card for a plant. The whole card links to the plant page.
+  - default: image, common name, scientific name, hardiness zone, height and
+    availability badge (catalog/listing use).
+  - feature: tall photo with the name and scientific name overlaid; no
+    details (teasers and sliders meant to draw people in).
 props:
   type: object
   required:
     - title
     - url
   properties:
+    variant:
+      type: string
+      title: Variant
+      enum: [default, feature]
+      default: default
     title:
       type: string
       title: Common name

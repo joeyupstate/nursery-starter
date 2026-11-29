@@ -164,3 +164,39 @@
   letter-spacing: var(--letter-spacing-caps);
   text-transform: uppercase;
 }
+
+// ---- Feature variant: photo-first, text overlaid ----
+
+.plant-card--feature {
+  border: 0;
+  background: var(--color-surface-inverse);
+  color: var(--hero-text);
+
+  .plant-card__media {
+    aspect-ratio: 3 / 4;
+  }
+
+  // Text sits over the bottom of the photo on a soft gradient.
+  .plant-card__body {
+    position: absolute;
+    inset: auto 0 0;
+    padding: var(--space-8) var(--space-5) var(--space-5);
+    background: linear-gradient(to top, var(--hero-overlay-strong) 0%, transparent 100%);
+  }
+
+  .plant-card__title {
+    color: inherit;
+    font-size: var(--font-size-xl);
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.3);
+  }
+
+  .plant-card__latin {
+    margin-bottom: 0;
+    color: inherit;
+    opacity: 0.9;
+  }
+
+  .plant-card__placeholder {
+    background: var(--color-surface);
+  }
+}

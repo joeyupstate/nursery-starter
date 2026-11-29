@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * Plant node, "Feature card" view mode -> plant-card component, feature
+ * variant (photo-first, name overlaid). Used by the "Palms we grow" slider.
+ */
+#}
+{% include 'nursery_base:plant-card' with {
+  variant: 'feature',
+  title: label|render|striptags|trim,
+  scientific_name: node.field_scientific_name.value,
+  url: url,
+  image: content.field_plant_images.0,
+} only %}

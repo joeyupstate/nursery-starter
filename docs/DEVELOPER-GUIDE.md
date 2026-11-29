@@ -297,9 +297,9 @@ Business details, not in code.
 |---|---|
 | **Hero** | In Layout Builder: *Add section → Full width (edge to edge)*, then *Add block → Create content block → Hero*. Fields: heading, text, **layout** (*Photo background*, or *Photo right with curve*: on desktop the whole photo shows on the right, uncropped, with the text on a colored panel and a curved, bordered edge between them; phones use the photo background), background image (Media Library), image focus (top/center/bottom: which part of the photo stays visible when cropped), primary and secondary buttons, height (medium/tall/full screen), text alignment (left/center). On the front page the hero heading is the page's `<h1>`, and the page title block is hidden there. |
 
-| **Plant card** | Not added directly: shown automatically for Plant content (node view mode *Card*). Shows the first image, common name, Latin name, hardiness zone, height and an availability badge. The whole card links to the plant page. |
+| **Plant card** | Not added directly: shown automatically for Plant content. Two variants: **default** (node view mode *Card*: 4:3 image, name, Latin name, zone, height, availability badge; for the catalog) and **feature** (view mode *Feature card*: tall 3:4 photo with name and Latin name overlaid; for teasers like the homepage slider). The whole card links to the plant page. |
 | **Card slider** | Wraps a list of cards in a swipeable row with previous/next arrows (no library). Used by the *Palms we grow* view. |
-| **Palms We Grow** | In Layout Builder: *Add block → Nursery Starter → Palms we grow (card slider)*. Lists published Plants in the *Palms* category, sorted by each plant's **Display order**. |
+| **Palms We Grow** | In Layout Builder: *Add block → Nursery Starter → Palms we grow (card slider)*. Lists published Plants in the *Palms* category as photo-first feature cards, sorted by each plant's **Display order**. |
 
 **Hero photos:** use landscape images at least **2400px wide**. Images
 are scaled to 640/1024/1600/2400px WebP versions and the browser picks the

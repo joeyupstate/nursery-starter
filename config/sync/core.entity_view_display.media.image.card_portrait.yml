@@ -1,0 +1,32 @@
+uuid: 1f47e280-a97d-4ac4-9353-a77744417a5b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.card_portrait
+    - field.field.media.image.field_media_image
+    - image.style.card_portrait
+    - media.type.image
+  module:
+    - image
+id: media.image.card_portrait
+targetEntityType: media
+bundle: image
+mode: card_portrait
+content:
+  field_media_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: card_portrait
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 6
+    region: content
+hidden:
+  created: true
+  name: true
+  thumbnail: true
+  uid: true
