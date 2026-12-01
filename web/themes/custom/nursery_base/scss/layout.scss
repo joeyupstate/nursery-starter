@@ -95,9 +95,15 @@
   padding-top: var(--space-6);
 }
 
-// The first section follows the title, so it needs less top spacing.
+// The first section follows the title, so it needs less top spacing,
+// unless it is a colored band, which then starts a little below the title.
 .block-page-title-block + .block-system-main-block .layout:first-child {
   padding-top: var(--space-4);
+
+  &.layout--band:not(.layout--band-none) {
+    margin-top: var(--space-5);
+    padding-top: var(--section-spacing);
+  }
 }
 
 .page-content--layout-builder .layout {

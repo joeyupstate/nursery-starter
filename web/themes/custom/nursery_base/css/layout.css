@@ -77,6 +77,10 @@
 .block-page-title-block + .block-system-main-block .layout:first-child {
   padding-top: var(--space-4);
 }
+.block-page-title-block + .block-system-main-block .layout:first-child.layout--band:not(.layout--band-none) {
+  margin-top: var(--space-5);
+  padding-top: var(--section-spacing);
+}
 
 .page-content--layout-builder .layout {
   max-width: calc(var(--container-max) + 2 * var(--container-gutter));

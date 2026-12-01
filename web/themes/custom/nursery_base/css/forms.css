@@ -186,11 +186,12 @@ fieldset.webform-type-radios {
 }
 
 .form-card {
+  --color-focus: var(--form-card-text);
   padding: var(--space-6) var(--space-5);
   border-radius: var(--card-radius);
   background: var(--form-card-bg);
   box-shadow: var(--shadow-lg);
-  color: var(--color-text);
+  color: var(--form-card-text);
 }
 @media (min-width: 48em) {
   .form-card {
@@ -200,6 +201,60 @@ fieldset.webform-type-radios {
 .form-card > :last-child,
 .form-card form > :last-child {
   margin-bottom: 0;
+}
+.form-card label,
+.form-card .fieldset-legend,
+.form-card legend,
+.form-card .form-required::after,
+.form-card .description,
+.form-card .form-item__description {
+  color: inherit;
+}
+.form-card .description,
+.form-card .form-item__description {
+  opacity: 0.8;
+}
+.form-card input.form-text,
+.form-card input.form-email,
+.form-card input.form-tel,
+.form-card input.form-number,
+.form-card select.form-select,
+.form-card textarea.form-textarea {
+  border-color: transparent;
+}
+.form-card input.form-text:focus,
+.form-card input.form-email:focus,
+.form-card input.form-tel:focus,
+.form-card input.form-number:focus,
+.form-card select.form-select:focus,
+.form-card textarea.form-textarea:focus {
+  border-color: var(--form-card-text);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+.form-card input.form-text.error,
+.form-card input.form-email.error,
+.form-card input.form-tel.error,
+.form-card input.form-number.error,
+.form-card select.form-select.error,
+.form-card textarea.form-textarea.error {
+  border-color: var(--form-card-error);
+}
+.form-card .form-item--error-message,
+.form-card .form-item .error:not(input):not(textarea):not(select) {
+  color: var(--form-card-error);
+}
+.form-card a {
+  color: inherit;
+}
+.form-card .form-actions .button,
+.form-card .form-actions input[type=submit] {
+  --_bg: var(--form-card-button-bg);
+  --_bg-hover: var(--form-card-button-bg-hover);
+  --_text: var(--form-card-button-text);
+}
+.form-card input.form-checkbox,
+.form-card input.form-radio {
+  accent-color: var(--form-card-button-bg);
 }
 
 .form-card__title {

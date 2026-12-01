@@ -130,8 +130,15 @@
   --form-border: var(--color-border);
   --form-radius: var(--radius-md);
   --form-focus-ring: rgb(37 99 235 / 0.25);
-  --form-card-bg: var(--color-bg);
-  --form-card-title-color: var(--color-primary);
+  /* Form cards (Webform blocks): a bold brand-colored card so the form is
+     the first thing the eye lands on. */
+  --form-card-bg: var(--color-primary);
+  --form-card-text: var(--color-primary-contrast);
+  --form-card-title-color: var(--color-primary-contrast);
+  --form-card-button-bg: var(--color-accent);
+  --form-card-button-bg-hover: var(--color-accent-dark);
+  --form-card-button-text: var(--color-accent-contrast);
+  --form-card-error: #ffd9cc;
   --button-radius: var(--radius-md);
   --card-radius: var(--radius-lg);
 }

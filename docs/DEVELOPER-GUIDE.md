@@ -373,9 +373,15 @@ on the left and the quote form on the right.
 **Forms** are styled in `scss/forms.scss`, which covers inputs, labels,
 checkboxes in two columns, side-by-side Webform fields and a full-width submit
 button. Tokens: `--form-bg`, `--form-border`, `--form-radius`,
-`--form-focus-ring`, `--form-card-bg`, `--form-card-title-color`. A placed
-**Webform block** is rendered as a card (`block--webform-block.html.twig`),
-with its block title as the card heading.
+`--form-focus-ring`. A placed **Webform block** is rendered as a card
+(`block--webform-block.html.twig`) with its block title as the card heading:
+a bold brand-colored card (dark green for NC Palms) with light text, light
+borderless inputs and an accent-colored submit button, so the form is the
+first thing the eye lands on. Card tokens: `--form-card-bg`,
+`--form-card-text`, `--form-card-title-color`, `--form-card-button-bg`,
+`--form-card-button-bg-hover`, `--form-card-button-text`, `--form-card-error`.
+The card's ID is the webform's machine name with dashes (`#quote-request`), so
+buttons can link to it.
 
 **Quote form** (Webform `quote_request`, *Free quote request*): name, email,
 phone, ZIP, interests and message. It confirms inline (AJAX) and emails

@@ -177,13 +177,17 @@ fieldset.webform-type-radios {
   }
 }
 
-// A form presented as a card (Webform blocks).
+// A form presented as a card (Webform blocks): a bold, brand-colored card
+// with light text, light inputs and an accent-colored submit button.
 .form-card {
+  // Focus rings must show on the dark card.
+  --color-focus: var(--form-card-text);
+
   padding: var(--space-6) var(--space-5);
   border-radius: var(--card-radius);
   background: var(--form-card-bg);
   box-shadow: var(--shadow-lg);
-  color: var(--color-text);
+  color: var(--form-card-text);
 
   @media (min-width: 48em) {
     padding: var(--space-7) var(--space-6);
@@ -192,6 +196,60 @@ fieldset.webform-type-radios {
   > :last-child,
   form > :last-child {
     margin-bottom: 0;
+  }
+
+  label,
+  .fieldset-legend,
+  legend,
+  .form-required::after,
+  .description,
+  .form-item__description {
+    color: inherit;
+  }
+
+  .description,
+  .form-item__description {
+    opacity: 0.8;
+  }
+
+  input.form-text,
+  input.form-email,
+  input.form-tel,
+  input.form-number,
+  select.form-select,
+  textarea.form-textarea {
+    border-color: transparent;
+
+    &:focus {
+      border-color: var(--form-card-text);
+      box-shadow: 0 0 0 3px rgb(255 255 255 / 0.35);
+    }
+
+    &.error {
+      border-color: var(--form-card-error);
+    }
+  }
+
+  .form-item--error-message,
+  .form-item .error:not(input):not(textarea):not(select) {
+    color: var(--form-card-error);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  // Submit: the accent color stands out on the brand-colored card.
+  .form-actions .button,
+  .form-actions input[type="submit"] {
+    --_bg: var(--form-card-button-bg);
+    --_bg-hover: var(--form-card-button-bg-hover);
+    --_text: var(--form-card-button-text);
+  }
+
+  input.form-checkbox,
+  input.form-radio {
+    accent-color: var(--form-card-button-bg);
   }
 }
 
