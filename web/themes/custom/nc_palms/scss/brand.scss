@@ -12,12 +12,15 @@
 
 /* ---- Fonts (self-hosted, SIL Open Font License, see fonts/) ---- */
 
+// Fraunces: the "full" variable build (weight plus optical size, softness and
+// wonk axes). The weight-only build locks the optical size, which cuts off the
+// top of the lowercase "f" at heading sizes.
 @font-face {
   font-family: "Fraunces";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("../fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+  src: url("../fonts/fraunces-latin-full-normal.woff2") format("woff2");
 }
 
 @font-face {
@@ -100,4 +103,11 @@
   --hero-overlay-strong: rgb(24 38 28 / 0.82);  /* forest-tinted, not flat black */
   --hero-overlay-light: rgb(24 38 28 / 0.12);
   --hero-overlay-even: rgb(24 38 28 / 0.5);
+}
+
+/* Fraunces at full softness: rounded ball ends instead of sharp, sliced
+   terminals (most visible on the lowercase "f"). Inherited by every
+   element; fonts without a SOFT axis (Inter) ignore it. */
+body {
+  font-variation-settings: "SOFT" 100;
 }

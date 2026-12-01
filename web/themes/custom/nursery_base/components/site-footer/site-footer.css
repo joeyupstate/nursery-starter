@@ -105,6 +105,10 @@
   width: 1.25rem;
   height: 1.25rem;
   margin-top: 0.1em;
+  color: var(--color-primary);
+}
+.site-footer .contact-details__icon {
+  color: inherit;
   opacity: 0.75;
 }
 
@@ -112,6 +116,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .site-footer .social-links li + li {
   margin-top: 0;
@@ -125,9 +132,10 @@
   height: 2.75rem;
   border-radius: 50%;
   background: var(--_brand);
+  color: #fff;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
-.site-footer .social-links__link {
+.social-links__link:hover {
   color: #fff;
 }
 .site-footer .social-links__link:hover {

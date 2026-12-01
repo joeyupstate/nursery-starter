@@ -1,0 +1,107 @@
+/**
+ * @file
+ * Care guide: plant picker tiles and the panel below.
+ *
+ *   [ photo ] [ photo ] [ photo ] [ photo ] [ photo ] [ photo ]
+ *    Needle    Sabal     Windmill  ...
+ *   ------------------------------------------------------------
+ *   panel (plant-care)
+ *
+ * Tiles: 3 per row on phones, all in one row from tablet up (to 6).
+ */
+.care-guide {
+  scroll-margin-top: var(--space-5);
+}
+
+.care-guide__header {
+  max-width: 44rem;
+  margin: 0 auto var(--space-6);
+  text-align: center;
+}
+
+.care-guide__heading {
+  margin: 0 0 var(--space-3);
+}
+
+.care-guide__intro {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+.care-guide__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+}
+.care-guide__tabs[hidden] {
+  display: none;
+}
+@media (min-width: 48em) {
+  .care-guide__tabs {
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+.care-guide__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  border: 2px solid transparent;
+  border-radius: var(--card-radius);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-strong);
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+.care-guide__tab:hover {
+  background: var(--color-surface);
+}
+.care-guide__tab:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.care-guide__tab[aria-selected=true] {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.care-guide__thumb {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: calc(var(--card-radius) - 4px);
+  background: var(--color-surface-strong);
+}
+.care-guide__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base, 0.3s ease);
+}
+.care-guide__tab:hover .care-guide__thumb img {
+  transform: scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .care-guide__tab:hover .care-guide__thumb img {
+    transform: none;
+  }
+}
+
+.care-guide:not(.is-ready) .care-guide__panel + .care-guide__panel {
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+}

@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_display.node.page.default
     - media.type.document
+    - media.type.gallery_photo
     - media.type.image
     - media.type.plant_photo
     - media.type.remote_video
@@ -40,6 +41,7 @@ permissions:
   - 'configure editable page node layout overrides'
   - 'create and edit custom blocks'
   - 'create document media'
+  - 'create gallery_photo media'
   - 'create image media'
   - 'create media'
   - 'create plant content'
@@ -49,6 +51,7 @@ permissions:
   - 'create terms in tags'
   - 'create url aliases'
   - 'delete any document media'
+  - 'delete any gallery_photo media'
   - 'delete any image media'
   - 'delete any plant content'
   - 'delete any plant_photo media'
@@ -56,6 +59,7 @@ permissions:
   - 'delete any review content'
   - 'delete own files'
   - 'edit any document media'
+  - 'edit any gallery_photo media'
   - 'edit any image media'
   - 'edit any plant content'
   - 'edit any plant_photo media'

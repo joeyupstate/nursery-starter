@@ -8,6 +8,8 @@
  * - map_url: Google Maps link for the address.
  * - phone, tel: displayed phone number and its tel: URI.
  * - email: public email address.
+ * - hours: opening hours, a list of lines (empty unless the block's "Show
+ *   opening hours" is on).
  */
 #}
 <div class="contact-details">
@@ -38,5 +40,16 @@
       </svg>
       <a href="mailto:{{ email }}">{{ email }}</a>
     </p>
+  {% endif %}
+  {% if hours %}
+    <div class="contact-details__item">
+      <svg class="contact-details__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
+        <path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm1-13h-2v6l5 3 1-1.7-4-2.3z"/>
+      </svg>
+      <div>
+        <span class="visually-hidden">{{ 'Opening hours'|t }}</span>
+        {% for line in hours %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+      </div>
+    </div>
   {% endif %}
 </div>

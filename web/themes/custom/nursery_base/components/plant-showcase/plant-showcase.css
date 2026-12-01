@@ -15,6 +15,12 @@
  * Size picker: all photos are stacked in the media box; the one at the same
  * position as the selected option shows (:has() + nth-child, up to 8 sizes).
  */
+.view-plant-showcase > .view-header {
+  max-width: 48rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
 .plant-showcase-list {
   display: grid;
   gap: var(--space-8);
@@ -22,6 +28,7 @@
 }
 
 .plant-showcase {
+  scroll-margin-top: var(--space-5);
   display: grid;
   gap: var(--space-5);
   align-items: center;

@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * Care guide: plant picker tiles above one care panel at a time.
+ *
+ * The tile list is hidden until care-guide.js runs, so without JavaScript the
+ * visitor sees every panel in turn.
+ */
+#}
+<section{{ attributes.addClass('care-guide') }} data-care-guide>
+  {% if heading or intro %}
+    <header class="care-guide__header">
+      {% if heading %}<h2 class="care-guide__heading section-heading">{{ heading }}</h2>{% endif %}
+      {% if intro %}<p class="care-guide__intro">{{ intro }}</p>{% endif %}
+    </header>
+  {% endif %}
+
+  <div class="care-guide__tabs" role="tablist" aria-label="{{ heading|default('Choose a plant'|t) }}" data-care-guide-tabs hidden>
+    {% for tab in tabs %}
+      <button type="button" class="care-guide__tab" role="tab" id="{{ tab.id }}-tab" aria-controls="{{ tab.id }}" aria-selected="{{ loop.first ? 'true' : 'false' }}" tabindex="{{ loop.first ? '0' : '-1' }}">
+        <span class="care-guide__thumb">
+          {% if tab.thumbnail %}<img src="{{ tab.thumbnail }}" alt="" loading="lazy" width="220" height="220">{% endif %}
+        </span>
+        <span class="care-guide__label">{{ tab.label }}</span>
+      </button>
+    {% endfor %}
+  </div>
+
+  <div class="care-guide__panels">
+    {{ panels }}
+  </div>
+</section>

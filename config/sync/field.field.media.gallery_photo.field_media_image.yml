@@ -1,0 +1,38 @@
+uuid: 20e5d26f-051e-4401-b0e1-e424d2a4bb13
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_media_image
+    - media.type.gallery_photo
+  module:
+    - image
+id: media.gallery_photo.field_media_image
+field_name: field_media_image
+entity_type: media
+bundle: gallery_photo
+label: Photo
+description: 'The finished result.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: 'gallery/[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'png jpg jpeg webp avif'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: true
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Drupal\nursery_base\Hook;
 
+use Drupal\Component\Utility\Html;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\Entity\EntityViewDisplay;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\Url;
 use Drupal\layout_builder\Entity\LayoutEntityDisplayInterface;
 use Drupal\node\NodeInterface;
 
@@ -80,15 +82,34 @@ class NurseryBaseHooks {
    *   added) its first untagged image, rendered in the Showcase view mode.
    * - has_photo: whether the photo really shows that size.
    * A plant with photos but no sizes gets one unlabeled entry.
-   * Also adds plant_sun, the sun labels joined with commas.
+   *
+   * Showcase and "Care guide" view modes also get:
+   * - plant_sun: the sun labels joined with commas.
+   * - plant_anchor: the ID of the plant's showcase row, e.g. "windmill-palm".
+   * - plant_shop_url (Care guide only): link to that row on the /plants page.
    */
   #[Hook('preprocess_node')]
   public function preprocessNode(array &$variables): void {
     $node = $variables['node'];
-    if ($node->bundle() !== 'plant' || $variables['view_mode'] !== 'showcase') {
+    if ($node->bundle() !== 'plant' || !in_array($variables['view_mode'], ['showcase', 'care_guide'], TRUE)) {
       return;
     }
     $cacheability = CacheableMetadata::createFromRenderArray($variables);
+    $variables['plant_sun'] = $this->sunLabels($node);
+    // Each showcase row has the plant's name as its ID (#windmill-palm).
+    $variables['plant_anchor'] = Html::getClass($node->label());
+
+    if ($variables['view_mode'] === 'care_guide') {
+      // "See sizes and photos": the plant's row on the showcase page.
+      $variables['plant_shop_url'] = NULL;
+      if (\Drupal::service('router.route_provider')->getRoutesByNames(['view.plant_showcase.page_1'])) {
+        $variables['plant_shop_url'] = Url::fromRoute('view.plant_showcase.page_1', [], ['fragment' => $variables['plant_anchor']])->toString();
+      }
+      $cacheability->applyTo($variables);
+      return;
+    }
+
+
     $media_view_builder = \Drupal::entityTypeManager()->getViewBuilder('media');
 
     $by_size = [];
@@ -129,14 +150,18 @@ class NurseryBaseHooks {
       ];
     }
     $variables['plant_sizes'] = $sizes;
+    $cacheability->applyTo($variables);
+  }
 
-    // "Full sun, Part shade": labels of the selected sun options.
+  /**
+   * "Full sun, Part shade": labels of a plant's selected sun options.
+   */
+  private function sunLabels(NodeInterface $node): string {
     $sun_options = $node->get('field_sun')->getSetting('allowed_values');
-    $variables['plant_sun'] = implode(', ', array_map(
+    return implode(', ', array_map(
       fn ($item) => $sun_options[$item['value']] ?? $item['value'],
       $node->get('field_sun')->getValue(),
     ));
-    $cacheability->applyTo($variables);
   }
 
   /**

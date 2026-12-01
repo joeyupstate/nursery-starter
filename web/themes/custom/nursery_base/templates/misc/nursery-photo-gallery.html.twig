@@ -1,0 +1,12 @@
+{#
+/**
+ * @file
+ * Photo gallery block (nursery_catalog) -> nursery_base:photo-gallery.
+ */
+#}
+{% include 'nursery_base:photo-gallery' with {
+  heading: heading,
+  intro: intro,
+  filters: filters,
+  items: items,
+} only %}

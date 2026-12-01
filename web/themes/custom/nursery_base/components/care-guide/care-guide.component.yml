@@ -1,0 +1,42 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Care guide
+status: stable
+description: >
+  "Choose your plant": a grid of photo tiles, one per plant; picking one shows
+  that plant's care panel (usually a plant-care component). Keyboard: arrow
+  keys move between tiles (ARIA tabs). A link to #<panel id> opens that plant.
+  Without JavaScript every panel shows, one after another.
+props:
+  type: object
+  properties:
+    heading:
+      type: string
+      title: Heading
+    intro:
+      type: string
+      title: Intro
+    tabs:
+      type: array
+      title: Plants
+      description: In the same order as the panels.
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+            title: Panel ID
+          label:
+            type: string
+          thumbnail:
+            type: [string, 'null']
+            title: Thumbnail URL
+slots:
+  panels:
+    title: Panels
+    description: >
+      One <div class="care-guide__panel" id="{tab id}" role="tabpanel"> per
+      plant, in the same order as the tabs.
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once

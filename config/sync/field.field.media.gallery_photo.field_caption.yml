@@ -1,0 +1,19 @@
+uuid: 6b1d37d6-2576-4cb2-9140-f44759f548ca
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_caption
+    - media.type.gallery_photo
+id: media.gallery_photo.field_caption
+field_name: field_caption
+entity_type: media
+bundle: gallery_photo
+label: Caption
+description: 'Shown under the photo, e.g. "Windmill palms around a pool in Cary".'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,9 @@
+uuid: 57a9492c-dca8-436e-95f9-62863795e5f8
+langcode: en
+status: true
+dependencies: {  }
+name: 'Gallery settings'
+vid: gallery_setting
+description: 'Where a gallery photo was taken (Poolside, Front yard, ...). Each one in use becomes a filter button on the Photo gallery.'
+weight: 0
+new_revision: false

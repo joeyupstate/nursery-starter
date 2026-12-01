@@ -4,6 +4,7 @@ call_label: 'Call Us Now!'
 quote_label: 'Free Quote'
 quote_url: '/contact'
 quote_icon: quote
+hours: ''
 address:
   street: ''
   city: ''

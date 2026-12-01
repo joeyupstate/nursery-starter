@@ -1,0 +1,88 @@
+{#
+/**
+ * @file
+ * Photo gallery: filter buttons, masonry grid, lightbox.
+ *
+ * Photos with a "before" image show a before/after slider instead of opening
+ * in the lightbox. The filter bar and the lightbox are hidden until
+ * photo-gallery.js runs.
+ */
+#}
+{% set sizes = '(min-width: 64em) 400px, (min-width: 48em) 33vw, 50vw' %}
+<section{{ attributes.addClass('photo-gallery') }} data-photo-gallery>
+  {% if heading or intro %}
+    <header class="photo-gallery__header">
+      {% if heading %}<h2 class="photo-gallery__heading section-heading">{{ heading }}</h2>{% endif %}
+      {% if intro %}<p class="photo-gallery__intro">{{ intro }}</p>{% endif %}
+    </header>
+  {% endif %}
+
+  {% if filters %}
+    <div class="photo-gallery__filters" role="group" aria-label="{{ 'Filter photos'|t }}" data-photo-gallery-filters hidden>
+      <div class="photo-gallery__tabs">
+        <button type="button" class="photo-gallery__filter" data-filter="" aria-pressed="true">{{ 'All'|t }} <span class="photo-gallery__count">{{ items|length }}</span></button>
+        {% for filter in filters %}
+          <button type="button" class="photo-gallery__filter" data-filter="{{ filter.id }}" aria-pressed="false">{{ filter.label }} <span class="photo-gallery__count">{{ filter.count }}</span></button>
+        {% endfor %}
+        <span class="photo-gallery__indicator" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-photo-gallery-status></p>
+  {% endif %}
+
+  <ul class="photo-gallery__grid">
+    {% for item in items %}
+      <li class="photo-gallery__item{{ item.before ? ' photo-gallery__item--compare' }}" id="{{ item.id }}" data-setting="{{ item.setting }}">
+        <figure class="photo-gallery__figure">
+          {% if item.before %}
+            <div class="compare" data-compare style="--compare-position: 50%">
+              <img class="compare__after" src="{{ item.src }}" srcset="{{ item.src }} 650w, {{ item.src_2x }} 1300w" sizes="{{ sizes }}" alt="{{ item.alt }}" loading="lazy"{% if item.width %} width="{{ item.width }}" height="{{ item.height }}"{% endif %}>
+              <img class="compare__before" src="{{ item.before.src }}" srcset="{{ item.before.src }} 650w, {{ item.before.src_2x }} 1300w" sizes="{{ sizes }}" alt="{{ item.before.alt }}" loading="lazy">
+              <span class="compare__label compare__label--before" aria-hidden="true">{{ 'Before'|t }}</span>
+              <span class="compare__label compare__label--after" aria-hidden="true">{{ 'After'|t }}</span>
+              <span class="compare__handle" aria-hidden="true"></span>
+              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="{{ 'Before and after: drag to compare'|t }}" data-compare-range>
+            </div>
+          {% else %}
+            <a class="photo-gallery__open" href="{{ item.large }}" data-photo-gallery-open data-large="{{ item.large }}">
+              <img src="{{ item.src }}" srcset="{{ item.src }} 650w, {{ item.src_2x }} 1300w" sizes="{{ sizes }}" alt="{{ item.alt }}" loading="lazy"{% if item.width %} width="{{ item.width }}" height="{{ item.height }}"{% endif %}>
+              <span class="visually-hidden">{{ '(open larger)'|t }}</span>
+            </a>
+          {% endif %}
+          {% if item.caption or item.plants %}
+            <figcaption class="photo-gallery__caption">
+              {% if item.caption %}<span class="photo-gallery__caption-text">{{ item.caption }}</span>{% endif %}
+              {% if item.plants %}
+                <span class="photo-gallery__plants">
+                  <span class="visually-hidden">{{ 'Plants shown:'|t }}</span>
+                  {% for plant in item.plants %}
+                    <a class="photo-gallery__plant" href="{{ plant.url }}">{{ plant.label }}</a>
+                  {% endfor %}
+                </span>
+              {% endif %}
+            </figcaption>
+          {% endif %}
+        </figure>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <dialog class="photo-lightbox" aria-label="{{ 'Photo viewer'|t }}" data-photo-lightbox>
+    <div class="photo-lightbox__frame">
+      <img class="photo-lightbox__image" src="" alt="" data-photo-lightbox-image>
+      <div class="photo-lightbox__bar">
+        <div class="photo-lightbox__caption" data-photo-lightbox-caption></div>
+        <span class="photo-lightbox__count" data-photo-lightbox-count></span>
+      </div>
+    </div>
+    <button type="button" class="photo-lightbox__button photo-lightbox__button--close" data-photo-lightbox-close aria-label="{{ 'Close'|t }}">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>
+    </button>
+    <button type="button" class="photo-lightbox__button photo-lightbox__button--prev" data-photo-lightbox-prev aria-label="{{ 'Previous photo'|t }}">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg>
+    </button>
+    <button type="button" class="photo-lightbox__button photo-lightbox__button--next" data-photo-lightbox-next aria-label="{{ 'Next photo'|t }}">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg>
+    </button>
+  </dialog>
+</section>

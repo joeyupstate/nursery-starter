@@ -11,6 +11,7 @@
 {% set h = 'h' ~ (heading_level|default(2)) %}
 {% set group = 'plant-size-' ~ (group|default(random())) %}
 {% set labeled_sizes = sizes|filter(s => s.label) %}
+{% if anchor %}{% set attributes = attributes.setAttribute('id', anchor) %}{% endif %}
 <article{{ attributes.addClass('plant-showcase') }}>
   <div class="plant-showcase__media">
     {% if photos|render|trim %}

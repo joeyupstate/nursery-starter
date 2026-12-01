@@ -1,0 +1,40 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Photo gallery
+status: stable
+description: >
+  Masonry grid of photos (each at its own shape) with optional filter buttons,
+  a lightbox (swipe, arrow keys, previous/next) and before/after sliders.
+  Captions list the plants shown as links ("shop this look"). Without
+  JavaScript the photos link to the large image and every photo shows.
+props:
+  type: object
+  properties:
+    heading:
+      type: string
+    intro:
+      type: string
+    filters:
+      type: array
+      title: Filter buttons
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+          label:
+            type: string
+          count:
+            type: integer
+    items:
+      type: array
+      title: Photos
+      description: >
+        Each: id, src, src_2x, large, width, height, alt, caption, setting
+        (a filter id), setting_label, plants (label, url), before (src, src_2x,
+        large, width, height, alt; or null).
+      items:
+        type: object
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once

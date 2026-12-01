@@ -1,0 +1,153 @@
+/**
+ * @file
+ * Plant care: one plant's growing instructions.
+ *
+ *   [ 4:5 photo ]  Windmill Palm
+ *   [           ]  Trachycarpus fortunei
+ *   [           ]  Summary ...
+ *   [           ]  [Hardy to] [Zone] [Light] [Soil] [Growth] [Height]
+ *                  (See sizes and photos)
+ *   [ Planting           ] [ Watering and feeding ]
+ *   [ Pruning            ] [ Winter care          ]
+ */
+.plant-care__intro {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+@media (min-width: 48em) {
+  .plant-care__intro {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-7);
+  }
+}
+
+.plant-care__photo {
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  border-radius: var(--card-radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+@media (max-width: 47.99em) {
+  .plant-care__photo {
+    aspect-ratio: 4/3;
+  }
+}
+.plant-care__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.plant-care__photo > *,
+.plant-care__photo > * > *,
+.plant-care__photo > * > * > * {
+  height: 100%;
+}
+
+.plant-care__title {
+  margin: 0;
+  font-size: var(--section-heading-size);
+}
+
+.plant-care__latin {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+.plant-care__summary {
+  margin-top: var(--space-4);
+  font-size: var(--font-size-lg);
+}
+.plant-care__summary > :last-child {
+  margin-bottom: 0;
+}
+
+.plant-care__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+}
+@media (min-width: 64em) {
+  .plant-care__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.plant-care__fact {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.plant-care__fact dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.plant-care__fact dd {
+  margin: var(--space-1) 0 0;
+  font-weight: var(--font-weight-strong);
+  line-height: 1.35;
+}
+
+.plant-care__cards {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+}
+@media (min-width: 48em) {
+  .plant-care__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+.plant-care__card {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+  background: var(--color-bg);
+}
+@media (min-width: 48em) {
+  .plant-care__card {
+    padding: var(--space-6);
+  }
+}
+
+.plant-care__card-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  color: var(--color-primary);
+  font-size: var(--font-size-xl);
+}
+
+.plant-care__icon {
+  flex: none;
+  box-sizing: content-box;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.plant-care__card-body > :first-child {
+  margin-top: 0;
+}
+.plant-care__card-body > :last-child {
+  margin-bottom: 0;
+}
+.plant-care__card-body ul {
+  padding-left: 1.25em;
+}
+.plant-care__card-body li + li {
+  margin-top: var(--space-1);
+}

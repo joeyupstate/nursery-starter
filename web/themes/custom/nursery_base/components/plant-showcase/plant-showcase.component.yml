@@ -14,6 +14,9 @@ props:
     title:
       type: string
       title: Common name
+    anchor:
+      type: string
+      title: Row ID, for links such as /plants#windmill-palm
     scientific_name:
       type: string
       title: Scientific name

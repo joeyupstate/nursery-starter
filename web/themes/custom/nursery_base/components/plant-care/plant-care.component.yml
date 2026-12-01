@@ -1,0 +1,46 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Plant care
+status: stable
+description: >
+  How to grow one plant: photo, name and quick facts (hardiness, zone, light,
+  soil, growth, height) beside a short summary, then four care cards:
+  Planting, Watering and feeding, Pruning, Winter care. Cards with no content
+  are left out. Used in the care-guide component.
+props:
+  type: object
+  required:
+    - title
+  properties:
+    title:
+      type: string
+    scientific_name:
+      type: string
+    heading_level:
+      type: integer
+      enum: [2, 3]
+    facts:
+      type: array
+      title: Quick facts
+      items:
+        type: object
+        properties:
+          label:
+            type: string
+          value:
+            type: string
+    shop_url:
+      type: [string, 'null']
+      title: Link to the plant's sizes and photos
+slots:
+  photo:
+    title: Photo
+  summary:
+    title: Summary
+  planting:
+    title: Planting
+  watering:
+    title: Watering and feeding
+  pruning:
+    title: Pruning
+  winter:
+    title: Winter care

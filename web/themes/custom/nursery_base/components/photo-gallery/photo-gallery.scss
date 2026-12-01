@@ -1,0 +1,441 @@
+/**
+ * @file
+ * Photo gallery: filter buttons, masonry grid, before/after, lightbox.
+ *
+ * Masonry uses CSS columns: photos keep their own shape and flow top to
+ * bottom, then into the next column. 2 columns on phones, 3 from tablet up.
+ */
+
+@use "breakpoints" as *;
+
+.photo-gallery__header {
+  max-width: 44rem;
+  margin: 0 auto var(--space-6);
+  text-align: center;
+}
+
+.photo-gallery__heading {
+  margin: 0 0 var(--space-3);
+}
+
+.photo-gallery__intro {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+// ---- Filters: text tabs on a thin rule, underline under the active one ----
+
+.photo-gallery__filters {
+  margin-bottom: var(--space-6);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.photo-gallery__tabs {
+  position: relative;
+  display: flex;
+  gap: var(--space-6);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--color-border);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include mq(md) {
+    justify-content: center;
+    gap: var(--space-7);
+  }
+}
+
+.photo-gallery__filter {
+  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  padding: var(--space-3) 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-weight: var(--font-weight-strong);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+
+  &:hover,
+  &[aria-pressed="true"] {
+    color: var(--color-primary);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: -3px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+.photo-gallery__count {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-body);
+}
+
+// The underline: positioned by photo-gallery.js (--indicator-x / -w).
+.photo-gallery__indicator {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: var(--indicator-w, 0);
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--color-primary);
+  transform: translateX(var(--indicator-x, 0));
+
+  .is-ready > & {
+    transition: transform 0.3s ease, width 0.3s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .is-ready > & {
+      transition: none;
+    }
+  }
+}
+
+// ---- Grid ----
+
+.photo-gallery__grid {
+  columns: 2;
+  column-gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(md) {
+    columns: 3;
+    column-gap: var(--space-5);
+  }
+}
+
+.photo-gallery__item {
+  break-inside: avoid;
+  margin: 0 0 var(--space-3);
+
+  @include mq(md) {
+    margin-bottom: var(--space-5);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.photo-gallery__figure {
+  margin: 0;
+}
+
+.photo-gallery__open {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--color-surface);
+  cursor: zoom-in;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.4s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.03);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover img {
+      transform: none;
+    }
+  }
+}
+
+.photo-gallery__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-2) var(--space-1) 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+}
+
+.photo-gallery__caption-text {
+  flex: 1 1 100%;
+  color: var(--color-text);
+}
+
+.photo-gallery__plants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+// "Shop the look": small pill links to the plant.
+.photo-gallery__plant {
+  padding: 0.1rem var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-strong);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+  }
+}
+
+// ---- Before/after ----
+
+.compare {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--color-surface);
+  user-select: none;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+// The before photo covers the after photo, cut off at the handle.
+.compare__before {
+  position: absolute;
+  inset: 0;
+  height: 100% !important;
+  object-fit: cover;
+  clip-path: inset(0 calc(100% - var(--compare-position)) 0 0);
+}
+
+.compare__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--compare-position);
+  width: 3px;
+  margin-left: -1.5px;
+  background: #fff;
+  box-shadow: 0 0 6px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+
+  // Round grip with arrows.
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23333' d='M9 7 4 12l5 5V7zm6 0v10l5-5-5-5z'/%3E%3C/svg%3E") center / 1.4rem no-repeat;
+    box-shadow: var(--shadow-md);
+    transform: translate(-50%, -50%);
+  }
+}
+
+// The range input covers the photo, invisible, so dragging anywhere moves
+// the handle; keyboard arrows work when it has focus.
+.compare__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  appearance: none;
+
+  .compare:has(&:focus-visible) .compare__handle::after {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+.compare__label {
+  position: absolute;
+  top: var(--space-3);
+  padding: 0.15rem var(--space-2);
+  border-radius: var(--radius-pill);
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.compare__label--before {
+  left: var(--space-3);
+}
+
+.compare__label--after {
+  right: var(--space-3);
+}
+
+// ---- Lightbox ----
+
+.has-photo-lightbox {
+  overflow: hidden;
+}
+
+.photo-lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-4);
+  border: 0;
+  background: transparent;
+  color: #fff;
+
+  &::backdrop {
+    background: rgb(10 14 12 / 0.92);
+  }
+
+  &[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  @include mq(md) {
+    padding: var(--space-6) var(--space-9);
+  }
+}
+
+.photo-lightbox__frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 100%;
+  max-height: 100%;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.photo-lightbox__image {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 9rem);
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+  object-fit: contain;
+}
+
+.photo-lightbox__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+.photo-lightbox__caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+
+  .photo-gallery__caption-text {
+    flex-basis: 100%;
+    color: #fff;
+  }
+
+  .photo-gallery__plant {
+    background: rgb(255 255 255 / 0.15);
+    color: #fff;
+
+    &:hover {
+      background: #fff;
+      color: var(--color-primary);
+    }
+  }
+}
+
+.photo-lightbox__count {
+  flex: none;
+  opacity: 0.75;
+}
+
+.photo-lightbox__button {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  cursor: pointer;
+
+  &:hover {
+    background: rgb(255 255 255 / 0.25);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+.photo-lightbox__button--close {
+  top: var(--space-4);
+  right: var(--space-4);
+}
+
+.photo-lightbox__button--prev,
+.photo-lightbox__button--next {
+  top: 50%;
+  transform: translateY(-50%);
+
+  .is-single & {
+    display: none;
+  }
+
+  // Phones: swipe instead; keep the buttons small at the bottom.
+  @media (max-width: 47.99em) {
+    top: auto;
+    bottom: var(--space-4);
+    transform: none;
+  }
+}
+
+.photo-lightbox__button--prev {
+  left: var(--space-4);
+}
+
+.photo-lightbox__button--next {
+  right: var(--space-4);
+}
+

@@ -1,0 +1,17 @@
+{#
+/**
+ * @file
+ * Photo gallery block (fallback markup; themes provide the grid, filters
+ * and lightbox). See NurseryCatalogHooks::theme() for the variables.
+ */
+#}
+<section class="photo-gallery">
+  {% if heading %}<h2>{{ heading }}</h2>{% endif %}
+  {% if intro %}<p>{{ intro }}</p>{% endif %}
+  {% for item in items %}
+    <figure id="{{ item.id }}">
+      <a href="{{ item.large }}"><img src="{{ item.src }}" alt="{{ item.alt }}" loading="lazy"></a>
+      {% if item.caption %}<figcaption>{{ item.caption }}</figcaption>{% endif %}
+    </figure>
+  {% endfor %}
+</section>

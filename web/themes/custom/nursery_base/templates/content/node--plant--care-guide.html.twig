@@ -1,0 +1,27 @@
+{#
+/**
+ * @file
+ * Plant node, "Care guide" view mode -> nursery_base:plant-care component.
+ * Used by the Plant care guide block (nursery_catalog).
+ */
+#}
+{% set facts = [
+  {label: 'Cold hardy to'|t, value: node.field_care_hardiness.value},
+  {label: 'USDA zone'|t, value: node.field_hardiness_zone.value},
+  {label: 'Light'|t, value: plant_sun},
+  {label: 'Soil'|t, value: node.field_care_soil.value},
+  {label: 'Growth'|t, value: node.field_care_growth.value},
+  {label: 'Mature height'|t, value: node.field_plant_height.value},
+]|filter(f => f.value) %}
+{% include 'nursery_base:plant-care' with {
+  title: label|render|striptags|trim,
+  scientific_name: node.field_scientific_name.value,
+  facts: facts,
+  shop_url: plant_shop_url,
+  photo: content.field_plant_images.0,
+  summary: content.field_care_summary,
+  planting: content.field_care_planting,
+  watering: content.field_care_watering,
+  pruning: content.field_care_pruning,
+  winter: content.field_care_winter,
+} only %}

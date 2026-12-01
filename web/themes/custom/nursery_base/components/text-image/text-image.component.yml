@@ -2,7 +2,8 @@ $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schema
 name: Text and image
 status: stable
 description: >
-  A heading and a short paragraph with a photo above or below it. Used by the
+  A heading and a short paragraph with a photo above or below it, or beside
+  it (left or right; stacks on phones with the photo first). Used by the
   "Text and image" block type (e.g. next to a form in a two-column band).
 props:
   type: object
@@ -18,7 +19,7 @@ props:
     image_position:
       type: string
       title: Image position
-      enum: [below, above]
+      enum: [below, above, left, right]
       default: below
 slots:
   text:

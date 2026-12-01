@@ -1,0 +1,39 @@
+uuid: e4d423d6-6156-455c-9637-504742548749
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.media.gallery_photo.field_before_photo
+    - field.field.media.gallery_photo.field_caption
+    - field.field.media.gallery_photo.field_gallery_setting
+    - field.field.media.gallery_photo.field_media_image
+    - field.field.media.gallery_photo.field_plants_shown
+    - image.style.max_1300x1300
+    - media.type.gallery_photo
+  module:
+    - image
+id: media.gallery_photo.default
+targetEntityType: media
+bundle: gallery_photo
+mode: default
+content:
+  field_media_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: max_1300x1300
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  field_before_photo: true
+  field_caption: true
+  field_gallery_setting: true
+  field_plants_shown: true
+  name: true
+  thumbnail: true
+  uid: true

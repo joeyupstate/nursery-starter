@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Plant care guide block (fallback markup; themes provide the picker).
+ *
+ * Variables:
+ * - heading: section heading.
+ * - intro: plain-text intro.
+ * - plants: list of id, label, thumbnail (URL or NULL), panel (render array).
+ */
+#}
+<section class="plant-care-guide">
+  {% if heading %}<h2>{{ heading }}</h2>{% endif %}
+  {% if intro %}<p>{{ intro }}</p>{% endif %}
+  {% for plant in plants %}
+    <div id="{{ plant.id }}">{{ plant.panel }}</div>
+  {% endfor %}
+</section>

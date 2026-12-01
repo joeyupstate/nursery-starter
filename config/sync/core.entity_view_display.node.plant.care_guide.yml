@@ -1,0 +1,117 @@
+uuid: 5443f775-d921-4dfe-bb30-cc910e7efb55
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.care_guide
+    - field.field.node.plant.body
+    - field.field.node.plant.field_availability
+    - field.field.node.plant.field_care_growth
+    - field.field.node.plant.field_care_hardiness
+    - field.field.node.plant.field_care_planting
+    - field.field.node.plant.field_care_pruning
+    - field.field.node.plant.field_care_soil
+    - field.field.node.plant.field_care_summary
+    - field.field.node.plant.field_care_watering
+    - field.field.node.plant.field_care_winter
+    - field.field.node.plant.field_container_size
+    - field.field.node.plant.field_hardiness_zone
+    - field.field.node.plant.field_plant_category
+    - field.field.node.plant.field_plant_height
+    - field.field.node.plant.field_plant_images
+    - field.field.node.plant.field_price
+    - field.field.node.plant.field_scientific_name
+    - field.field.node.plant.field_sun
+    - field.field.node.plant.field_weight
+    - node.type.plant
+  module:
+    - text
+    - user
+id: node.plant.care_guide
+targetEntityType: node
+bundle: plant
+mode: care_guide
+content:
+  field_care_growth:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_care_hardiness:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_care_planting:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_care_pruning:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_care_soil:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_care_summary:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_care_watering:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_care_winter:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_plant_images:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: card_portrait
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  body: true
+  field_availability: true
+  field_container_size: true
+  field_hardiness_zone: true
+  field_plant_category: true
+  field_plant_height: true
+  field_price: true
+  field_scientific_name: true
+  field_sun: true
+  field_weight: true
+  links: true

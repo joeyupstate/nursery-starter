@@ -1,0 +1,27 @@
+uuid: f16e663c-2ed3-4ca4-8a81-a843d486518f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_gallery_setting
+    - media.type.gallery_photo
+    - taxonomy.vocabulary.gallery_setting
+id: media.gallery_photo.field_gallery_setting
+field_name: field_gallery_setting
+entity_type: media
+bundle: gallery_photo
+label: Setting
+description: 'Used for the filter buttons.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      gallery_setting: gallery_setting
+    sort:
+      field: weight
+      direction: asc
+field_type: entity_reference

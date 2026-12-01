@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Plant care guide block (nursery_catalog) -> nursery_base:care-guide.
+ */
+#}
+{% set panels %}
+  {% for plant in plants %}
+    <div class="care-guide__panel" id="{{ plant.id }}" role="tabpanel" aria-labelledby="{{ plant.id }}-tab">
+      {{ plant.panel }}
+    </div>
+  {% endfor %}
+{% endset %}
+{% include 'nursery_base:care-guide' with {
+  heading: heading,
+  intro: intro,
+  tabs: plants|map(p => {id: p.id, label: p.label, thumbnail: p.thumbnail}),
+  panels: panels,
+} only %}

@@ -17,6 +17,12 @@ settings:
     -
       value: above
       label: 'Above the text'
+    -
+      value: left
+      label: 'Left of the text'
+    -
+      value: right
+      label: 'Right of the text'
   allowed_values_function: ''
 module: options
 locked: false

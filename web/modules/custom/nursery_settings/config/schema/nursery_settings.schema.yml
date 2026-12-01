@@ -20,6 +20,9 @@ nursery_settings.settings:
     quote_icon:
       type: string
       label: 'Header button icon (quote, shop or none)'
+    hours:
+      type: text
+      label: 'Opening hours, one line each'
     address:
       type: mapping
       label: 'Business address'

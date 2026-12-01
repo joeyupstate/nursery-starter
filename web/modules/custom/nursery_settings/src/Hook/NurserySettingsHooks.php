@@ -33,7 +33,11 @@ class NurserySettingsHooks {
           'phone' => NULL,
           'tel' => NULL,
           'email' => NULL,
+          'hours' => [],
         ],
+      ],
+      'nursery_map' => [
+        'variables' => ['embed_url' => NULL, 'map_url' => NULL, 'address' => NULL],
       ],
       'nursery_social_links' => [
         'variables' => ['links' => []],

@@ -1,0 +1,11 @@
+uuid: 8051e15f-5ffe-49ab-950b-d208c3862332
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.care_guide
+label: 'Care guide'
+description: null
+targetEntityType: node
+cache: true

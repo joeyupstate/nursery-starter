@@ -8,13 +8,15 @@ use Drupal\Core\Block\Attribute\Block;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- * Address (linked to Google Maps), phone and email from the business details.
+ * Address (linked to Google Maps), phone, email and, optionally, opening
+ * hours from the business details.
  */
 #[Block(
   id: 'nursery_contact_details',
@@ -42,6 +44,33 @@ final class ContactDetailsBlock extends BlockBase implements ContainerFactoryPlu
   /**
    * {@inheritdoc}
    */
+  public function defaultConfiguration(): array {
+    return ['show_hours' => FALSE] + parent::defaultConfiguration();
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function blockForm($form, FormStateInterface $form_state): array {
+    $form['show_hours'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Show opening hours'),
+      '#description' => $this->t('From Business details.'),
+      '#default_value' => $this->configuration['show_hours'],
+    ];
+    return $form;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function blockSubmit($form, FormStateInterface $form_state): void {
+    $this->configuration['show_hours'] = (bool) $form_state->getValue('show_hours');
+  }
+
+  /**
+   * {@inheritdoc}
+   */
   public function build(): array {
     $config = $this->configFactory->get('nursery_settings.settings');
     $address = array_map(fn ($value) => trim((string) $value), (array) $config->get('address') + [
@@ -57,9 +86,12 @@ final class ContactDetailsBlock extends BlockBase implements ContainerFactoryPlu
     ]));
     $phone = trim((string) $config->get('phone'));
     $email = trim((string) $config->get('email'));
+    $hours = $this->configuration['show_hours']
+      ? array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $config->get('hours')))))
+      : [];
 
     $build = [];
-    if ($address['street'] !== '' || $locality !== '' || $phone !== '' || $email !== '') {
+    if ($address['street'] !== '' || $locality !== '' || $phone !== '' || $email !== '' || $hours) {
       $query = implode(', ', array_filter([$address['street'], $locality]));
       $build = [
         '#theme' => 'nursery_contact_details',
@@ -71,6 +103,7 @@ final class ContactDetailsBlock extends BlockBase implements ContainerFactoryPlu
         '#phone' => $phone,
         '#tel' => $phone !== '' ? CallUsBlock::telHref($phone) : NULL,
         '#email' => $email,
+        '#hours' => $hours,
       ];
     }
     CacheableMetadata::createFromObject($config)->applyTo($build);

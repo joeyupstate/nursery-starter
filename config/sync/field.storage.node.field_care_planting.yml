@@ -1,0 +1,19 @@
+uuid: f9115c45-4a3e-4fe5-aa13-f1082efa1a02
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - text
+id: node.field_care_planting
+field_name: field_care_planting
+entity_type: node
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -4,11 +4,12 @@
  * "Benefit blurbs" Layout Builder section (BenefitsLayout).
  *
  * settings.heading: optional heading, centered with an accent bar.
+ * settings.style: "steps" numbers the blurbs (Step 1, Step 2, ...).
  * The blocks in the region form a grid: stacked below lg, one row at lg+.
  */
 #}
 {% if content %}
-  <div{{ attributes.addClass('layout', 'layout--benefits') }}>
+  <div{{ attributes.addClass('layout', 'layout--benefits', settings.style == 'steps' ? 'layout--benefits-steps') }}>
     {% if settings.heading %}
       <h2 class="section-heading section-heading--centered">{{ settings.heading }}</h2>
     {% endif %}

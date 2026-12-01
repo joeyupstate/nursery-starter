@@ -86,6 +86,11 @@
   padding-inline: var(--container-gutter);
 }
 
+// Page titles are always centered.
+.page-title {
+  text-align: center;
+}
+
 .page-content--layout-builder .block-page-title-block {
   padding-top: var(--space-6);
 }
@@ -152,6 +157,29 @@
   }
 }
 
+// Numbered steps style: "Step 1", "Step 2", ... above each blurb title.
+.layout--benefits-steps .benefits-grid {
+  counter-reset: benefit-step;
+
+  // Badge above the text, so four steps fit in a row.
+  .benefit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .benefit__title::before {
+    counter-increment: benefit-step;
+    content: "Step " counter(benefit-step);
+    display: block;
+    margin-bottom: var(--space-1);
+    color: var(--color-accent);
+    font-family: var(--font-body);
+    font-size: var(--font-size-xs, 0.75rem);
+    font-weight: var(--font-weight-strong);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
 // Band sections (One/Two columns (band)): a full-width colored band; the
 // content sits in the site container.
 .page-content--layout-builder .layout--band {
@@ -201,5 +229,45 @@
 
   .layout--align-center & {
     align-items: center;
+  }
+}
+
+// ---- Map of the business address (nursery_settings "Map" block) ----
+
+.business-map__frame-wrap {
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--color-surface-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.business-map__frame {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 40vw, 28rem);
+  border: 0;
+}
+
+.business-map__actions {
+  margin: var(--space-5) 0 0;
+  text-align: center;
+}
+
+// ---- Contact page: details column (Contact details + social links) ----
+
+.layout__region .block-nursery-social-links {
+  margin-top: var(--space-6);
+
+  > h2 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--font-size-xl);
+  }
+}
+
+.layout__region .contact-details {
+  font-size: var(--font-size-lg);
+
+  .contact-details__item + .contact-details__item {
+    margin-top: var(--space-4);
   }
 }

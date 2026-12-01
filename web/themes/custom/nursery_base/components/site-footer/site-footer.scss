@@ -100,6 +100,7 @@
 }
 
 // ---- Contact details (nursery_settings "Contact details" block) ----
+// Also used on the contact page, where icons take the brand color.
 
 .contact-details__item {
   display: grid;
@@ -127,7 +128,12 @@
   width: 1.25rem;
   height: 1.25rem;
   margin-top: 0.1em;
-  opacity: 0.75;
+  color: var(--color-primary);
+
+  .site-footer & {
+    color: inherit;
+    opacity: 0.75;
+  }
 }
 
 // ---- Social links (nursery_settings "Social media links" block) ----
@@ -136,6 +142,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
   // Override the footer's stacked-list spacing.
   .site-footer & li + li {
@@ -153,9 +162,10 @@
   height: 2.75rem;
   border-radius: 50%;
   background: var(--_brand);
+  color: #fff;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 
-  .site-footer & {
+  &:hover {
     color: #fff;
   }
 

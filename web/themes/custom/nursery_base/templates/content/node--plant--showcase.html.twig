@@ -28,6 +28,7 @@
   availability_status: node.field_availability.value,
   sizes: plant_sizes|map(s => {id: s.id, label: s.label, has_photo: s.has_photo}),
   group: node.id,
+  anchor: plant_anchor,
   photos: photos,
   body: content.body,
 } only %}

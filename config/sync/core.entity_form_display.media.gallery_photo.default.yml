@@ -1,0 +1,74 @@
+uuid: fe5f945e-9f19-46ed-8853-e83aed6ef884
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.media.gallery_photo.field_before_photo
+    - field.field.media.gallery_photo.field_caption
+    - field.field.media.gallery_photo.field_gallery_setting
+    - field.field.media.gallery_photo.field_media_image
+    - field.field.media.gallery_photo.field_plants_shown
+    - image.style.thumbnail
+    - media.type.gallery_photo
+  module:
+    - image
+id: media.gallery_photo.default
+targetEntityType: media
+bundle: gallery_photo
+mode: default
+content:
+  field_before_photo:
+    type: image_image
+    weight: 5
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_caption:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_gallery_setting:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_media_image:
+    type: image_image
+    weight: 1
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_plants_shown:
+    type: options_buttons
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 10
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  created: true
+  path: true
+  uid: true

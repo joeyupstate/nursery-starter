@@ -6,6 +6,14 @@ dependencies:
     - core.entity_view_mode.node.feature
     - field.field.node.plant.body
     - field.field.node.plant.field_availability
+    - field.field.node.plant.field_care_growth
+    - field.field.node.plant.field_care_hardiness
+    - field.field.node.plant.field_care_planting
+    - field.field.node.plant.field_care_pruning
+    - field.field.node.plant.field_care_soil
+    - field.field.node.plant.field_care_summary
+    - field.field.node.plant.field_care_watering
+    - field.field.node.plant.field_care_winter
     - field.field.node.plant.field_container_size
     - field.field.node.plant.field_hardiness_zone
     - field.field.node.plant.field_plant_category
@@ -16,6 +24,8 @@ dependencies:
     - field.field.node.plant.field_sun
     - field.field.node.plant.field_weight
     - node.type.plant
+  module:
+    - user
 id: node.plant.feature
 targetEntityType: node
 bundle: plant
@@ -33,6 +43,14 @@ content:
 hidden:
   body: true
   field_availability: true
+  field_care_growth: true
+  field_care_hardiness: true
+  field_care_planting: true
+  field_care_pruning: true
+  field_care_soil: true
+  field_care_summary: true
+  field_care_watering: true
+  field_care_winter: true
   field_container_size: true
   field_hardiness_zone: true
   field_plant_category: true

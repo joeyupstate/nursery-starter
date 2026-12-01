@@ -1,0 +1,38 @@
+uuid: b681b518-b554-4ef6-b946-c114c389d0e0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_before_photo
+    - media.type.gallery_photo
+  module:
+    - image
+id: media.gallery_photo.field_before_photo
+field_name: field_before_photo
+entity_type: media
+bundle: gallery_photo
+label: 'Before photo'
+description: 'Optional. The same spot before planting; the gallery then shows a before/after slider. Use the same framing as the main photo.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: 'gallery/[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'png jpg jpeg webp avif'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: true
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

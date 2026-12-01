@@ -43,10 +43,18 @@ final class SettingsForm extends ConfigFormBase {
       '#config_target' => 'nursery_settings.settings:email',
     ];
 
+    $form['contact']['hours'] = [
+      '#type' => 'textarea',
+      '#title' => $this->t('Opening hours'),
+      '#description' => $this->t('One line each, for example "Mon–Sat: 8 am – 5 pm". Shown on the contact page.'),
+      '#rows' => 3,
+      '#config_target' => 'nursery_settings.settings:hours',
+    ];
+
     $form['address'] = [
       '#type' => 'fieldset',
       '#title' => $this->t('Address'),
-      '#description' => $this->t('Shown in the footer and linked to Google Maps. Leave blank to hide it.'),
+      '#description' => $this->t('Shown in the footer and on the contact page, linked to Google Maps (and shown on a map by the Map block). Leave blank to hide it.'),
     ];
     $form['address']['street'] = [
       '#type' => 'textfield',

@@ -1,0 +1,27 @@
+uuid: bb191ff8-08fa-4939-9103-1c5d6c2aa2a3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_plants_shown
+    - media.type.gallery_photo
+    - node.type.plant
+id: media.gallery_photo.field_plants_shown
+field_name: field_plants_shown
+entity_type: media
+bundle: gallery_photo
+label: 'Plants shown'
+description: 'Each plant becomes a link to it, so visitors can shop the look.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      plant: plant
+    sort:
+      field: title
+      direction: ASC
+field_type: entity_reference

@@ -66,6 +66,10 @@
   padding-inline: var(--container-gutter);
 }
 
+.page-title {
+  text-align: center;
+}
+
 .page-content--layout-builder .block-page-title-block {
   padding-top: var(--space-6);
 }
@@ -125,6 +129,25 @@
   margin-top: 0;
 }
 
+.layout--benefits-steps .benefits-grid {
+  counter-reset: benefit-step;
+}
+.layout--benefits-steps .benefits-grid .benefit {
+  grid-template-columns: minmax(0, 1fr);
+}
+.layout--benefits-steps .benefits-grid .benefit__title::before {
+  counter-increment: benefit-step;
+  content: "Step " counter(benefit-step);
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .page-content--layout-builder .layout--band {
   max-width: none;
   padding-inline: 0;
@@ -167,4 +190,38 @@
 }
 .layout--align-center .layout--two-column-band__inner {
   align-items: center;
+}
+
+.business-map__frame-wrap {
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--color-surface-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.business-map__frame {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 40vw, 28rem);
+  border: 0;
+}
+
+.business-map__actions {
+  margin: var(--space-5) 0 0;
+  text-align: center;
+}
+
+.layout__region .block-nursery-social-links {
+  margin-top: var(--space-6);
+}
+.layout__region .block-nursery-social-links > h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-xl);
+}
+
+.layout__region .contact-details {
+  font-size: var(--font-size-lg);
+}
+.layout__region .contact-details .contact-details__item + .contact-details__item {
+  margin-top: var(--space-4);
 }

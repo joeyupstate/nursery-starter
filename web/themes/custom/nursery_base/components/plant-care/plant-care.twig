@@ -1,0 +1,56 @@
+{#
+/**
+ * @file
+ * Plant care: one plant's growing instructions.
+ */
+#}
+{% set h = heading_level|default(3) %}
+{% set cards = [
+  {key: 'planting', title: 'Planting'|t, content: planting, icon: '<path d="M12 21V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5zM5 21h14"/>'},
+  {key: 'watering', title: 'Watering and feeding'|t, content: watering, icon: '<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/>'},
+  {key: 'pruning', title: 'Pruning'|t, content: pruning, icon: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/>'},
+  {key: 'winter', title: 'Winter care'|t, content: winter, icon: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/>'},
+] %}
+<article{{ attributes.addClass('plant-care') }}>
+  <div class="plant-care__intro">
+    {% if photo|render|trim %}
+      <div class="plant-care__photo">{{ photo }}</div>
+    {% endif %}
+    <div class="plant-care__overview">
+      <h{{ h }} class="plant-care__title">{{ title }}</h{{ h }}>
+      {% if scientific_name %}
+        <p class="plant-care__latin"><i lang="la">{{ scientific_name }}</i></p>
+      {% endif %}
+      {% if summary|render|trim %}
+        <div class="plant-care__summary">{{ summary }}</div>
+      {% endif %}
+      {% if facts %}
+        <dl class="plant-care__facts">
+          {% for fact in facts %}
+            <div class="plant-care__fact">
+              <dt>{{ fact.label }}</dt>
+              <dd>{{ fact.value }}</dd>
+            </div>
+          {% endfor %}
+        </dl>
+      {% endif %}
+      {% if shop_url %}
+        <a class="button button--secondary plant-care__shop" href="{{ shop_url }}">{{ 'See sizes and photos'|t }}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="plant-care__cards">
+    {% for card in cards %}
+      {% if card.content|render|trim %}
+        <section class="plant-care__card plant-care__card--{{ card.key }}">
+          <h{{ h + 1 }} class="plant-care__card-title">
+            <svg class="plant-care__icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ card.icon|raw }}</svg>
+            {{ card.title }}
+          </h{{ h + 1 }}>
+          <div class="plant-care__card-body">{{ card.content }}</div>
+        </section>
+      {% endif %}
+    {% endfor %}
+  </div>
+</article>

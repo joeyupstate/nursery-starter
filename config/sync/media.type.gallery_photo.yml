@@ -1,0 +1,14 @@
+uuid: 37a62c11-f093-4204-9934-c0f67d40063d
+langcode: en
+status: true
+dependencies: {  }
+id: gallery_photo
+label: 'Gallery photo'
+description: 'A photo for the Photo gallery: a finished planting, a customer yard or the nursery. Add a Before photo to show it as a before/after slider.'
+source: image
+queue_thumbnail_downloads: false
+new_revision: true
+source_configuration:
+  source_field: field_media_image
+field_map:
+  name: name

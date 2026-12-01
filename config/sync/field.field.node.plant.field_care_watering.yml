@@ -1,0 +1,22 @@
+uuid: 982b3008-f35d-4488-b9a1-5e50adec3f81
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_care_watering
+    - node.type.plant
+  module:
+    - text
+id: node.plant.field_care_watering
+field_name: field_care_watering
+entity_type: node
+bundle: plant
+label: 'Watering and feeding'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

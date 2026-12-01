@@ -19,6 +19,13 @@
 
 $max-sizes: 8;
 
+// The intro text set on the view, centered under the (centered) title.
+.view-plant-showcase > .view-header {
+  max-width: 48rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
 .plant-showcase-list {
   display: grid;
   gap: var(--space-8);
@@ -26,6 +33,7 @@ $max-sizes: 8;
 }
 
 .plant-showcase {
+  scroll-margin-top: var(--space-5);
   display: grid;
   gap: var(--space-5);
   align-items: center;

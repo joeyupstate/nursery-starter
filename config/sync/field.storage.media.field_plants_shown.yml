@@ -1,0 +1,20 @@
+uuid: 90d51d9d-559a-44b6-b07f-261f543c4af2
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+    - node
+id: media.field_plants_shown
+field_name: field_plants_shown
+entity_type: media
+type: entity_reference
+settings:
+  target_type: node
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

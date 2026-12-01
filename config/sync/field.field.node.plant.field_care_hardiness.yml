@@ -1,0 +1,19 @@
+uuid: 1210660e-a915-43b3-bc4a-d4189686b8db
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_care_hardiness
+    - node.type.plant
+id: node.plant.field_care_hardiness
+field_name: field_care_hardiness
+entity_type: node
+bundle: plant
+label: 'Cold hardiness'
+description: 'The lowest temperature it takes once established, e.g. "About 5°F; fronds may brown below 10°F".'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

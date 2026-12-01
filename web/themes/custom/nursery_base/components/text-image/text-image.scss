@@ -1,3 +1,5 @@
+@use "breakpoints" as *;
+
 // Text and image: stacked; the photo is rounded and fills the column width.
 .text-image {
   display: flex;
@@ -7,6 +9,27 @@
 
 .text-image--image-above .text-image__media {
   order: -1;
+}
+
+// Photo beside the text from tablet up (photo first on phones).
+.text-image--image-left,
+.text-image--image-right {
+  .text-image__media {
+    order: -1;
+  }
+
+  @include mq(md) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-7);
+    align-items: center;
+  }
+}
+
+.text-image--image-right .text-image__media {
+  @include mq(md) {
+    order: 0;
+  }
 }
 
 .text-image__heading {

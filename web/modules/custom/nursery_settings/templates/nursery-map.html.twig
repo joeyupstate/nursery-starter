@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Map of the business address, with a directions link below it.
+ *
+ * Variables:
+ * - embed_url: Google Maps embed URL.
+ * - map_url: link to the address on Google Maps (directions).
+ * - address: the address as one line.
+ */
+#}
+<div class="business-map">
+  <div class="business-map__frame-wrap">
+    <iframe class="business-map__frame" src="{{ embed_url }}" title="{{ 'Map: @address'|t({'@address': address}) }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+  <p class="business-map__actions">
+    <a class="button button--secondary" href="{{ map_url }}" rel="noopener">{{ 'Get directions'|t }}</a>
+  </p>
+</div>

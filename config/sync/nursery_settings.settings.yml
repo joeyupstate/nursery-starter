@@ -6,6 +6,10 @@ call_label: 'Call Us Now!'
 quote_label: 'Shop Now'
 quote_url: /plants
 quote_icon: shop
+hours: |-
+  Mon–Sat: 8 am – 5 pm
+  Sunday: Closed
+  December–February: by appointment
 address:
   street: '4120 Tryon Rd'
   city: Raleigh

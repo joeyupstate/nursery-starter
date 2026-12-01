@@ -5,6 +5,14 @@ dependencies:
   config:
     - field.field.node.plant.body
     - field.field.node.plant.field_availability
+    - field.field.node.plant.field_care_growth
+    - field.field.node.plant.field_care_hardiness
+    - field.field.node.plant.field_care_planting
+    - field.field.node.plant.field_care_pruning
+    - field.field.node.plant.field_care_soil
+    - field.field.node.plant.field_care_summary
+    - field.field.node.plant.field_care_watering
+    - field.field.node.plant.field_care_winter
     - field.field.node.plant.field_container_size
     - field.field.node.plant.field_hardiness_zone
     - field.field.node.plant.field_plant_category
@@ -107,5 +115,13 @@ content:
     weight: 5
     region: content
 hidden:
+  field_care_growth: true
+  field_care_hardiness: true
+  field_care_planting: true
+  field_care_pruning: true
+  field_care_soil: true
+  field_care_summary: true
+  field_care_watering: true
+  field_care_winter: true
   field_weight: true
   links: true
