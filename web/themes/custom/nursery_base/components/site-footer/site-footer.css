@@ -42,8 +42,24 @@
 }
 @media (min-width: 64em) {
   .site-footer__columns.site-footer__columns--3 {
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
   }
+}
+@media (min-width: 48em) and (max-width: 63.99em) {
+  .site-footer__columns.site-footer__columns--3 > :first-child {
+    grid-column: 1/-1;
+  }
+}
+
+.site-footer .site-branding__logo {
+  height: 4.5rem;
+}
+
+.site-footer .site-branding__slogan {
+  display: block;
+  color: inherit;
+  opacity: 0.75;
 }
 
 .site-footer__bottom {
@@ -64,4 +80,93 @@
 
 .site-footer__copyright {
   opacity: 0.85;
+}
+
+.contact-details__item {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  margin: 0;
+  font-style: normal;
+  line-height: 1.5;
+}
+.contact-details__item + .contact-details__item {
+  margin-top: var(--space-3);
+}
+.contact-details__item a {
+  text-decoration: none;
+}
+.contact-details__item a:hover {
+  text-decoration: underline;
+}
+
+.contact-details__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1em;
+  opacity: 0.75;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.site-footer .social-links li + li {
+  margin-top: 0;
+}
+
+.social-links__link {
+  --_brand: var(--color-primary);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--_brand);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.site-footer .social-links__link {
+  color: #fff;
+}
+.site-footer .social-links__link:hover {
+  color: #fff;
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-footer .social-links__link:hover {
+    transform: none;
+  }
+}
+
+.social-links__link--facebook {
+  --_brand: #1877f2;
+}
+
+.social-links__link--instagram {
+  --_brand: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
+.social-links__link--youtube {
+  --_brand: #f00;
+}
+
+.social-links__link--pinterest {
+  --_brand: #e60023;
+}
+
+.social-links__link--tiktok {
+  --_brand: #000;
+}
+
+.social-links__link--x {
+  --_brand: #000;
+}
+
+.social-links__icon {
+  width: 1.25rem;
+  height: 1.25rem;
 }

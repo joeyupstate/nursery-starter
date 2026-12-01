@@ -1,6 +1,6 @@
 nursery_settings.settings:
   title: 'Business details'
-  description: 'Phone number, email and quote link shown across the site.'
+  description: 'Phone number, email, address, social links and quote link shown across the site.'
   parent: system.admin_config_system
   route_name: nursery_settings.settings
   weight: -10

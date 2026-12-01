@@ -1,0 +1,42 @@
+{#
+/**
+ * @file
+ * Business address, phone and email, e.g. in the footer.
+ *
+ * Variables:
+ * - street, locality: address lines ("4120 Tryon Rd", "Raleigh, NC 27603").
+ * - map_url: Google Maps link for the address.
+ * - phone, tel: displayed phone number and its tel: URI.
+ * - email: public email address.
+ */
+#}
+<div class="contact-details">
+  {% if street or locality %}
+    <address class="contact-details__item">
+      <svg class="contact-details__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
+        <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+      </svg>
+      <a href="{{ map_url }}" rel="noopener">
+        {%- if street %}{{ street }}{% endif %}
+        {%- if street and locality %}<br>{% endif %}
+        {%- if locality %}{{ locality }}{% endif -%}
+      </a>
+    </address>
+  {% endif %}
+  {% if phone %}
+    <p class="contact-details__item">
+      <svg class="contact-details__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
+        <path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/>
+      </svg>
+      <a href="{{ tel }}">{{ phone }}</a>
+    </p>
+  {% endif %}
+  {% if email %}
+    <p class="contact-details__item">
+      <svg class="contact-details__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
+        <path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.5l8 5 8-5V6H4zm16 2.85-7.47 4.67a1 1 0 0 1-1.06 0L4 8.85V18h16V8.85z"/>
+      </svg>
+      <a href="mailto:{{ email }}">{{ email }}</a>
+    </p>
+  {% endif %}
+</div>

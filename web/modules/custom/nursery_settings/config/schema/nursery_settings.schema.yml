@@ -20,3 +20,41 @@ nursery_settings.settings:
     quote_icon:
       type: string
       label: 'Header button icon (quote, shop or none)'
+    address:
+      type: mapping
+      label: 'Business address'
+      mapping:
+        street:
+          type: string
+          label: 'Street address'
+        city:
+          type: string
+          label: 'City'
+        state:
+          type: string
+          label: 'State'
+        zip:
+          type: string
+          label: 'ZIP code'
+    social:
+      type: mapping
+      label: 'Social media profile links'
+      mapping:
+        facebook:
+          type: string
+          label: 'Facebook'
+        instagram:
+          type: string
+          label: 'Instagram'
+        youtube:
+          type: string
+          label: 'YouTube'
+        pinterest:
+          type: string
+          label: 'Pinterest'
+        tiktok:
+          type: string
+          label: 'TikTok'
+        x:
+          type: string
+          label: 'X (Twitter)'

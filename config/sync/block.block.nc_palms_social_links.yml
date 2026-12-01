@@ -1,0 +1,20 @@
+uuid: 9d91c8f8-b4b9-4f76-8644-8ccc448866a3
+langcode: en
+status: true
+dependencies:
+  module:
+    - nursery_settings
+  theme:
+    - nc_palms
+id: nc_palms_social_links
+theme: nc_palms
+region: footer_third
+weight: 0
+provider: null
+plugin: nursery_social_links
+settings:
+  id: broken
+  label: 'Follow Along'
+  label_display: visible
+  provider: core
+visibility: {  }

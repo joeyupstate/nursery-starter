@@ -1,6 +1,6 @@
 name: 'Nursery Settings'
 type: module
-description: 'Site-wide business details (phone, email, quote link) editable by site owners, plus header blocks that display them.'
+description: 'Site-wide business details (phone, email, address, social links, quote link) editable by site owners, plus header and footer blocks that display them.'
 package: 'Nursery Starter'
 core_version_requirement: ^11
 configure: nursery_settings.settings

@@ -1,0 +1,20 @@
+uuid: fdb5adac-2b98-40b7-ac7f-95318c22a63f
+langcode: en
+status: true
+dependencies:
+  module:
+    - nursery_settings
+  theme:
+    - nc_palms
+id: nc_palms_contact_details
+theme: nc_palms
+region: footer_second
+weight: 0
+provider: null
+plugin: nursery_contact_details
+settings:
+  id: broken
+  label: 'Visit the Nursery'
+  label_display: visible
+  provider: core
+visibility: {  }

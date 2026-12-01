@@ -1,0 +1,23 @@
+uuid: 28c7eeb8-2917-442d-97ac-3eebd88918e9
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - nc_palms
+id: nc_palms_footer_branding
+theme: nc_palms
+region: footer_first
+weight: 0
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding (footer)'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: true
+visibility: {  }

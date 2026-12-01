@@ -15,7 +15,7 @@ project grows.
 | Admin login | `ddev drush uli` (prints a one-time login link) |
 | Admin username | `admin` (the password is in your password manager, not in the repo) |
 | Plants (add / edit) | https://nursery-starter.ddev.site/node/add/plant, or filter *Content* by type *Plant* |
-| Business details (phone, email, quote link) | https://nursery-starter.ddev.site/admin/config/system/site-details |
+| Business details (phone, email, address, social links, quote link) | https://nursery-starter.ddev.site/admin/config/system/site-details |
 | Front page | Node "Home" (`/node/7`) built with Layout Builder: *Layout* tab |
 | Style test page | https://nursery-starter.ddev.site/style-test (typography/color review) |
 | Email catcher (Mailpit) | https://nursery-starter.ddev.site:8026 or `ddev mailpit` |
@@ -166,7 +166,7 @@ ddev drush updb -y && ddev drush cex -y
 
 | Module | Purpose |
 |---|---|
-| nursery_settings | **Business details** form (`/admin/config/system/site-details`): phone, public email, "Call Us Now!" text, and the header button label, link and icon (clipboard, shopping bag or none; NC Palms uses "Shop Now" → /plants). Provides the **Call us** and **Quote button** blocks (block category "Nursery Starter"). Content editors can edit it. Nothing client-specific is hardcoded in templates. |
+| nursery_settings | **Business details** form (`/admin/config/system/site-details`): phone, public email, street address, social media profile links (Facebook, Instagram, YouTube, Pinterest, TikTok, X), "Call Us Now!" text, and the header button label, link and icon (clipboard, shopping bag or none; NC Palms uses "Shop Now" → /plants). Provides the **Call us** and **Quote button** header blocks and the **Contact details** (address linked to Google Maps, phone, email) and **Social media links** (round icon buttons; only networks with a link show) footer blocks, all in block category "Nursery Starter". Content editors can edit it. Nothing client-specific is hardcoded in templates. |
 
 ### Content model: Plant
 
@@ -383,7 +383,7 @@ accent bar underneath (`--section-heading-bar-color`).
 `utility` (top bar), `header` (branding), `primary_menu`, `header_cta`
 (Quote button block), `header_contact` (Call us block),
 `breadcrumb`, `highlighted`, `help`, `content`, `sidebar`,
-`footer_first` / `footer_second` / `footer_third`, `footer_bottom`.
+`footer_first` / `footer_second` / `footer_third`, `footer_bottom`. NC Palms puts a second Site branding block (logo, name, slogan) in `footer_first`, Contact details ("Visit the Nursery") in `footer_second` and Social media links ("Follow Along") in `footer_third`. With three columns the footer spreads them edge to edge with equal gaps on desktop; on tablets the logo sits on its own row above the other two.
 
 Sub-themes must repeat the region list in their `.info.yml`.
 

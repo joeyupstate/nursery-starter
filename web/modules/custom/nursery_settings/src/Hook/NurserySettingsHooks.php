@@ -25,6 +25,19 @@ class NurserySettingsHooks {
       'nursery_quote_button' => [
         'variables' => ['label' => NULL, 'url' => NULL, 'icon' => 'quote'],
       ],
+      'nursery_contact_details' => [
+        'variables' => [
+          'street' => NULL,
+          'locality' => NULL,
+          'map_url' => NULL,
+          'phone' => NULL,
+          'tel' => NULL,
+          'email' => NULL,
+        ],
+      ],
+      'nursery_social_links' => [
+        'variables' => ['links' => []],
+      ],
     ];
   }
 

@@ -7,6 +7,7 @@ namespace Drupal\nursery_settings\Form;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Form\RedundantEditableConfigNamesTrait;
+use Drupal\nursery_settings\SocialNetworks;
 
 /**
  * Business details form: the values clients edit without touching code.
@@ -41,6 +42,47 @@ final class SettingsForm extends ConfigFormBase {
       '#title' => $this->t('Public email address'),
       '#config_target' => 'nursery_settings.settings:email',
     ];
+
+    $form['address'] = [
+      '#type' => 'fieldset',
+      '#title' => $this->t('Address'),
+      '#description' => $this->t('Shown in the footer and linked to Google Maps. Leave blank to hide it.'),
+    ];
+    $form['address']['street'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Street address'),
+      '#config_target' => 'nursery_settings.settings:address.street',
+    ];
+    $form['address']['city'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('City'),
+      '#config_target' => 'nursery_settings.settings:address.city',
+    ];
+    $form['address']['state'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('State'),
+      '#size' => 4,
+      '#config_target' => 'nursery_settings.settings:address.state',
+    ];
+    $form['address']['zip'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('ZIP code'),
+      '#size' => 10,
+      '#config_target' => 'nursery_settings.settings:address.zip',
+    ];
+
+    $form['social'] = [
+      '#type' => 'fieldset',
+      '#title' => $this->t('Social media'),
+      '#description' => $this->t('Full profile links starting with https://. Only networks with a link get an icon.'),
+    ];
+    foreach (SocialNetworks::NAMES as $key => $name) {
+      $form['social']['social_' . $key] = [
+        '#type' => 'url',
+        '#title' => $name,
+        '#config_target' => 'nursery_settings.settings:social.' . $key,
+      ];
+    }
 
     $form['header'] = [
       '#type' => 'fieldset',

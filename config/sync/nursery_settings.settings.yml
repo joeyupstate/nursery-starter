@@ -6,3 +6,15 @@ call_label: 'Call Us Now!'
 quote_label: 'Shop Now'
 quote_url: /plants
 quote_icon: shop
+address:
+  street: '4120 Tryon Rd'
+  city: Raleigh
+  state: NC
+  zip: '27603'
+social:
+  facebook: 'https://www.facebook.com/'
+  instagram: 'https://www.instagram.com/'
+  youtube: 'https://www.youtube.com/'
+  pinterest: 'https://www.pinterest.com/'
+  tiktok: ''
+  x: ''
