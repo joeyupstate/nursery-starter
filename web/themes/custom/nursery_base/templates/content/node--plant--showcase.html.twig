@@ -1,0 +1,33 @@
+{#
+/**
+ * @file
+ * Plant node, "Showcase" view mode -> nursery_base:plant-showcase component.
+ * Used by the "Plant showcase" view (/plants and the Plant list block).
+ *
+ * plant_sizes comes from NurseryBaseHooks::preprocessNode(): one photo per
+ * size, falling back to the plant's main photo until a size photo is added.
+ */
+#}
+{% set photos %}
+  {% for size in plant_sizes %}
+    <div class="plant-showcase__photo">
+      {{ size.photo }}
+      {% if not size.has_photo and size.label %}
+        <span class="plant-showcase__photo-note">{{ '@size photo coming soon'|t({'@size': size.label}) }}</span>
+      {% endif %}
+    </div>
+  {% endfor %}
+{% endset %}
+{% include 'nursery_base:plant-showcase' with {
+  title: label|render|striptags|trim,
+  scientific_name: node.field_scientific_name.value,
+  zone: node.field_hardiness_zone.value,
+  height: node.field_plant_height.value,
+  sun: plant_sun,
+  availability: content.field_availability|render|striptags|trim,
+  availability_status: node.field_availability.value,
+  sizes: plant_sizes|map(s => {id: s.id, label: s.label, has_photo: s.has_photo}),
+  group: node.id,
+  photos: photos,
+  body: content.body,
+} only %}

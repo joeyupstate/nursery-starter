@@ -237,4 +237,37 @@ figcaption {
 .text-formatted h3,
 .text-formatted h4 {
   margin-top: var(--space-6);
+  scroll-margin-top: var(--space-5);
+}
+.text-content h2,
+.text-formatted h2 {
+  margin-top: var(--space-7);
+  font-size: var(--font-size-2xl);
+}
+.text-content h3,
+.text-formatted h3 {
+  font-size: var(--font-size-xl);
+}
+.text-content dl,
+.text-formatted dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-2) var(--space-5);
+  margin-block: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--card-radius);
+  background: var(--color-surface);
+}
+.text-content dt,
+.text-formatted dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--letter-spacing-caps);
+  line-height: 1.9;
+  text-transform: uppercase;
+}
+.text-content dd,
+.text-formatted dd {
+  margin: 0;
+  font-weight: var(--font-weight-strong);
 }

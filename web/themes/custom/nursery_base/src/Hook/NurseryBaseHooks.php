@@ -69,6 +69,77 @@ class NurseryBaseHooks {
   }
 
   /**
+   * Implements hook_preprocess_node().
+   *
+   * Plant "Showcase" view mode (the Palms page): adds plant_sizes, one entry
+   * per container size the plant is sold in, in the order listed on the
+   * plant:
+   * - id: the size term ID.
+   * - label: e.g. "15 gallon".
+   * - photo: the plant's Plant photo tagged with that size, or (until one is
+   *   added) its first untagged image, rendered in the Showcase view mode.
+   * - has_photo: whether the photo really shows that size.
+   * A plant with photos but no sizes gets one unlabeled entry.
+   * Also adds plant_sun, the sun labels joined with commas.
+   */
+  #[Hook('preprocess_node')]
+  public function preprocessNode(array &$variables): void {
+    $node = $variables['node'];
+    if ($node->bundle() !== 'plant' || $variables['view_mode'] !== 'showcase') {
+      return;
+    }
+    $cacheability = CacheableMetadata::createFromRenderArray($variables);
+    $media_view_builder = \Drupal::entityTypeManager()->getViewBuilder('media');
+
+    $by_size = [];
+    $fallback = NULL;
+    foreach ($node->get('field_plant_images')->referencedEntities() as $media) {
+      $access = $media->access('view', NULL, TRUE);
+      $cacheability->addCacheableDependency($access);
+      if (!$access->isAllowed()) {
+        continue;
+      }
+      $size_id = $media->hasField('field_container_size') ? $media->get('field_container_size')->target_id : NULL;
+      if ($size_id) {
+        $by_size[$size_id] ??= $media;
+      }
+      else {
+        $fallback ??= $media;
+      }
+    }
+    $fallback ??= reset($by_size) ?: NULL;
+
+    $sizes = [];
+    foreach ($node->get('field_container_size')->referencedEntities() as $term) {
+      $cacheability->addCacheableDependency($term);
+      $media = $by_size[$term->id()] ?? $fallback;
+      $sizes[] = [
+        'id' => $term->id(),
+        'label' => $term->label(),
+        'photo' => $media ? $media_view_builder->view($media, 'showcase') : NULL,
+        'has_photo' => isset($by_size[$term->id()]),
+      ];
+    }
+    if (!$sizes && $fallback) {
+      $sizes[] = [
+        'id' => 'photo',
+        'label' => NULL,
+        'photo' => $media_view_builder->view($fallback, 'showcase'),
+        'has_photo' => TRUE,
+      ];
+    }
+    $variables['plant_sizes'] = $sizes;
+
+    // "Full sun, Part shade": labels of the selected sun options.
+    $sun_options = $node->get('field_sun')->getSetting('allowed_values');
+    $variables['plant_sun'] = implode(', ', array_map(
+      fn ($item) => $sun_options[$item['value']] ?? $item['value'],
+      $node->get('field_sun')->getValue(),
+    ));
+    $cacheability->applyTo($variables);
+  }
+
+  /**
    * Implements hook_preprocess_views_view().
    *
    * Google reviews view: adds reviews_average and reviews_count, calculated

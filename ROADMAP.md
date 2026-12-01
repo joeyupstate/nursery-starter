@@ -51,6 +51,8 @@ Goal: a starter platform that produces a standard nursery client site in
 
 - [x] Plant content type and taxonomies (category, container size); zone/sun/availability as lists; display order
 - [x] Six NC Palms demo palms (needs photos)
+- [x] Our Palms page (`/plants`): one row per palm with a size picker that swaps to a photo of that size (Plant photo media type)
+- [x] Plant photos for every palm and size (3, 7 and 15 gallon)
 - [ ] Catalog View: keyword search and exposed filters
 - [ ] Plant page display
 - [x] Webform quote request (`quote_request`), shown as a card on the home page
@@ -59,7 +61,8 @@ Goal: a starter platform that produces a standard nursery client site in
 ## Phase 5: Demo site pages
 
 - [ ] Home, About, Wholesale, Gallery, Contact, Installation
-- [ ] Growing Guide (in the main menu; placeholder page now): growing instructions per palm. The "Proven Cold Hardy" benefit blurb refers to it, so link to it once it has content
+- [x] Growing Guide (/growing-guide): what grows where in NC, which size to buy, planting, watering and feeding, pruning, winter protection, and a fact card plus tips for each palm (anchors such as #windmill-palm)
+- [ ] Link the "Proven Cold Hardy" benefit blurb ("See our guide page") to /growing-guide
 - [x] `nursery_settings` module: phone, email, call/quote labels, quote link + header blocks (pulled forward)
 - [ ] `nursery_settings`: address, hours, social links + footer usage
 - [ ] NC Palms demo content

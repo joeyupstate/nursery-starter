@@ -6,6 +6,7 @@ dependencies:
     - core.entity_view_display.node.page.default
     - media.type.document
     - media.type.image
+    - media.type.plant_photo
     - media.type.remote_video
     - node.type.plant
     - node.type.review
@@ -42,6 +43,7 @@ permissions:
   - 'create image media'
   - 'create media'
   - 'create plant content'
+  - 'create plant_photo media'
   - 'create remote_video media'
   - 'create review content'
   - 'create terms in tags'
@@ -49,12 +51,14 @@ permissions:
   - 'delete any document media'
   - 'delete any image media'
   - 'delete any plant content'
+  - 'delete any plant_photo media'
   - 'delete any remote_video media'
   - 'delete any review content'
   - 'delete own files'
   - 'edit any document media'
   - 'edit any image media'
   - 'edit any plant content'
+  - 'edit any plant_photo media'
   - 'edit any remote_video media'
   - 'edit any review content'
   - 'edit terms in tags'

@@ -1,0 +1,239 @@
+/**
+ * @file
+ * Plant showcase: one plant per row.
+ *
+ *   [  4:5 photo     ]   Windmill Palm
+ *   [                ]   Trachycarpus fortunei
+ *   [   (badge)      ]   Hardy to Zone 7b · Mature height · Light
+ *   [                ]   Description ...
+ *   [                ]   Choose a size [ 3 gallon  v ]
+ *
+ * Phones stack photo over text. In .plant-showcase-list, every second row
+ * puts the photo on the right.
+ *
+ * Size picker: all photos are stacked in the media box; the one at the same
+ * position as the selected option shows (:has() + nth-child, up to 8 sizes).
+ */
+
+@use "breakpoints" as *;
+
+$max-sizes: 8;
+
+.plant-showcase-list {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-7);
+}
+
+.plant-showcase {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-7);
+  }
+
+  // Divider between rows.
+  .plant-showcase-list > & + & {
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+  }
+
+  @include mq(md) {
+    .plant-showcase-list > &:nth-child(even) .plant-showcase__media {
+      order: 2;
+    }
+  }
+}
+
+// ---- Photo ----
+
+.plant-showcase__media {
+  position: relative;
+  overflow: hidden;
+  // Portrait frame: potted palms are taller than wide.
+  aspect-ratio: 4 / 5;
+  border-radius: var(--card-radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.plant-showcase__photo {
+  position: absolute;
+  inset: 0;
+
+  // Pinned to the frame so field and media wrappers don't affect sizing.
+  img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:not(:first-child) {
+    display: none;
+  }
+}
+
+@for $i from 2 through $max-sizes {
+  .plant-showcase:has(.plant-showcase__select option:nth-child(#{$i}):checked) {
+    .plant-showcase__photo:first-child {
+      display: none;
+    }
+
+    .plant-showcase__photo:nth-child(#{$i}) {
+      display: block;
+    }
+  }
+}
+
+// Fade in whichever photo is showing after a size change.
+.plant-showcase__photo {
+  animation: plant-showcase-fade var(--transition-base, 0.25s) ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes plant-showcase-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.plant-showcase__photo-note {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-size: var(--font-size-xs);
+}
+
+.plant-showcase__placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  height: 100%;
+  color: var(--color-primary);
+
+  svg {
+    width: 4rem;
+    height: 4rem;
+    opacity: 0.55;
+  }
+
+  span {
+    color: var(--color-text-muted);
+  }
+}
+
+.plant-showcase__badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 1;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: 0.02em;
+}
+
+.plant-showcase__badge--limited,
+.plant-showcase__badge--coming-soon {
+  background: var(--color-accent-dark);
+  color: var(--color-accent-contrast);
+}
+
+.plant-showcase__badge--sold-out {
+  background: var(--color-text-muted);
+  color: var(--color-bg);
+}
+
+// ---- Details ----
+
+.plant-showcase__title {
+  margin: 0;
+  font-size: var(--section-heading-size);
+}
+
+.plant-showcase__latin {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+.plant-showcase__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin: var(--space-5) 0 0;
+  padding: var(--space-4) 0;
+  border-block: 1px solid var(--color-border);
+  list-style: none;
+
+  li {
+    display: grid;
+    margin: 0;
+    font-weight: var(--font-weight-strong);
+  }
+}
+
+.plant-showcase__fact-label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-body);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.plant-showcase__body {
+  margin-top: var(--space-5);
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// ---- Size picker ----
+
+.plant-showcase__sizes {
+  margin-top: var(--space-6);
+}
+
+.plant-showcase__sizes-label {
+  display: block;
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-strong);
+
+  .plant-showcase__sizes & {
+    margin-top: 0;
+  }
+}
+
+.plant-showcase__single-size {
+  font-weight: var(--font-weight-body);
+}
+
+.plant-showcase select.plant-showcase__select {
+  width: auto;
+  min-width: 12rem;
+  font-weight: var(--font-weight-strong);
+  cursor: pointer;
+}

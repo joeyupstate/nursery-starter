@@ -1,0 +1,34 @@
+uuid: f1e51685-aad9-4893-adce-ccd4481d2b35
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.card_portrait
+    - field.field.media.plant_photo.field_container_size
+    - field.field.media.plant_photo.field_media_image
+    - image.style.card_portrait
+    - media.type.plant_photo
+  module:
+    - image
+id: media.plant_photo.card_portrait
+targetEntityType: media
+bundle: plant_photo
+mode: card_portrait
+content:
+  field_media_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: card_portrait
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  field_container_size: true
+  name: true
+  thumbnail: true
+  uid: true

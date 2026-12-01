@@ -1,0 +1,27 @@
+uuid: 3fe0e8a4-fde6-459a-a132-11d1b428bb00
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_container_size
+    - media.type.plant_photo
+    - taxonomy.vocabulary.container_size
+id: media.plant_photo.field_container_size
+field_name: field_container_size
+entity_type: media
+bundle: plant_photo
+label: 'Size shown'
+description: 'The container size of the plant in this photo. Add the same size to the plant itself so it appears as a choice.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      container_size: container_size
+    sort:
+      field: weight
+      direction: asc
+field_type: entity_reference

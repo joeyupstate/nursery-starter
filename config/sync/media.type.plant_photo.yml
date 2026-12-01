@@ -1,0 +1,14 @@
+uuid: 34f9c62e-c4c8-4cb9-a670-e9e434e24516
+langcode: en
+status: true
+dependencies: {  }
+id: plant_photo
+label: 'Plant photo'
+description: 'A photo of a plant at one container size. The Palms page shows it when a visitor picks that size.'
+source: image
+queue_thumbnail_downloads: false
+new_revision: true
+source_configuration:
+  source_field: field_media_image
+field_map:
+  name: name

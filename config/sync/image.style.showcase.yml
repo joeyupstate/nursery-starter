@@ -1,0 +1,21 @@
+uuid: 0ec15452-a372-459f-a076-99aef61a39b0
+langcode: en
+status: true
+dependencies: {  }
+name: showcase
+label: 'Showcase (fit within 1100×1375)'
+effects:
+  b6800782-2dea-487f-9a35-122719468031:
+    uuid: b6800782-2dea-487f-9a35-122719468031
+    id: image_convert
+    weight: 100
+    data:
+      extension: webp
+  4478a000-edc2-4752-ab76-062de7d61d83:
+    uuid: 4478a000-edc2-4752-ab76-062de7d61d83
+    id: image_scale
+    weight: 1
+    data:
+      width: 1100
+      height: 1375
+      upscale: false

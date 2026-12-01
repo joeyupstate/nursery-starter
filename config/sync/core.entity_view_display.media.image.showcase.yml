@@ -1,0 +1,33 @@
+uuid: 1ac7c9e6-494f-4b78-9062-6e35518dd299
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.showcase
+    - field.field.media.image.field_media_image
+    - image.style.showcase
+    - media.type.image
+  module:
+    - image
+id: media.image.showcase
+targetEntityType: media
+bundle: image
+mode: showcase
+content:
+  field_media_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: showcase
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  field_container_size: true
+  name: true
+  thumbnail: true
+  uid: true

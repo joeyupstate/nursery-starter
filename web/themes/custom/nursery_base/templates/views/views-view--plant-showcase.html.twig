@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * "Plant showcase" view. On the /plants page the page title is the heading;
+ * as a block (e.g. the Plant list block in Layout Builder) the view title
+ * (or the block's Heading setting) is printed as a section heading.
+ */
+#}
+{% set heading = display_id != 'page_1' ? view.getTitle() : '' %}
+<div{{ attributes.addClass('view', 'view-plant-showcase', 'view-display-id-' ~ display_id) }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  {% if heading %}
+    <h2 class="section-heading section-heading--centered">{{ heading }}</h2>
+  {% endif %}
+  {% if header %}
+    <div class="view-header">
+      {{ header }}
+    </div>
+  {% endif %}
+  {% if rows %}
+    {{ rows }}
+  {% elseif empty %}
+    <div class="view-empty">
+      {{ empty }}
+    </div>
+  {% endif %}
+</div>

@@ -1,0 +1,52 @@
+uuid: f5dd46d6-545c-434e-867a-8fe3381f41be
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.showcase
+    - field.field.node.plant.body
+    - field.field.node.plant.field_availability
+    - field.field.node.plant.field_container_size
+    - field.field.node.plant.field_hardiness_zone
+    - field.field.node.plant.field_plant_category
+    - field.field.node.plant.field_plant_height
+    - field.field.node.plant.field_plant_images
+    - field.field.node.plant.field_price
+    - field.field.node.plant.field_scientific_name
+    - field.field.node.plant.field_sun
+    - field.field.node.plant.field_weight
+    - node.type.plant
+  module:
+    - options
+    - text
+    - user
+id: node.plant.showcase
+targetEntityType: node
+bundle: plant
+mode: showcase
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_availability:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  field_container_size: true
+  field_hardiness_zone: true
+  field_plant_category: true
+  field_plant_height: true
+  field_plant_images: true
+  field_price: true
+  field_scientific_name: true
+  field_sun: true
+  field_weight: true
+  links: true

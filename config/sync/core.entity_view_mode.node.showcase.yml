@@ -1,0 +1,11 @@
+uuid: d1f3f358-8fd3-4fb2-9114-e643ca9eddb2
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.showcase
+label: Showcase
+description: null
+targetEntityType: node
+cache: true

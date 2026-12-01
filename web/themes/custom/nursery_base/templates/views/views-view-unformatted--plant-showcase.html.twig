@@ -1,0 +1,13 @@
+{#
+/**
+ * @file
+ * "Plant showcase" rows (/plants and the Plant list block): one
+ * plant-showcase per plant, stacked. Every second row flips the photo to the
+ * right (see plant-showcase.scss).
+ */
+#}
+<div class="plant-showcase-list">
+  {% for row in rows %}
+    {{ row.content }}
+  {% endfor %}
+</div>

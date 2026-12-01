@@ -79,6 +79,20 @@ textarea.form-textarea.error {
   border-color: var(--color-error);
 }
 
+select.form-select {
+  padding-right: calc(var(--space-3) + 2rem);
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-text) 50%), linear-gradient(135deg, var(--color-text) 50%, transparent 50%);
+  background-position: right calc(var(--space-4) + 5px) center, right var(--space-4) center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+select.form-select[multiple] {
+  padding-right: var(--space-3);
+  background-image: none;
+}
+
 textarea.form-textarea {
   min-height: 8rem;
   resize: vertical;

@@ -1,0 +1,63 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Plant showcase
+status: stable
+description: >
+  One plant as a wide row: a large portrait (4:5) photo on one side; the name,
+  scientific name, quick facts, description and a size dropdown on the other.
+  Choosing a size swaps the photo to that size (CSS only, no JavaScript).
+  In a list, every second row puts the photo on the right.
+props:
+  type: object
+  required:
+    - title
+  properties:
+    title:
+      type: string
+      title: Common name
+    scientific_name:
+      type: string
+      title: Scientific name
+    zone:
+      type: string
+      title: Cold hardy to (USDA zone), e.g. 7b
+    height:
+      type: string
+      title: Mature height
+    sun:
+      type: string
+      title: Sun (label)
+    availability:
+      type: string
+      title: Availability label
+    availability_status:
+      type: string
+      title: Availability key (in_stock, limited, coming_soon, sold_out)
+    sizes:
+      type: array
+      title: Sizes
+      description: >
+        One {id, label, has_photo} per size, in the same order as the photos
+        slot. id must be unique within the plant; has_photo FALSE marks a
+        stand-in photo. Up to 8 sizes.
+      items:
+        type: object
+        properties:
+          id:
+            type: [string, integer]
+          label:
+            type: [string, 'null']
+          has_photo:
+            type: boolean
+    group:
+      type: string
+      title: Unique name for the size picker (e.g. the node ID)
+    heading_level:
+      type: integer
+      enum: [2, 3]
+      default: 2
+slots:
+  photos:
+    title: Photos
+    description: One <div class="plant-showcase__photo"> per size, same order as sizes.
+  body:
+    title: Description

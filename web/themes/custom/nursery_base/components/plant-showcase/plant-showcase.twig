@@ -1,0 +1,68 @@
+{#
+/**
+ * @file
+ * Plant showcase: photo on one side, details and size picker on the other.
+ *
+ * The size picker is a dropdown; plant-showcase.scss shows the photo at the
+ * same position as the selected option (:has(option:checked)), so it works
+ * without JavaScript. The first size is selected to start.
+ */
+#}
+{% set h = 'h' ~ (heading_level|default(2)) %}
+{% set group = 'plant-size-' ~ (group|default(random())) %}
+{% set labeled_sizes = sizes|filter(s => s.label) %}
+<article{{ attributes.addClass('plant-showcase') }}>
+  <div class="plant-showcase__media">
+    {% if photos|render|trim %}
+      {{ photos }}
+    {% else %}
+      <div class="plant-showcase__placeholder" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="64" height="64" focusable="false">
+          <path fill="currentColor" d="M33 58c-1-10-1-19 1-29l-2-.4c-2 10-2 19-1 29.4zM34 29c-5-7-13-8-20-5 7 0 13 2 20 5zm0 0c5-7 13-8 20-5-7 0-13 2-20 5zm0 0c-3-7-3-12 0-16 0 5 1 10 0 16zm0 0c-8-2-15 1-18 8 4-4 10-6 18-8zm0 0c8-2 15 1 18 8-4-4-10-6-18-8z"/>
+        </svg>
+        <span>{{ 'Photo coming soon'|t }}</span>
+      </div>
+    {% endif %}
+    {% if availability %}
+      <span class="plant-showcase__badge plant-showcase__badge--{{ availability_status|default('in_stock')|clean_class }}">{{ availability }}</span>
+    {% endif %}
+  </div>
+
+  <div class="plant-showcase__content">
+    <{{ h }} class="plant-showcase__title">{{ title }}</{{ h }}>
+    {% if scientific_name %}
+      <p class="plant-showcase__latin"><i lang="la">{{ scientific_name }}</i></p>
+    {% endif %}
+
+    {% if zone or height or sun %}
+      <ul class="plant-showcase__facts">
+        {% if zone %}
+          <li><span class="plant-showcase__fact-label">{{ 'Hardy to'|t }}</span> {{ 'Zone @zone'|t({'@zone': zone}) }}</li>
+        {% endif %}
+        {% if height %}
+          <li><span class="plant-showcase__fact-label">{{ 'Mature height'|t }}</span> {{ height }}</li>
+        {% endif %}
+        {% if sun %}
+          <li><span class="plant-showcase__fact-label">{{ 'Light'|t }}</span> {{ sun }}</li>
+        {% endif %}
+      </ul>
+    {% endif %}
+
+    {% if body|render|trim %}
+      <div class="plant-showcase__body">{{ body }}</div>
+    {% endif %}
+
+    {% if labeled_sizes|length > 1 %}
+      <div class="plant-showcase__sizes">
+        <label class="plant-showcase__sizes-label" for="{{ group }}">{{ 'Choose a size'|t }}</label>
+        <select class="form-select plant-showcase__select" id="{{ group }}" name="{{ group }}">
+          {% for size in sizes %}
+            <option value="{{ size.id }}"{{ loop.first ? ' selected' }}>{{ size.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    {% elseif labeled_sizes|length == 1 %}
+      <p class="plant-showcase__sizes-label">{{ 'Available size'|t }}: <span class="plant-showcase__single-size">{{ labeled_sizes|first.label }}</span></p>
+    {% endif %}
+  </div>
+</article>
