@@ -53,6 +53,7 @@ Goal: a starter platform that produces a standard nursery client site in
 - [x] Six NC Palms demo palms (needs photos)
 - [x] Our Palms page (`/plants`): one row per palm with a size picker that swaps to a photo of that size (Plant photo media type)
 - [x] Plant photos for every palm and size (3, 7 and 15 gallon)
+- [x] Generic plant listings: `featured_plants` and `plant_showcase` views + **Plant list** block (style, category, heading); benefit icons are per-theme files
 - [ ] Catalog View: keyword search and exposed filters
 - [ ] Plant page display
 - [x] Webform quote request (`quote_request`), shown as a card on the home page

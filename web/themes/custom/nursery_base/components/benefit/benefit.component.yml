@@ -19,8 +19,11 @@ props:
     icon:
       type: string
       title: Icon
-      description: Glyph shown inside the badge.
-      enum: [check, palm, nc_map, snowflake, leaf, truck, shovel, star, shield, sun]
+      description: >
+        Glyph shown inside the badge: the name of a file in
+        templates/icons/benefit/ of the active theme or nursery_base.
+        nursery_base ships check, palm, snowflake, leaf, truck, shovel, star,
+        shield and sun; client themes can add their own (NC Palms adds nc_map).
       default: check
     heading_level:
       type: integer

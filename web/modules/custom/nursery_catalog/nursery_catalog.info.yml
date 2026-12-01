@@ -1,0 +1,9 @@
+name: 'Nursery Catalog'
+type: module
+description: 'Plant listing blocks for Layout Builder: a featured card slider or showcase rows, filtered by plant category.'
+package: 'Nursery Starter'
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:taxonomy
+  - drupal:views
