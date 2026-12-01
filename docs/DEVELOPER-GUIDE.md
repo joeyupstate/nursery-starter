@@ -312,9 +312,12 @@ the `--hero-overlay-*` tokens. The split layout's panel color is
 `--hero-panel-bg` / `--hero-panel-text`; the curve is
 `--hero-curve-width` (how far it bulges), `--hero-curve-border-color` and
 `--hero-curve-border-width`. Hero type sizes: `--hero-heading-size`,
-`--hero-text-size`. Split proportions: `--hero-split-photo-width` (photo
-column, default 56% of the screen) and `--hero-split-height`. The split layout suits square or
-portrait photos; the background layout suits wide landscape photos.
+`--hero-text-size`. Split proportions: `--hero-split-panel-share` (text
+panel share of the width, default 0.4) and `--hero-split-height` (default
+`min(48vw, 46rem)`). On wide screens the split photo area is about 1.6:1, so
+use a landscape photo around **2400×1500** with the subject centered; a
+square photo loses its top and bottom. The background layout also suits wide
+landscape photos.
 
 **Full-width section layout** (`nursery_full_width`, defined in
 `nursery_base.layouts.yml`): no container or padding. Use it for heroes and

@@ -148,11 +148,13 @@
 
 @include mq(lg) {
   .hero--split {
-    grid-template-columns: minmax(0, 1fr) var(--hero-split-photo-width);
+    // Text panel takes --hero-split-panel-share of the width; the photo the rest.
+    grid-template-columns: calc(var(--hero-split-panel-share) * 100%) minmax(0, 1fr);
     align-items: stretch;
-    // The photo column is a little wider than the hero is tall, so a square
-    // photo crops only slightly at the top and bottom. If the text needs more
-    // height (narrow desktops), the hero grows and the photo crops at the sides.
+    // The photo column is about 1.6:1 on wide screens (60% of the width at
+    // --hero-split-height), so use a landscape photo around that shape. If the
+    // text needs more height (narrow desktops), the hero grows and the photo
+    // crops at the sides.
     min-height: var(--hero-split-height);
     background: var(--hero-panel-bg);
     color: var(--hero-panel-text);
@@ -198,7 +200,8 @@
       display: none;
     }
 
-    // Left column: align the text with the site container's left edge.
+    // Left column: the text block is always centered in the panel, so it
+    // stays in proportion as the panel width changes.
     .hero__inner {
       grid-column: 1;
       grid-row: 1;
@@ -206,7 +209,18 @@
       max-width: none;
       margin: 0;
       padding-block: var(--space-8);
-      padding-inline: max(var(--container-gutter), calc((100vw - var(--container-max)) / 2)) var(--space-6);
+      padding-inline: var(--container-gutter);
+    }
+
+    // The block is centered in the panel; the text inside stays left aligned.
+    .hero__content {
+      width: fit-content;
+      margin-inline: auto;
+      text-align: left;
+    }
+
+    .hero__actions {
+      justify-content: flex-start;
     }
 
     .hero__heading,

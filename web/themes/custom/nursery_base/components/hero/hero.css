@@ -125,7 +125,7 @@
 
 @media (min-width: 64em) {
   .hero--split {
-    grid-template-columns: minmax(0, 1fr) var(--hero-split-photo-width);
+    grid-template-columns: calc(var(--hero-split-panel-share) * 100%) minmax(0, 1fr);
     align-items: stretch;
     min-height: var(--hero-split-height);
     background: var(--hero-panel-bg);
@@ -171,7 +171,15 @@
     max-width: none;
     margin: 0;
     padding-block: var(--space-8);
-    padding-inline: max(var(--container-gutter), (100vw - var(--container-max)) / 2) var(--space-6);
+    padding-inline: var(--container-gutter);
+  }
+  .hero--split .hero__content {
+    width: fit-content;
+    margin-inline: auto;
+    text-align: left;
+  }
+  .hero--split .hero__actions {
+    justify-content: flex-start;
   }
   .hero--split .hero__heading,
   .hero--split .hero__text {
