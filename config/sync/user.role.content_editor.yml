@@ -8,6 +8,7 @@ dependencies:
     - media.type.image
     - media.type.remote_video
     - node.type.plant
+    - node.type.review
     - taxonomy.vocabulary.tags
   module:
     - contextual
@@ -42,22 +43,27 @@ permissions:
   - 'create media'
   - 'create plant content'
   - 'create remote_video media'
+  - 'create review content'
   - 'create terms in tags'
   - 'create url aliases'
   - 'delete any document media'
   - 'delete any image media'
   - 'delete any plant content'
   - 'delete any remote_video media'
+  - 'delete any review content'
   - 'delete own files'
   - 'edit any document media'
   - 'edit any image media'
   - 'edit any plant content'
   - 'edit any remote_video media'
+  - 'edit any review content'
   - 'edit terms in tags'
   - 'revert all revisions'
   - 'revert plant revisions'
+  - 'revert review revisions'
   - 'view all revisions'
   - 'view media'
   - 'view own unpublished content'
   - 'view plant revisions'
+  - 'view review revisions'
   - 'view the administration theme'

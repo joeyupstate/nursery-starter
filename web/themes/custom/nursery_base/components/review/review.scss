@@ -1,0 +1,73 @@
+/**
+ * @file
+ * Review pull quote and the shared star rating.
+ *
+ * Colors are inherited, so the quote works on light or dark sections; the
+ * Reviews band sets light text on its green background.
+ *
+ * .stars is shared with the Reviews band badge: two layers of five stars,
+ * the top (filled) layer clipped to --_fill, so 4.8 shows 96% of the stars.
+ */
+
+.review {
+  margin: 0;
+}
+
+.review__text {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-heading);
+  font-size: var(--review-quote-size);
+  font-weight: var(--font-weight-heading);
+  letter-spacing: var(--letter-spacing-heading);
+  line-height: 1.3;
+
+  p {
+    margin: 0;
+  }
+}
+
+.review__byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-3);
+  color: inherit; // base styles mute figcaptions; here it sits on the band color
+  font-size: var(--font-size-sm);
+}
+
+.review__name {
+  font-weight: var(--font-weight-strong);
+}
+
+// "Raleigh, NC · Zone 8a": a dot before each meta item.
+.review__meta {
+  opacity: 0.85;
+
+  &::before {
+    margin-right: var(--space-3);
+    content: "·";
+  }
+}
+
+// ---- Star rating ----
+
+.stars {
+  position: relative;
+  display: inline-block;
+  color: var(--review-star-empty);
+  font-size: var(--_size, 0.95rem);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.stars__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--_fill, 100%);
+  overflow: hidden;
+  color: var(--review-star-color);
+}

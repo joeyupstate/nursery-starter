@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Review node -> nursery_base:review component.
+ *
+ * Reviews are only shown as cards (Google reviews view), so every view mode
+ * renders the card.
+ */
+#}
+{% include 'nursery_base:review' with {
+  name: label|render|striptags|trim,
+  text: node.field_review_text.value,
+  rating: (node.field_rating.value|default(5)) * 1,
+  town: node.field_review_town.value,
+  zone: node.field_hardiness_zone.value,
+} only %}

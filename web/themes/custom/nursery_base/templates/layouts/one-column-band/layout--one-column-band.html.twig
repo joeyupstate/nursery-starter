@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * "One column (band)" Layout Builder section (OneColumnBandLayout).
+ *
+ * The band is full width (background color); the content sits in the site
+ * container. The layout--band-* class comes from the layout plugin.
+ */
+#}
+{% if content %}
+  <div{{ attributes.addClass('layout', 'layout--one-column-band') }}>
+    <div{{ region_attributes.content.addClass('layout__region', 'layout__region--content', 'layout--one-column-band__inner') }}>
+      {{ content.content }}
+    </div>
+  </div>
+{% endif %}

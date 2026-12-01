@@ -1,0 +1,21 @@
+uuid: 61b80dbf-6b55-4e3e-9f04-1ce8a28b2a43
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hardiness_zone
+    - node.type.review
+  module:
+    - options
+id: node.review.field_hardiness_zone
+field_name: field_hardiness_zone
+entity_type: node
+bundle: review
+label: 'USDA zone'
+description: "The customer's USDA hardiness zone, shown as a badge on the review tag."
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

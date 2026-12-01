@@ -1,0 +1,11 @@
+{#
+/**
+ * @file
+ * "Google reviews" rows: each review is one slide of the rotating quote.
+ */
+#}
+{% for row in rows %}
+  <li{{ row.attributes.addClass('reviews-band__slide') }} data-reviews-band-slide>
+    {{ row.content }}
+  </li>
+{% endfor %}

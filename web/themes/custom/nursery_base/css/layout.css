@@ -125,9 +125,19 @@
   margin-top: 0;
 }
 
-.page-content--layout-builder .layout--two-column-band {
+.page-content--layout-builder .layout--band {
   max-width: none;
   padding-inline: 0;
+}
+
+.page-content--layout-builder .layout--benefits:has(+ .layout--band:not(.layout--band-none)) {
+  padding-bottom: var(--section-spacing);
+}
+
+.layout--one-column-band__inner {
+  max-width: calc(var(--container-max) + 2 * var(--container-gutter));
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
 }
 
 .layout--band-surface {

@@ -173,7 +173,7 @@ figcaption {
 
 .section-heading {
   margin-bottom: 0;
-  font-size: var(--font-size-3xl);
+  font-size: var(--section-heading-size);
 }
 
 .section-heading--centered {

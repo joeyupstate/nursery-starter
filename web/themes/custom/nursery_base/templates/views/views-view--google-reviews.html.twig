@@ -1,0 +1,22 @@
+{#
+/**
+ * @file
+ * "Google reviews" view -> nursery_base:reviews-band component.
+ *
+ * reviews_average and reviews_count come from
+ * NurseryBaseHooks::preprocessViewsView() (all published reviews, not only
+ * the ones shown).
+ */
+#}
+{% if rows %}
+  <div{{ attributes.addClass('view', 'view-google-reviews') }}>
+    {{ title_prefix }}
+    {{ title_suffix }}
+    {% include 'nursery_base:reviews-band' with {
+      heading: view.getTitle(),
+      rating: reviews_average,
+      count: reviews_count,
+      reviews: rows,
+    } only %}
+  </div>
+{% endif %}

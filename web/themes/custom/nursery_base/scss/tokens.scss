@@ -123,10 +123,20 @@
   --benefit-badge-bg: var(--color-primary);
   --benefit-badge-icon: var(--color-primary-contrast);
   --benefit-title-color: var(--color-primary);
+  --section-heading-size: clamp(1.85rem, 1.5rem + 1.6vw, 2.75rem);  /* every section title (Why NC Palms, Palms We Grow, Our Reviews) */
   --section-heading-bar-color: var(--color-accent);  /* underline on centered section headings */
   --band-surface-bg: var(--color-surface);
   --band-primary-bg: var(--color-primary);
   --band-primary-text: var(--color-primary-contrast);
+  --reviews-bg: var(--color-primary);              /* Google reviews band */
+  --reviews-text: var(--color-primary-contrast);
+  --reviews-mark-color: var(--color-accent);       /* big decorative quote mark */
+  --reviews-heading-color: var(--reviews-text);
+  --review-quote-size: var(--font-size-xl);
+  --review-badge-bg: var(--color-bg);              /* Google rating badge */
+  --review-badge-text: var(--color-text);
+  --review-star-color: #f4b400;                   /* Google review yellow */
+  --review-star-empty: var(--color-border);
   --form-bg: var(--color-bg);
   --form-border: var(--color-border);
   --form-radius: var(--radius-md);

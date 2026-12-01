@@ -1,0 +1,50 @@
+uuid: c5723f9e-3d85-4063-8bb1-219d81ebb5d5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.review.field_hardiness_zone
+    - field.field.node.review.field_rating
+    - field.field.node.review.field_review_text
+    - field.field.node.review.field_review_town
+    - node.type.review
+  module:
+    - options
+    - user
+id: node.review.default
+targetEntityType: node
+bundle: review
+mode: default
+content:
+  field_hardiness_zone:
+    type: list_key
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_rating:
+    type: list_key
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_review_text:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_review_town:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  links: true

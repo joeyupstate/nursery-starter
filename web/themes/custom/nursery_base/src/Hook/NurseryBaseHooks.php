@@ -69,6 +69,30 @@ class NurseryBaseHooks {
   }
 
   /**
+   * Implements hook_preprocess_views_view().
+   *
+   * Google reviews view: adds reviews_average and reviews_count, calculated
+   * from every published Review (the view itself may show only the newest).
+   */
+  #[Hook('preprocess_views_view')]
+  public function preprocessViewsView(array &$variables): void {
+    if ($variables['view']->id() !== 'google_reviews') {
+      return;
+    }
+    $result = \Drupal::entityQueryAggregate('node')
+      ->accessCheck(TRUE)
+      ->condition('type', 'review')
+      ->condition('status', 1)
+      ->aggregate('field_rating', 'AVG')
+      ->aggregate('nid', 'COUNT')
+      ->execute();
+    $row = reset($result) ?: [];
+    $variables['reviews_count'] = (int) ($row['nid_count'] ?? 0);
+    $variables['reviews_average'] = round((float) ($row['field_rating_avg'] ?? 0), 1);
+    $variables['#cache']['tags'][] = 'node_list:review';
+  }
+
+  /**
    * Implements hook_preprocess_image_widget().
    */
   #[Hook('preprocess_image_widget')]

@@ -1,0 +1,178 @@
+@charset "UTF-8";
+/**
+ * @file
+ * Reviews band: one big rotating quote on a short full-width colored band.
+ *
+ *                         Our Reviews
+ *   [ “ ]  Big quote, one or two lines ...            [  G Google  ]
+ *          Name · Town · Zone 8a ★★★★★                 [    4.8     ]
+ *          ● ○ ○ ○ ○ ○                                 [ ★★★★★ 6 rev ]
+ *
+ * All quotes sit in the same grid cell, so the band is as tall as the
+ * longest one and never jumps when the quote changes. Below lg the badge
+ * moves above the quote and the big quote mark is hidden.
+ */
+.reviews-band {
+  padding-block: var(--space-6);
+  background: var(--reviews-bg);
+  color: var(--reviews-text);
+}
+
+.reviews-band__inner {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+  max-width: calc(var(--container-max) + 2 * var(--container-gutter));
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+@media (min-width: 64em) {
+  .reviews-band__inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--space-6);
+  }
+}
+
+.reviews-band__mark {
+  display: none;
+  align-self: start;
+  color: var(--reviews-mark-color);
+  font-family: var(--font-heading);
+  font-size: 9rem;
+  line-height: 0.75;
+}
+@media (min-width: 64em) {
+  .reviews-band__mark {
+    display: block;
+  }
+}
+
+.reviews-band__heading {
+  grid-column: 1/-1;
+  order: -2;
+  margin-bottom: var(--space-2);
+  color: var(--reviews-heading-color);
+}
+
+.reviews-band__slides {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reviews-band__slide {
+  grid-area: 1/1;
+  margin: 0;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+.reviews-band__slide:not(:first-child) {
+  visibility: hidden;
+  opacity: 0;
+}
+.is-ready .reviews-band__slide:not(:first-child) {
+  visibility: visible;
+  opacity: 1;
+}
+.is-ready .reviews-band__slide:not(.is-active) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.reviews-band__dots {
+  display: flex;
+  flex-wrap: wrap;
+  margin: var(--space-2) 0 0 -0.5rem;
+}
+
+.reviews-band__dot {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.reviews-band__dot::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+  opacity: 0.35;
+  transition: opacity var(--transition-fast);
+}
+.reviews-band__dot:hover::before {
+  opacity: 0.7;
+}
+.reviews-band__dot[aria-current=true]::before {
+  opacity: 1;
+}
+
+.reviews-band__badge {
+  justify-self: start;
+  order: -1;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--card-radius);
+  background: var(--review-badge-bg);
+  color: var(--review-badge-text);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+@media (min-width: 64em) {
+  .reviews-band__badge {
+    order: 0;
+  }
+}
+.reviews-band__badge p {
+  margin: 0;
+}
+
+.reviews-band__google-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-strong);
+}
+
+.reviews-band__google {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.reviews-band__score {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-heading);
+  line-height: 1.1;
+}
+
+.reviews-band__count {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+.reviews-band__count a {
+  color: inherit;
+}
+
+@media (max-width: 63.99em) {
+  .reviews-band__badge {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-2) var(--space-4);
+  }
+  .reviews-band__score {
+    font-size: var(--font-size-xl);
+  }
+  .reviews-band__count {
+    margin-top: 0;
+  }
+}

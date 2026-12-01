@@ -1,0 +1,17 @@
+uuid: 4b33e8cc-fbe7-4761-8d9c-02d3b23dafc2
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: Review
+type: review
+description: 'A customer review (mock Google review on the demo site). Shown in the Google reviews band.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

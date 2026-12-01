@@ -187,6 +187,22 @@ ddev drush updb -y && ddev drush cex -y
 
 Plant URLs: `/plants/[common-name]`.
 
+### Content model: Review
+
+| Field | Notes |
+|---|---|
+| Reviewer name | The node title, e.g. "Sarah M." |
+| Town | e.g. "Raleigh, NC"; shown under the quote |
+| USDA zone | The customer's hardiness zone (same list as Plants); shown under the quote |
+| Rating | 1–5 stars (default 5) |
+| Review | Plain text, one or two sentences; it's shown large, so keep it short |
+| Authored on | Newest reviews show first |
+
+Reviews feed the Google reviews band. On the demo site they are mock
+reviews; for a real client, enter or import their actual Google reviews.
+Reviews have no URL alias or page design of their own and aren't linked
+anywhere.
+
 ### Key core modules
 
 | Module | Purpose |
@@ -271,7 +287,7 @@ Change these in the client's `scss/brand.scss`:
 | Brand color | `--color-primary`, `--color-primary-dark`, `--color-accent`, `--color-accent-dark` (+ `*-contrast`) |
 | Surfaces | `--color-bg`, `--color-surface`, `--color-surface-strong`, `--color-surface-inverse` |
 | Text | `--color-text`, `--color-text-muted`, `--color-heading`, `--color-link`, `--color-link-hover` |
-| Type | `--font-heading`, `--font-body`, `--font-weight-heading`, `--font-size-xs` … `--font-size-4xl` (fluid) |
+| Type | `--font-heading`, `--font-body`, `--font-weight-heading`, `--font-size-xs` … `--font-size-4xl` (fluid), `--section-heading-size` (every section title: Why NC Palms, Palms We Grow, Our Reviews, the Text and image heading) |
 | Space | `--space-1` … `--space-10`, `--section-spacing`, `--container-max`, `--container-gutter` |
 | Shape | `--radius-sm/md/lg/pill`, `--button-radius`, `--card-radius`, `--shadow-sm/md/lg` |
 | Components | `--header-bg`, `--navbar-bg`, `--navbar-text`, `--navbar-accent`, `--navbar-border-width` / `--navbar-border-color` (the stripe above the nav), `--utility-bg`, `--footer-bg`, `--footer-text` |
@@ -323,6 +339,14 @@ landscape photos.
 `nursery_base.layouts.yml`): no container or padding. Use it for heroes and
 colored bands. The standard core layouts (one, two, three columns) stay
 contained.
+
+**One column (band) section layout** (`nursery_one_column_band`, class
+`nursery_base/src/Plugin/Layout/OneColumnBandLayout.php`): one column on a
+full-width band with a choice of background (page, light surface, or dark
+brand color), content in the site container. Use it to set a section apart
+from its neighbours; on Home, *Palms We Grow* sits on the light surface band
+so it doesn't run into *Why NC Palms*. Shares its background option with
+*Two columns (band)* through `BandLayoutBase`.
 
 **Benefit blurbs section layout** (`nursery_benefits`, class
 `nursery_base/src/Plugin/Layout/BenefitsLayout.php`): an optional centered

@@ -42,6 +42,7 @@ Goal: a starter platform that produces a standard nursery client site in
 - [x] Hero banner: SDC + "Hero" block type + full-width Layout Builder section, responsive WebP
 - [ ] Image + text, call to action
 - [x] Plant card + card slider (Palms We Grow on Home)
+- [x] Google reviews band: Review content type (town, USDA zone), view, rotating big-quote review band SDCs; six mock reviews on Home
 - [ ] Image gallery, contact form wrapper
 - [ ] Building blocks: button, badge, section heading
 - [ ] Style-guide page

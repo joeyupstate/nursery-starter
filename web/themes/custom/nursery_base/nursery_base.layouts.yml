@@ -25,6 +25,20 @@ nursery_benefits:
     content:
       label: Blurbs
 
+nursery_one_column_band:
+  label: 'One column (band)'
+  category: 'Nursery'
+  description: 'One column on a full-width band with a choice of background. Use it to set a section apart from its neighbours.'
+  class: '\Drupal\nursery_base\Plugin\Layout\OneColumnBandLayout'
+  path: templates/layouts/one-column-band
+  template: layout--one-column-band
+  default_region: content
+  icon_map:
+    - [content]
+  regions:
+    content:
+      label: Content
+
 nursery_two_column_band:
   label: 'Two columns (band)'
   category: 'Nursery'

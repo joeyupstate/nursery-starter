@@ -1,0 +1,32 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Review
+status: stable
+description: >
+  A customer review shown as a large pull quote, with a byline below:
+  reviewer name, town, USDA zone and star rating. Used by the Review content
+  type; the Reviews band shows one at a time.
+props:
+  type: object
+  required:
+    - name
+    - text
+  properties:
+    name:
+      type: string
+      title: Reviewer name
+    text:
+      type: string
+      title: Review text
+    rating:
+      type: integer
+      title: Rating
+      minimum: 1
+      maximum: 5
+      default: 5
+    town:
+      type: string
+      title: Town
+    zone:
+      type: string
+      title: USDA zone
+      description: e.g. 8a

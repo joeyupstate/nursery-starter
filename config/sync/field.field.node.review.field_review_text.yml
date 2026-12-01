@@ -1,0 +1,19 @@
+uuid: 3a07c7ad-f145-4bf2-a3b5-2a24ec367f58
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_review_text
+    - node.type.review
+id: node.review.field_review_text
+field_name: field_review_text
+entity_type: node
+bundle: review
+label: Review
+description: 'The review text. Keep it to one to three sentences; long reviews are cut off on the cards.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long
